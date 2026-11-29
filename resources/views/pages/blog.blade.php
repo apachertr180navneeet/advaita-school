@@ -4,102 +4,62 @@
 
 @section('styles')
 <link rel="stylesheet" href="{{ asset('assets/css/blog.css') }}?v={{ file_exists(public_path('assets/css/blog.css')) ? filemtime(public_path('assets/css/blog.css')) : '1.0' }}">
+<style>
+.adv-blog-direct-header {
+    background: linear-gradient(180deg, #EEF6FC 0%, #FFFFFF 100%);
+    padding: 28px 24px 18px;
+    border-bottom: 1px solid #E2E8F0;
+}
+.adv-blog-direct-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+}
+.adv-blog-direct-title {
+    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    color: #083B7A;
+    margin: 6px 0 6px;
+}
+.adv-blog-direct-desc {
+    color: #475569;
+    font-size: 0.98rem;
+    margin: 0;
+    max-width: 640px;
+}
+</style>
 @endsection
 
 @section('content')
-<main id="main" class="main-content-wrapper adv-blog-page-wrapper">
+<main id="main" class="main-content-wrapper adv-blog-page-wrapper" data-initial-category="{{ $activeCategory ?? 'all' }}">
 
-    <!-- =========================================================================
-         1. HERO SECTION: "OUR STORY" & SCULPTED CAMPUS VISUAL
-         ========================================================================= -->
-    <section class="adv-blog-hero-section">
-        <div class="adv-blog-hero-canvas">
-            <!-- Background Image & Sky on the Right -->
-            <div class="adv-blog-hero-bg-visual" aria-hidden="true">
-                @php
-                    $blogHeroImgRaw = $content['hero_image'] ?? \App\Models\Setting::get('blog_hero_image', 'assets/images/about-hero-building.jpg');
-                    $blogHeroImgUrl = (str_starts_with($blogHeroImgRaw, 'http://') || str_starts_with($blogHeroImgRaw, 'https://')) ? $blogHeroImgRaw : asset(ltrim($blogHeroImgRaw, '/'));
-                @endphp
-                <img src="{{ $blogHeroImgUrl }}" alt="Advaita School of Excellence Campus" class="adv-blog-hero-bg-img" loading="eager">
+    <!-- Direct Compact Blog Header (No Oversized Hero Clutter) -->
+    <section class="adv-blog-direct-header">
+        <div class="adv-blog-direct-inner">
+            <div>
+                <nav class="adv-blog-breadcrumb" aria-label="Breadcrumb">
+                    <a href="{{ route('home') }}">Home</a>
+                    <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+                    <span class="current">Blog</span>
+                </nav>
 
-                <!-- Floating Script Badge in Sky -->
-                <div class="adv-blog-hero-script-tag" aria-label="More Than A School">
-                    @php
-                        $rawScript = trim($content['hero_script_tag'] ?? "More\nThan A School");
-                        if (str_contains($rawScript, "\n")) {
-                            $scriptFormatted = nl2br(e($rawScript));
-                        } elseif (str_contains($rawScript, ' ')) {
-                            $parts = explode(' ', $rawScript, 2);
-                            $scriptFormatted = e($parts[0]) . '<br>' . e($parts[1]);
-                        } else {
-                            $scriptClean = preg_replace('/(?<!^)([A-Z][a-z])/', ' $1', $rawScript);
-                            if (str_contains($scriptClean, ' ')) {
-                                $parts = explode(' ', $scriptClean, 2);
-                                $scriptFormatted = e($parts[0]) . '<br>' . e($parts[1]);
-                            } else {
-                                $scriptFormatted = e($scriptClean);
-                            }
-                        }
-                    @endphp
-                    <span class="script-title">{!! $scriptFormatted !!}</span>
-                    <svg class="script-underline" viewBox="0 0 140 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M4 10C36 4 98 4 136 12" stroke="#F37021" stroke-width="3.5" stroke-linecap="round"/>
-                        <path d="M18 14C48 9 92 8 126 15" stroke="#F37021" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
-                    </svg>
+                <div class="adv-blog-kicker" style="margin-top: 6px;">
+                    <span class="kicker-line">—</span>
+                    <span>{{ $content['hero_badge'] ?? 'ADVAITA CHRONICLES & BLOG' }}</span>
+                    <span class="kicker-line">—</span>
                 </div>
-            </div>
 
-            <!-- Full Width Wave Mask Overlay with ambient blue contour -->
-            <div class="adv-blog-hero-wave-overlay" aria-hidden="true">
-                <svg viewBox="0 0 1440 480" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="blogWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#0284C7"/>
-                            <stop offset="50%" stop-color="#38BDF8"/>
-                            <stop offset="100%" stop-color="#60A5FA"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Ambient soft blue aura at far left -->
-                    <path d="M0,60 C90,60 140,160 140,260 C140,360 85,430 0,450 Z" fill="#E8F4FE" opacity="0.85"/>
-                    <!-- Outer vibrant sky-blue contour wave -->
-                    <path d="M0,0 L615,0 C680,110 720,230 685,330 C655,410 590,455 535,480 L0,480 Z" fill="url(#blogWaveGrad)" opacity="0.95"/>
-                    <!-- Mid soft blue contour wave -->
-                    <path d="M0,0 L600,0 C665,110 705,230 670,330 C640,410 575,455 520,480 L0,480 Z" fill="#BAE6FD"/>
-                    <!-- Main solid white wave panel covering left side completely -->
-                    <path d="M0,0 L585,0 C650,110 690,230 655,330 C625,410 560,455 505,480 L0,480 Z" fill="#FFFFFF"/>
-                </svg>
-            </div>
+                <h1 class="adv-blog-direct-title">
+                    {{ $content['hero_title'] ?? 'Our' }} <span class="adv-blog-highlight highlight-serif">{{ $content['hero_highlight'] ?? 'Story' }}</span>
+                </h1>
 
-            <!-- Left Dot Matrix Ambient Decor -->
-            <div class="adv-blog-hero-dots-decor" aria-hidden="true"></div>
-
-            <!-- Left Content Panel -->
-            <div class="adv-blog-hero-left-panel">
-                <div class="adv-blog-hero-content-inner">
-                    <!-- Breadcrumbs -->
-                    <nav class="adv-blog-breadcrumb" aria-label="Breadcrumb">
-                        <a href="{{ route('home') }}">Home</a>
-                        <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <span class="current">Blog</span>
-                    </nav>
-
-                    <!-- Eyebrow / Kicker -->
-                    <div class="adv-blog-kicker">
-                        <span class="kicker-line">—</span>
-                        <span>{{ $content['hero_badge'] ?? 'ADVAITA CHRONICLES & BLOG' }}</span>
-                        <span class="kicker-line">—</span>
-                    </div>
-
-                    <!-- Main Highlighted Headline: Our Story -->
-                    <h1 class="adv-blog-hero-title">
-                        {{ $content['hero_title'] ?? 'Our' }} <span class="adv-blog-highlight highlight-serif">{{ $content['hero_highlight'] ?? 'Story' }}</span>
-                    </h1>
-
-                    <!-- Description -->
-                    <p class="adv-blog-hero-desc">
-                        {{ $content['hero_desc'] ?? 'Discover the latest news, achievements, events, and inspiring stories from Advaita School of Excellence.' }}
-                    </p>
-                </div>
+                <p class="adv-blog-direct-desc">
+                    {{ $content['hero_desc'] ?? 'Discover the latest news, achievements, events, and inspiring stories from Advaita School of Excellence.' }}
+                </p>
             </div>
         </div>
     </section>

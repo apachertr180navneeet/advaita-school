@@ -4,84 +4,138 @@
 @section('meta_description', $seo['description'] ?? 'Explore verified facilities at Advaita School of Excellence across our 10,000 sq. mtr. campus, featuring 25 smart classrooms, robotics and science laboratories, green sports lawns, library, and 24x7 security.')
 @section('meta_keywords', $seo['keywords'] ?? 'School facilities Parbhani, robotics lab, smart classes, sports ground, library, campus infrastructure, 10000 sq mtr campus')
 
+@section('styles')
+<style>
+.fac-direct-header {
+    background: linear-gradient(180deg, #EEF6FC 0%, #FFFFFF 100%);
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid #E2E8F0;
+}
+.fac-direct-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.fac-direct-title {
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    color: #083B7A;
+    margin: 8px 0 10px;
+    line-height: 1.18;
+}
+.fac-direct-desc {
+    max-width: 760px;
+    color: #475569;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0 0 18px;
+}
+.fac-carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+.fac-carousel-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fac-carousel-slide {
+    min-width: 100%;
+    height: 100%;
+}
+.fac-carousel-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 4;
+    background: rgba(15, 23, 42, 0.42);
+    padding: 4px 8px;
+    border-radius: 999px;
+}
+.fac-carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+.fac-carousel-dot.active {
+    background: #F37021;
+    transform: scale(1.2);
+}
+.fac-carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(15, 23, 42, 0.55);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    cursor: pointer;
+    z-index: 4;
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s;
+}
+.facility-card:hover .fac-carousel-nav,
+.fac-carousel-nav:focus {
+    opacity: 1;
+}
+.fac-carousel-nav:hover {
+    background: #F37021;
+}
+.fac-carousel-prev { left: 10px; }
+.fac-carousel-next { right: 10px; }
+</style>
+@endsection
+
 @section('content')
 <main id="main" class="main-content-wrapper facilities-page-wrapper">
 
-    <!-- =========================================================================
-         1. HERO SECTION: Signature Advaita Campus Canvas with Verified Visual
-         ========================================================================= -->
-    <section class="admission-hero-section facilities-hero-unified">
-        <div class="admission-hero-canvas">
-            <!-- Hero Campus Visual -->
-            <div class="admission-hero-bg-visual" aria-hidden="true">
-                <img src="{{ asset($content['hero_image'] ?? 'assets/images/about-campus-courtyard.jpg') }}" alt="Advaita School of Excellence 10,000 Sq Mtr Campus" class="admission-hero-bg-img" width="1024" height="682">
+    <!-- Direct Smart Campus Header (No Oversized Hero Clutter) -->
+    <section class="fac-direct-header">
+        <div class="fac-direct-inner">
+            <nav class="admission-breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ route('home') }}">Home</a>
+                <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+                <span class="active">Facilities</span>
+            </nav>
+
+            <div class="admission-eyebrow" style="margin-top: 8px;">
+                <i class="fa-solid fa-building-columns text-orange me-1"></i>
+                {{ $content['hero_badge'] ?? 'OUR CAMPUS' }}
             </div>
 
-            <!-- SVG Wave Overlay -->
-            <div class="admission-hero-wave-overlay" aria-hidden="true">
-                <svg viewBox="0 0 1200 440" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0 0H560C600 130 530 280 640 440H0V0Z" fill="#EEF6FC" fill-opacity="0.97"/>
-                    <path d="M540 0C580 140 510 280 620 440H590C490 280 550 140 510 0H540Z" fill="#083B7A" fill-opacity="0.12"/>
-                </svg>
-            </div>
+            <h1 class="fac-direct-title">
+                {{ $content['hero_title'] ?? 'An Inspiring Smart Campus' }}
+            </h1>
 
-            <!-- Script Tag -->
-            <div class="admission-hero-script-tag" aria-hidden="true">
-                <span class="script-title">Spaces That<br>Inspire</span>
-                <svg class="script-underline" viewBox="0 0 120 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 12C38 3 84 4 116 14" stroke="#F37021" stroke-width="3" stroke-linecap="round"/>
-                </svg>
-            </div>
-
-            <!-- Left Content Panel -->
-            <div class="admission-hero-left-panel">
-                <div class="admission-hero-content-inner">
-                    <!-- Breadcrumbs -->
-                    <nav class="admission-breadcrumb" aria-label="Breadcrumb">
-                        <a href="{{ route('home') }}">Home</a>
-                        <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <span class="active">Facilities</span>
-                    </nav>
-
-                    <!-- Eyebrow -->
-                    <div class="admission-eyebrow">
-                        <i class="fa-solid fa-building-columns text-orange me-1"></i>
-                        {{ $content['hero_badge'] ?? 'OUR CAMPUS' }}
-                    </div>
-
-                    <!-- Main Headline -->
-                    <h1 class="admission-hero-title">
-                        {{ $content['hero_title'] ?? 'More than Classrooms, A Place to Grow.' }}
-                    </h1>
-
-                    <!-- Description -->
-                    <p class="admission-hero-desc">
-                        {{ $content['hero_desc'] ?? 'Our campus is thoughtfully designed to provide a safe, modern and inspiring environment where every child can learn, explore and excel across 10,000 sq. mtrs. of dedicated infrastructure.' }}
-                    </p>
-
-                    <!-- Hero Quick CTAs -->
-                    <div class="d-flex align-items-center gap-12 mt-20 flex-wrap">
-                        <a href="#campus-infrastructure" class="btn-primary-pill">
-                            <span>Explore 15 Premier Facilities</span>
-                            <i class="fa-solid fa-arrow-down"></i>
-                        </a>
-                        <a href="{{ route('contact') }}" class="btn-outline-pill">
-                            <i class="fa-regular fa-calendar-check"></i>
-                            <span>Schedule a Campus Visit</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
+            <p class="fac-direct-desc">
+                {{ $content['hero_desc'] ?? 'Our campus is thoughtfully designed to provide a safe, modern and inspiring environment where every child can learn, explore and excel across 10,000 sq. mtrs. of dedicated infrastructure.' }}
+            </p>
         </div>
     </section>
 
     <!-- Main Container -->
-    <div class="facilities-container" id="campus-infrastructure">
+    <div class="facilities-container" id="campus-infrastructure" style="padding-top: 24px;">
 
         <!-- =========================================================================
-             2. FLOATING VERIFIED INFRASTRUCTURE METRICS STRIP
+             2. VERIFIED INFRASTRUCTURE METRICS STRIP
              ========================================================================= -->
-        <div class="facilities-metrics-strip-wrap">
+        <div class="facilities-metrics-strip-wrap" style="margin-top: 0;">
             <div class="facilities-metrics-strip">
                 <div class="fac-metric-card">
                     <div class="fac-metric-icon orange" aria-hidden="true">
@@ -175,14 +229,37 @@
         <div class="facilities-grid">
             @foreach($facilityCards as $card)
             @php
-                $cardImg = $card['image'] ?? 'assets/images/fac-library.jpg';
-                $cardImgUrl = (str_starts_with($cardImg, 'http://') || str_starts_with($cardImg, 'https://'))
-                    ? $cardImg
-                    : asset(ltrim($cardImg, '/'));
+                $cardImages = $card['images'] ?? [$card['image'] ?? 'assets/images/fac-library.jpg'];
             @endphp
             <div class="facility-card">
                 <div class="facility-thumb-wrap">
-                    <img src="{{ $cardImgUrl }}" alt="{{ $card['title'] }} at Advaita" class="facility-thumb-img" loading="lazy">
+                    <div class="fac-carousel" data-fac-carousel>
+                        <div class="fac-carousel-track">
+                            @foreach($cardImages as $imgPath)
+                                @php
+                                    $imgUrl = (str_starts_with($imgPath, 'http://') || str_starts_with($imgPath, 'https://'))
+                                        ? $imgPath
+                                        : asset(ltrim($imgPath, '/'));
+                                @endphp
+                                <div class="fac-carousel-slide">
+                                    <img src="{{ $imgUrl }}" alt="{{ $card['title'] }} at Advaita" class="facility-thumb-img" loading="lazy">
+                                </div>
+                            @endforeach
+                        </div>
+                        @if(count($cardImages) > 1)
+                            <button type="button" class="fac-carousel-nav fac-carousel-prev" aria-label="Previous photo">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button type="button" class="fac-carousel-nav fac-carousel-next" aria-label="Next photo">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                            <div class="fac-carousel-dots">
+                                @foreach($cardImages as $dotIdx => $unused)
+                                    <button type="button" class="fac-carousel-dot {{ $dotIdx === 0 ? 'active' : '' }}" data-slide-to="{{ $dotIdx }}" aria-label="Slide {{ $dotIdx + 1 }}"></button>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
                     <div class="facility-badge-overlay">
                         <i class="{{ $card['icon'] }}"></i>
                         <span>{{ $card['badge'] }}</span>
@@ -254,4 +331,71 @@
     </div><!-- /.facilities-container -->
 
 </main>
+@endsection
+
+@section('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-fac-carousel]').forEach(function (carousel, idx) {
+        const track = carousel.querySelector('.fac-carousel-track');
+        const slides = carousel.querySelectorAll('.fac-carousel-slide');
+        const dots = carousel.querySelectorAll('.fac-carousel-dot');
+        const prevBtn = carousel.querySelector('.fac-carousel-prev');
+        const nextBtn = carousel.querySelector('.fac-carousel-next');
+
+        if (!track || slides.length <= 1) {
+            return;
+        }
+
+        let current = 0;
+        let timer = null;
+
+        function goTo(index) {
+            current = (index + slides.length) % slides.length;
+            track.style.transform = 'translateX(-' + (current * 100) + '%)';
+            dots.forEach(function (d, i) {
+                d.classList.toggle('active', i === current);
+            });
+        }
+
+        function startAuto() {
+            stopAuto();
+            timer = setInterval(function () {
+                goTo(current + 1);
+            }, 3500 + (idx % 4) * 350);
+        }
+
+        function stopAuto() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', function () {
+                goTo(current - 1);
+                startAuto();
+            });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', function () {
+                goTo(current + 1);
+                startAuto();
+            });
+        }
+        dots.forEach(function (dot) {
+            dot.addEventListener('click', function () {
+                const target = parseInt(dot.getAttribute('data-slide-to') || '0', 10);
+                goTo(target);
+                startAuto();
+            });
+        });
+
+        carousel.addEventListener('mouseenter', stopAuto);
+        carousel.addEventListener('mouseleave', startAuto);
+        startAuto();
+    });
+});
+</script>
 @endsection

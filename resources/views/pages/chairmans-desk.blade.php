@@ -61,7 +61,7 @@
                     <span class="chairman-eyebrow">{{ $content['hero_eyebrow'] ?? 'FROM THE CHAIRMAN' }}</span>
                     <h1 class="chairman-hero-title">
                         {{ $content['hero_title'] ?? 'Building Stronger Foundations for' }}<br>
-                        <span class="text-orange">{{ $content['hero_highlight'] ?? 'Brighter Tomorrows.' }}</span>
+                        <span class="text-orange">{{ $content['hero_highlight'] ?? 'Brighter Tomorrow.' }}</span>
                     </h1>
 
                     <!-- Pipeline Sub-list -->
@@ -241,7 +241,7 @@
             <div class="copy-center">
                 <div class="eyebrow">{{ $content['cta_eyebrow'] ?? 'BE A PART OF ADVAITA' }}</div>
                 <h2 class="headline">
-                    {{ $content['cta_headline'] ?? 'Together, let’s build' }} <span class="text-orange">{{ $content['cta_highlight'] ?? 'brighter tomorrows.' }}</span>
+                    {{ $content['cta_headline'] ?? 'Together, Let’s Build a' }} <span class="text-orange">{{ $content['cta_highlight'] ?? 'Brighter Tomorrow.' }}</span>
                 </h2>
                 <p class="subtext">
                     {{ $content['cta_subtext'] ?? 'Give your child the right start with strong academics, values and endless opportunities.' }}

@@ -78,7 +78,7 @@
                         <div class="adv-footer-touch-content">
                             <span class="touch-label">Campus</span>
                             <span class="touch-text">
-                                {{ \App\Models\Setting::get('site_address', '394, Madhav Nagar, Gangakhed Rd, Brahmangaon, Tq. Dist. Parbhani (MS)') }}
+                                {{ str_replace('Parbhani (MS)', 'Parbhani (MH)', \App\Models\Setting::get('site_address', '394, Madhav Nagar, Gangakhed Rd, Brahmangaon, Tq. Dist. Parbhani (MH)')) }}
                             </span>
                         </div>
                     </div>

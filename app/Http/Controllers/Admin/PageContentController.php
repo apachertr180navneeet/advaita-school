@@ -25,8 +25,8 @@ class PageContentController extends Controller
             'fields' => [
                 // 1. Hero Section
                 'about_hero_badge' => ['label' => 'Hero Eyebrow Badge', 'type' => 'text', 'default' => 'ABOUT OUR SCHOOL'],
-                'about_hero_title' => ['label' => 'Hero Main Title Prefix', 'type' => 'text', 'default' => 'Nurturing Potential.'],
-                'about_hero_highlight' => ['label' => 'Hero Title Highlight', 'type' => 'text', 'default' => 'Building Character.'],
+                'about_hero_title' => ['label' => 'Hero Main Title Prefix', 'type' => 'text', 'default' => 'We Build Individuals'],
+                'about_hero_highlight' => ['label' => 'Hero Title Highlight', 'type' => 'text', 'default' => 'with Curiosity.'],
                 'about_hero_subtitle' => ['label' => 'Hero Description Paragraph', 'type' => 'textarea', 'default' => 'At Advaita School of Excellence, Parbhani, we believe education extends far beyond classrooms. We build individuals of curiosity, empathy, and resilience.'],
                 'about_hero_image' => ['label' => 'Hero Campus Building Image', 'type' => 'image', 'default' => 'assets/images/about-hero-building.jpg'],
 
@@ -38,11 +38,11 @@ class PageContentController extends Controller
                 'about_story_p1' => ['label' => 'Story Description Paragraph 1', 'type' => 'textarea', 'default' => 'At Advaita School of Excellence, we blend academic rigor, character development, and future-focused learning to help every child grow into a confident, compassionate, and capable individual.'],
                 'about_story_p2' => ['label' => 'Story Description Paragraph 2', 'type' => 'textarea', 'default' => "Our focus on NEET/IIT foundation and various competitive exams, along with a strong CBSE curriculum, ensures that students are well-prepared for higher education and life's opportunities."],
                 'about_story_badge_title' => ['label' => 'Story Badge Line 1', 'type' => 'text', 'default' => 'Best CBSE'],
-                'about_story_badge_sub' => ['label' => 'Story Badge Line 2', 'type' => 'text', 'default' => 'Result Producer'],
-                'about_story_badge_tag' => ['label' => 'Story Badge Tagline', 'type' => 'text', 'default' => 'Year after Year'],
-                'about_stat_students' => ['label' => 'Stat: Happy Students', 'type' => 'text', 'default' => '5000+'],
-                'about_stat_years' => ['label' => 'Stat: Years of Legacy', 'type' => 'text', 'default' => '25+'],
-                'about_stat_satisfaction' => ['label' => 'Stat: Parent Satisfaction', 'type' => 'text', 'default' => '95%'],
+                'about_story_badge_sub' => ['label' => 'Story Badge Line 2', 'type' => 'text', 'default' => 'Result'],
+                'about_story_badge_tag' => ['label' => 'Story Badge Tagline', 'type' => 'text', 'default' => 'Year After Year'],
+                'about_stat_students' => ['label' => 'Stat: Happy Students', 'type' => 'text', 'default' => '4,000'],
+                'about_stat_years' => ['label' => 'Stat: Years of Legacy', 'type' => 'text', 'default' => '10+'],
+                'about_stat_satisfaction' => ['label' => 'Stat: Parent Satisfaction', 'type' => 'text', 'default' => '100%'],
 
                 // 3. Vision & Mission Cards
                 'about_vmv_vision' => ['label' => 'Our Vision Statement', 'type' => 'textarea', 'default' => 'To nurture confident, curious and responsible global citizens equipped to excel in academics and life.'],
@@ -67,8 +67,8 @@ class PageContentController extends Controller
                 // 6. Admission Banner Section
                 'about_cta_image' => ['label' => 'Bottom CTA Students Trio Image', 'type' => 'image', 'default' => 'assets/images/about-cta-students-trio.png'],
                 'about_cta_eyebrow' => ['label' => 'Bottom CTA Eyebrow', 'type' => 'text', 'default' => 'BE A PART OF ADVAITA'],
-                'about_cta_headline' => ['label' => 'Bottom CTA Headline', 'type' => 'text', 'default' => "Together, let's build brighter tomorrows."],
-                'about_cta_subtext' => ['label' => 'Bottom CTA Subtext', 'type' => 'textarea', 'default' => 'Admissions are open for CBSE, NEET/IIT Foundation & Competitive Exam Programmes.'],
+                'about_cta_headline' => ['label' => 'Bottom CTA Headline', 'type' => 'text', 'default' => "Together, Let's Build a Brighter Tomorrow."],
+                'about_cta_subtext' => ['label' => 'Bottom CTA Subtext', 'type' => 'textarea', 'default' => 'Admissions are open for CBSE, NEET/IIT Foundation & Competitive Exams Programs.'],
             ],
         ],
         'vision' => [
@@ -85,7 +85,7 @@ class PageContentController extends Controller
                 'vision_title' => ['label' => 'Vision Card Heading', 'type' => 'text', 'default' => 'To nurture confident, creative and responsible global citizens.'],
                 'vision_text' => ['label' => 'Vision Card Statement', 'type' => 'textarea', 'default' => 'We envision a progressive learning community where every child discovers their unique potential, builds a strong character and contributes positively to a brighter and better world.'],
                 'mission_title' => ['label' => 'Mission Card Heading', 'type' => 'text', 'default' => 'To provide a holistic, value-based education with strong academic foundations.'],
-                'mission_text' => ['label' => 'Mission Card Statement', 'type' => 'textarea', 'default' => 'Through innovative teaching, individual attention, world-class infrastructure and strong NEET/IIT foundation programmes, we empower students to achieve excellence in competitive exams and life.'],
+                'mission_text' => ['label' => 'Mission Card Statement', 'type' => 'textarea', 'default' => 'Through innovative teaching, individual attention, world-class infrastructure and strong NEET/IIT foundation programs, we empower students to achieve excellence in competitive exams and life.'],
                 'vision_cta_eyebrow' => ['label' => 'Bottom CTA Eyebrow', 'type' => 'text', 'default' => 'TOGETHER TOWARDS A BRIGHTER TOMORROW'],
                 'vision_cta_headline' => ['label' => 'Bottom CTA Headline', 'type' => 'text', 'default' => 'Be a Part of the Advaita Journey'],
                 'vision_cta_subtext' => ['label' => 'Bottom CTA Subtext', 'type' => 'textarea', 'default' => 'Give your child the right start with strong academics, values and endless opportunities.'],
@@ -106,7 +106,7 @@ class PageContentController extends Controller
             'fields' => [
                 'chairman_hero_eyebrow' => ['label' => 'Hero Eyebrow Badge', 'type' => 'text', 'default' => 'FROM THE CHAIRMAN'],
                 'chairman_hero_title' => ['label' => 'Hero Heading Line 1', 'type' => 'text', 'default' => 'Building Stronger Foundations for'],
-                'chairman_hero_highlight' => ['label' => 'Hero Highlight Heading', 'type' => 'text', 'default' => 'Brighter Tomorrows.'],
+                'chairman_hero_highlight' => ['label' => 'Hero Highlight Heading', 'type' => 'text', 'default' => 'Brighter Tomorrow.'],
                 'chairman_name' => ['label' => 'Chairman Full Name', 'type' => 'text', 'default' => 'Dr. Sureshji Jain'],
                 'chairman_designation' => ['label' => 'Official Designation', 'type' => 'text', 'default' => 'Chairman, Sanmati Sevabhavi Sanstha'],
                 'chairman_quote' => ['label' => 'Inspirational Quote Box', 'type' => 'textarea', 'default' => 'True education is not mere accumulation of facts; it is the ignition of the human spirit to serve society and seek excellence in every endeavor.'],
@@ -120,8 +120,8 @@ class PageContentController extends Controller
 
                 // Bottom CTA Banner
                 'chairman_cta_eyebrow' => ['label' => 'CTA Banner Eyebrow', 'type' => 'text', 'default' => 'BE A PART OF ADVAITA'],
-                'chairman_cta_headline' => ['label' => 'CTA Banner Heading Prefix', 'type' => 'text', 'default' => 'Together, let’s build'],
-                'chairman_cta_highlight' => ['label' => 'CTA Banner Heading Highlight (Orange)', 'type' => 'text', 'default' => 'brighter tomorrows.'],
+                'chairman_cta_headline' => ['label' => 'CTA Banner Heading Prefix', 'type' => 'text', 'default' => 'Together, Let’s Build a'],
+                'chairman_cta_highlight' => ['label' => 'CTA Banner Heading Highlight (Orange)', 'type' => 'text', 'default' => 'Brighter Tomorrow.'],
                 'chairman_cta_subtext' => ['label' => 'CTA Banner Description', 'type' => 'textarea', 'default' => 'Give your child the right start with strong academics, values and endless opportunities.'],
                 'chairman_cta_btn1_text' => ['label' => 'CTA Button 1 Text', 'type' => 'text', 'default' => 'Book a Campus Visit'],
                 'chairman_cta_btn1_url' => ['label' => 'CTA Button 1 URL (Optional)', 'type' => 'text', 'default' => ''],
@@ -176,13 +176,13 @@ class PageContentController extends Controller
 
                 // Stats Strip
                 'staff_stat1_num' => ['label' => 'Stat 1 Number', 'type' => 'text', 'default' => '80+'],
-                'staff_stat1_label' => ['label' => 'Stat 1 Label', 'type' => 'text', 'default' => 'Total Faculty'],
-                'staff_stat2_num' => ['label' => 'Stat 2 Number', 'type' => 'text', 'default' => '12+'],
+                'staff_stat1_label' => ['label' => 'Stat 1 Label', 'type' => 'text', 'default' => 'Faculty'],
+                'staff_stat2_num' => ['label' => 'Stat 2 Number', 'type' => 'text', 'default' => '10+'],
                 'staff_stat2_label' => ['label' => 'Stat 2 Label', 'type' => 'text', 'default' => 'Departments'],
                 'staff_stat3_num' => ['label' => 'Stat 3 Number', 'type' => 'text', 'default' => '10+'],
-                'staff_stat3_label' => ['label' => 'Stat 3 Label', 'type' => 'text', 'default' => 'Avg. Years Experience'],
+                'staff_stat3_label' => ['label' => 'Stat 3 Label', 'type' => 'text', 'default' => 'Years Average Experience'],
                 'staff_stat4_num' => ['label' => 'Stat 4 Number', 'type' => 'text', 'default' => '100%'],
-                'staff_stat4_label' => ['label' => 'Stat 4 Label', 'type' => 'text', 'default' => 'Postgraduate Trained'],
+                'staff_stat4_label' => ['label' => 'Stat 4 Label', 'type' => 'text', 'default' => 'Trained Teachers'],
 
                 // Educators Section Header
                 'staff_section_eyebrow' => ['label' => 'Educators Section Eyebrow', 'type' => 'text', 'default' => 'OUR EDUCATORS'],
@@ -499,7 +499,7 @@ class PageContentController extends Controller
             'category' => 'Admissions & Information',
             'fields' => [
                 'facilities_hero_badge' => ['label' => 'Hero Eyebrow Badge', 'type' => 'text', 'default' => 'OUR CAMPUS'],
-                'facilities_hero_title' => ['label' => 'Hero Heading', 'type' => 'text', 'default' => 'More than Classrooms, A Place to Grow.'],
+                'facilities_hero_title' => ['label' => 'Hero Heading', 'type' => 'text', 'default' => 'An Inspiring Smart Campus'],
                 'facilities_hero_desc' => ['label' => 'Hero Description', 'type' => 'textarea', 'default' => 'Our campus is thoughtfully designed to provide a safe, modern and inspiring environment where every child can learn, explore and excel across 10,000 sq. mtrs. of dedicated infrastructure.'],
                 'facilities_campus_area' => ['label' => 'Verified Campus Area', 'type' => 'text', 'default' => '10,000 Sq. Mtrs. (~2.47 Acres)'],
                 'facilities_classrooms_count' => ['label' => 'Verified Classrooms Count', 'type' => 'text', 'default' => '25 Smart Classrooms'],
@@ -528,9 +528,26 @@ class PageContentController extends Controller
                 'facilities_card11_image' => ['label' => 'Lush Green Campus Photo', 'type' => 'image', 'default' => 'assets/images/gallery/campus-building.png'],
                 'facilities_card12_image' => ['label' => 'Arts & Creative Activity Studios Photo', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-art-circle-kids.jpg'],
 
+                // Multi-Image Carousel Lists (One image path per line or comma-separated)
+                'facilities_f1_images' => ['label' => 'Card 1 (Library) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/fac-library.jpg\nassets/images/gallery/academic-learning.png"],
+                'facilities_f2_images' => ['label' => 'Card 2 (Dance) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/gallery/dance.jpg\nassets/images/gallery/cultural.jpg"],
+                'facilities_f3_images' => ['label' => 'Card 3 (Computer Lab) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/gallery/computer-lab.png\nassets/images/gallery/robotics-lab.png"],
+                'facilities_f4_images' => ['label' => 'Card 4 (Music) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/gallery/gallery-school-band.jpg\nassets/images/gallery/cultural.jpg"],
+                'facilities_f5_images' => ['label' => 'Card 5 (Auditorium) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/gallery-assembly.jpg\nassets/images/gallery/achievements.jpg"],
+                'facilities_f6_images' => ['label' => 'Card 6 (Green Lawn) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/gallery/gallery-parachute-lawn-building.jpg\nassets/images/gallery/gallery-parachute-activity.jpg"],
+                'facilities_f7_images' => ['label' => 'Card 7 (Cricket) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/gallery/gallery-sports-field-agility.jpg\nassets/images/gallery/sports.jpg"],
+                'facilities_f8_images' => ['label' => 'Card 8 (Courts) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/fac-sports.jpg\nassets/images/gallery/sports.jpg"],
+                'facilities_f9_images' => ['label' => 'Card 9 (Football) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/gallery/gallery-football-match-sprint.jpg\nassets/images/gallery/gallery-football-juggling-boy.jpg"],
+                'facilities_f10_images' => ['label' => 'Card 10 (Science Labs) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/gallery/science-lab.png\nassets/images/gallery/science-exhibition.jpg"],
+                'facilities_f11_images' => ['label' => 'Card 11 (Robotics) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/gallery/robotics-lab.png\nassets/images/gallery/computer-lab.png"],
+                'facilities_f12_images' => ['label' => 'Card 12 (Math & Abacus) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/gallery/academic-learning.png\nassets/images/gallery/gallery-math-science-lab.jpg"],
+                'facilities_f13_images' => ['label' => 'Card 13 (Smart Classrooms) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/fac-smart-class.jpg\nassets/images/gallery/gallery-classroom-learning.jpg"],
+                'facilities_f14_images' => ['label' => 'Card 14 (Transport) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/fac-transport.jpg\nassets/images/gallery/educational-tour.jpg"],
+                'facilities_f15_images' => ['label' => 'Card 15 (Safety & Infirmary) Carousel Images', 'type' => 'textarea', 'default' => "assets/images/fac-security.jpg\nassets/images/gallery/yoga.jpg"],
+
                 // 15 Facility Cards Text Content
-                'facilities_f1_title' => ['label' => 'Card 1 (Library) Title', 'type' => 'text', 'default' => 'Well-Equipped Futuristic Library'],
-                'facilities_f1_badge' => ['label' => 'Card 1 Badge', 'type' => 'text', 'default' => 'Futuristic Library'],
+                'facilities_f1_title' => ['label' => 'Card 1 (Library) Title', 'type' => 'text', 'default' => 'Well-Equipped Modern Library'],
+                'facilities_f1_badge' => ['label' => 'Card 1 Badge', 'type' => 'text', 'default' => 'Modern Library'],
                 'facilities_f1_tag' => ['label' => 'Card 1 Tag', 'type' => 'text', 'default' => 'CBSE Curriculum'],
                 'facilities_f1_spec' => ['label' => 'Card 1 Spec', 'type' => 'text', 'default' => '10,000+ Volumes'],
                 'facilities_f1_desc' => ['label' => 'Card 1 Description', 'type' => 'textarea', 'default' => "A peaceful, high-tech reading sanctuary housing 10,000+ curated volumes, children's literature, encyclopedias, journals, and digital research bays that nurture lifelong inquisitive minds."],

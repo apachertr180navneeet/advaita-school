@@ -32,74 +32,26 @@
 <div class="faculty-page-wrapper">
 
     <!-- =========================================================================
-         1. HERO SECTION: Meet the Educators
+         1. FACULTY STATS & DIRECT HEADER (No Unnecessary Intro Clutter)
          ========================================================================= -->
-    <section class="staff-hero-section">
-        <div class="staff-hero-canvas">
-            <!-- Background Image & Sky on the Right -->
-            <div class="staff-hero-bg-visual" aria-hidden="true">
-                <img src="{{ $heroImg }}" alt="Advaita School of Excellence Campus" class="staff-hero-bg-img" loading="eager">
-                <!-- Floating Script Badge in Sky -->
-                <div class="staff-hero-script-tag">
-                    <span class="script-title">More<br>Than A School</span>
-                    <svg class="script-underline" viewBox="0 0 140 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M4 10C36 4 98 4 136 12" stroke="#F37021" stroke-width="3.5" stroke-linecap="round"/>
-                        <path d="M18 14C48 9 92 8 126 15" stroke="#F37021" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
-                    </svg>
-                </div>
+    <section class="staff-hero-section" style="padding-top: 24px;">
+        <div class="staff-grid-container" style="padding-bottom: 14px;">
+            <div class="staff-breadcrumb" style="margin-bottom: 12px;">
+                <a href="{{ route('home') }}">Home</a>
+                <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+                <a href="{{ route('about-us') }}">About Us</a>
+                <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+                <span class="active">Our Staff</span>
             </div>
-
-            <!-- Full Width Wave Mask Overlay with ambient blue contour -->
-            <div class="staff-hero-wave-overlay" aria-hidden="true">
-                <svg viewBox="0 0 1440 480" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="staffWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#0284C7"/>
-                            <stop offset="50%" stop-color="#38BDF8"/>
-                            <stop offset="100%" stop-color="#60A5FA"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Ambient soft blue aura at far left -->
-                    <path d="M0,60 C90,60 140,160 140,260 C140,360 85,430 0,450 Z" fill="#E8F4FE" opacity="0.85"/>
-                    <!-- Outer vibrant sky-blue contour wave -->
-                    <path d="M0,0 L615,0 C680,110 720,230 685,330 C655,410 590,455 535,480 L0,480 Z" fill="url(#staffWaveGrad)" opacity="0.95"/>
-                    <!-- Mid soft blue contour wave -->
-                    <path d="M0,0 L600,0 C665,110 705,230 670,330 C640,410 575,455 520,480 L0,480 Z" fill="#BAE6FD"/>
-                    <!-- Main solid white wave panel covering left side completely -->
-                    <path d="M0,0 L585,0 C650,110 690,230 655,330 C625,410 560,455 505,480 L0,480 Z" fill="#FFFFFF"/>
-                </svg>
-            </div>
-
-
-
-            <!-- Left Content Panel -->
-            <div class="staff-hero-left-panel">
-                <div class="staff-hero-content-inner">
-                    <!-- Breadcrumbs -->
-                    <div class="staff-breadcrumb">
-                        <a href="{{ route('home') }}">Home</a>
-                        <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <a href="{{ route('about-us') }}">About Us</a>
-                        <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <span class="active">Our Faculty</span>
-                    </div>
-
-                    <div class="staff-eyebrow">{{ $content['hero_eyebrow'] ?? 'OUR FACULTY' }}</div>
-                    <h1 class="staff-hero-title">
-                        {{ $content['hero_title_line1'] ?? 'Meet the Educators' }}<br>
-                        {{ $content['hero_title_line2'] ?? 'Who Inspire Every' }}<br>
-                        <span class="text-orange">{{ $content['hero_title_highlight'] ?? 'Advaita' }}</span> {{ $content['hero_title_suffix'] ?? 'Learner.' }}
-                    </h1>
-                    
-                    <p class="staff-hero-desc">
-                        {{ $content['hero_desc'] ?? 'Our teachers are more than subject experts — they are mentors, role models and lifelong guides who nurture curiosity, build confidence and inspire every child to excel in academics and in life.' }}
-                    </p>
-                </div>
-            </div>
+            <h1 class="staff-hero-title" style="font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 6px;">
+                {{ $content['hero_title_line1'] ?? 'Meet Our' }}
+                <span class="text-orange">{{ $content['hero_title_highlight'] ?? 'Faculty' }}</span>
+            </h1>
+            <p style="font-size: 0.9rem; font-weight: 600; color: #64748b; margin-bottom: 18px;">More Than a School</p>
         </div>
 
-        <!-- Floating Stats Strip -->
-        <div class="staff-stats-strip-wrapper">
+        <!-- Horizontal Stats Strip -->
+        <div class="staff-stats-strip-wrapper" style="margin-top: 0;">
             <div class="staff-stats-strip">
                 <div class="staff-stat-item">
                     <div class="staff-stat-icon">
@@ -107,7 +59,7 @@
                     </div>
                     <div class="staff-stat-info">
                         <span class="staff-stat-num">{{ $content['stat1_num'] ?? '80+' }}</span>
-                        <span class="staff-stat-label">{{ $content['stat1_label'] ?? 'Total Faculty' }}</span>
+                        <span class="staff-stat-label">{{ $content['stat1_label'] ?? 'Faculty' }}</span>
                     </div>
                 </div>
 
@@ -116,7 +68,7 @@
                         <i class="fa-solid fa-book-open"></i>
                     </div>
                     <div class="staff-stat-info">
-                        <span class="staff-stat-num">{{ $content['stat2_num'] ?? '12+' }}</span>
+                        <span class="staff-stat-num">{{ $content['stat2_num'] ?? '10+' }}</span>
                         <span class="staff-stat-label">{{ $content['stat2_label'] ?? 'Departments' }}</span>
                     </div>
                 </div>
@@ -126,8 +78,8 @@
                         <i class="fa-solid fa-award"></i>
                     </div>
                     <div class="staff-stat-info">
-                        <span class="staff-stat-num">{{ $content['stat3_num'] ?? '10+' }}</span>
-                        <span class="staff-stat-label">{{ $content['stat3_label'] ?? 'Avg. Years Experience' }}</span>
+                        <span class="staff-stat-num">{{ $content['stat3_num'] ?? '10+ Years' }}</span>
+                        <span class="staff-stat-label">{{ $content['stat3_label'] ?? 'Average Experience' }}</span>
                     </div>
                 </div>
 
@@ -137,7 +89,7 @@
                     </div>
                     <div class="staff-stat-info">
                         <span class="staff-stat-num">{{ $content['stat4_num'] ?? '100%' }}</span>
-                        <span class="staff-stat-label">{{ $content['stat4_label'] ?? 'Postgraduate Trained' }}</span>
+                        <span class="staff-stat-label">{{ $content['stat4_label'] ?? 'Trained Teachers' }}</span>
                     </div>
                 </div>
             </div>

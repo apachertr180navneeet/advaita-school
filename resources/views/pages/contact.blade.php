@@ -207,7 +207,7 @@
                             <div class="channel-content">
                                 <span class="channel-title">Campus Address</span>
                                 <p class="channel-text">
-                                    394, Madhav Nagar, Gangakhed Rd, Brahmangaon, Tq. Dist. Parbhani (MS)
+                                    394, Madhav Nagar, Gangakhed Rd, Brahmangaon, Tq. Dist. Parbhani (MH)
                                 </p>
                                 <a href="https://www.google.com/maps/search/?api=1&query=394,+Madhav+Nagar,+Gangakhed+Rd,+Brahmangaon,+Parbhani" target="_blank" rel="noopener noreferrer" class="channel-link orange-link">
                                     <span>View on Google Maps</span>
@@ -406,7 +406,7 @@
                     </div>
 
                     <p class="map-card-address">
-                        394, Madhav Nagar, Gangakhed Rd, Brahmangaon, Tq. Dist. Parbhani (MS)
+                        394, Madhav Nagar, Gangakhed Rd, Brahmangaon, Tq. Dist. Parbhani (MH)
                     </p>
 
                     <div class="map-card-review-bar">

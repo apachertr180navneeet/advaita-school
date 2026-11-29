@@ -29,18 +29,19 @@ class AdmissionEnquiryController extends Controller
 
         // 2. Validate user input
         $validated = $request->validate([
-            'parent_name' => ['required', 'string', 'max:255'],
+            'parent_name' => ['nullable', 'string', 'max:255'],
             'ward_name' => ['required', 'string', 'max:255'],
             'mobile_number' => ['required', 'string', 'regex:/^[6-9]\d{9}$/'],
             'applying_class' => ['nullable', 'string', 'max:100'],
             'academic_year' => ['nullable', 'string', 'max:50'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ], [
-            'parent_name.required' => "Please enter the parent's or guardian's full name.",
-            'ward_name.required' => "Please enter the ward's (child's) name.",
+            'ward_name.required' => "Please enter the child's name.",
             'mobile_number.required' => 'Please provide a valid 10-digit mobile number.',
             'mobile_number.regex' => 'Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.',
         ]);
+
+        $validated['parent_name'] = trim((string) ($validated['parent_name'] ?? '')) ?: 'Parent / Guardian';
 
         // 3. Prevent accidental duplicate submissions within 5 minutes
         $existingRecent = AdmissionEnquiry::where('mobile_number', $validated['mobile_number'])

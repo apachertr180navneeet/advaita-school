@@ -66,6 +66,12 @@
                         <span>Contact Inquiries</span>
                     </a>
                 </li>
+                <li>
+                    <a href="{{ route('admin.careers.index') }}" class="sidebar-nav-link {{ request()->routeIs('admin.careers.*') ? 'active' : '' }}">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Careers &amp; Resumes</span>
+                    </a>
+                </li>
             </ul>
 
             <div class="menu-category-title">Programmes &amp; Academics</div>

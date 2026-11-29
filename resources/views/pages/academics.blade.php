@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', "Academics & Programmes - Advaita School of Excellence, Parbhani | Holistic CBSE Learning")
+@section('title', "Academics & Programs - Advaita School of Excellence, Parbhani | Holistic CBSE Learning")
 @section('meta_description', "Explore the CBSE academic curriculum, pedagogical approach, STEAM education, language labs, and developmental stages from Kindergarten to Class 10 at Advaita School of Excellence.")
 
 @section('content')
@@ -39,7 +39,7 @@
                     <nav class="admission-breadcrumb" aria-label="Breadcrumb">
                         <a href="{{ route('home') }}">Home</a>
                         <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <a href="{{ route('academics') }}">Programmes</a>
+                        <a href="{{ route('academics') }}">Programs</a>
                         <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
                         <span class="active">Academics</span>
                     </nav>

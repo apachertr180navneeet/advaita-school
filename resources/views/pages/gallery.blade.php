@@ -4,84 +4,126 @@
 
 @section('styles')
 <link rel="stylesheet" href="{{ asset('assets/css/gallery.css') }}?v={{ file_exists(public_path('assets/css/gallery.css')) ? filemtime(public_path('assets/css/gallery.css')) : '1.0' }}">
+<style>
+.adv-gal-centered-header {
+    text-align: center;
+    padding: 32px 24px 20px;
+    background: linear-gradient(180deg, #EEF6FC 0%, #FFFFFF 100%);
+}
+.adv-gal-centered-header .adv-gal-breadcrumb {
+    justify-content: center;
+    margin-bottom: 10px;
+}
+.adv-gal-centered-title {
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    font-weight: 800;
+    color: #083B7A;
+    margin: 6px 0 8px;
+}
+.adv-gal-centered-sub {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #475569;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+.adv-gal-collage-section {
+    padding: 18px 24px 36px;
+    background: #FFFFFF;
+    overflow: hidden;
+}
+.adv-gal-collage-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+    align-items: center;
+}
+.adv-gal-collage-item {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 26px rgba(8, 59, 122, 0.12);
+    border: 4px solid #FFFFFF;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #F1F5F9;
+}
+.adv-gal-collage-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.adv-gal-collage-item:hover {
+    transform: rotate(0deg) scale(1.03) !important;
+    box-shadow: 0 18px 34px rgba(8, 59, 122, 0.2);
+    z-index: 3;
+}
+.collage-1 { grid-column: span 3; height: 210px; transform: rotate(-2.5deg); }
+.collage-2 { grid-column: span 3; height: 245px; transform: rotate(1.8deg) translateY(-6px); }
+.collage-3 { grid-column: span 3; height: 200px; transform: rotate(-1.5deg) translateY(6px); }
+.collage-4 { grid-column: span 3; height: 235px; transform: rotate(2.4deg); }
+.collage-5 { grid-column: span 4; height: 215px; transform: rotate(1.4deg); }
+.collage-6 { grid-column: span 4; height: 230px; transform: rotate(-1.8deg) translateY(-4px); }
+.collage-7 { grid-column: span 4; height: 210px; transform: rotate(2deg); }
+
+@media (max-width: 991px) {
+    .adv-gal-collage-grid { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .collage-1, .collage-2, .collage-3, .collage-4 { grid-column: span 3; height: 180px; }
+    .collage-5, .collage-6, .collage-7 { grid-column: span 2; height: 165px; }
+}
+@media (max-width: 600px) {
+    .adv-gal-collage-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .collage-1, .collage-2, .collage-3, .collage-4, .collage-5, .collage-6 { grid-column: span 1; height: 145px; transform: rotate(0deg); }
+    .collage-7 { grid-column: span 2; height: 160px; transform: rotate(0deg); }
+}
+</style>
 @endsection
 
 @section('content')
 <main id="main" class="main-content-wrapper adv-gallery-page-wrapper">
 
     <!-- =========================================================================
-         1. HERO SECTION: "MOMENTS THAT MATTER" & SCULPTED CAMPUS VISUAL
+         1. CENTERED TOP HEADING & ANGLED STUDENT ACTIVITY COLLAGE
          ========================================================================= -->
-    <section class="adv-gal-hero-section">
-        <div class="adv-gal-hero-canvas">
-            <!-- Background Image & Sky on the Right -->
-            <div class="adv-gal-hero-bg-visual" aria-hidden="true">
-                @php
-                    $galHeroImgRaw = $content['hero_image'] ?? \App\Models\Setting::get('gallery_hero_image', 'assets/images/about-hero-building.jpg');
-                    $galHeroImgUrl = str_starts_with($galHeroImgRaw, 'http') ? $galHeroImgRaw : asset($galHeroImgRaw);
-                @endphp
-                <img src="{{ $galHeroImgUrl }}" alt="Advaita School of Excellence Campus" class="adv-gal-hero-bg-img" loading="eager">
+    <section class="adv-gal-centered-header">
+        <div class="adv-gal-container">
+            <nav class="adv-gal-breadcrumb" aria-label="Breadcrumb">
+                <a href="{{ route('home') }}">Home</a>
+                <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+                <span class="current">Gallery</span>
+            </nav>
 
-                <!-- Floating Script Badge in Sky -->
-                <div class="adv-gal-hero-script-tag" aria-label="More Than A School">
-                    <span class="script-title">More<br>Than A School</span>
-                    <svg class="script-underline" viewBox="0 0 140 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M4 10C36 4 98 4 136 12" stroke="#F37021" stroke-width="3.5" stroke-linecap="round"/>
-                        <path d="M18 14C48 9 92 8 126 15" stroke="#F37021" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
-                    </svg>
-                </div>
+            <span class="adv-gal-eyebrow">MOMENTS THAT MATTER</span>
+            <h1 class="adv-gal-centered-title">Gallery &amp; <span class="adv-gal-accent-text">Campus Life</span></h1>
+            <p class="adv-gal-centered-sub">
+                A glimpse into our vibrant journey — moments of curiosity, sports, cultural celebrations, and joyful learning at Advaita School of Excellence.
+            </p>
+        </div>
+    </section>
+
+    <section class="adv-gal-collage-section" aria-label="Student Activities Photo Collage">
+        <div class="adv-gal-collage-grid">
+            <div class="adv-gal-collage-item collage-1">
+                <img src="{{ asset('assets/images/gallery/gallery-art-circle-kids.jpg') }}" alt="Students in creative art activity" loading="eager">
             </div>
-
-            <!-- Full Width Wave Mask Overlay with ambient blue contour -->
-            <div class="adv-gal-hero-wave-overlay" aria-hidden="true">
-                <svg viewBox="0 0 1440 480" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="galWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#0284C7"/>
-                            <stop offset="50%" stop-color="#38BDF8"/>
-                            <stop offset="100%" stop-color="#60A5FA"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Ambient soft blue aura at far left -->
-                    <path d="M0,60 C90,60 140,160 140,260 C140,360 85,430 0,450 Z" fill="#E8F4FE" opacity="0.85"/>
-                    <!-- Outer vibrant sky-blue contour wave -->
-                    <path d="M0,0 L615,0 C680,110 720,230 685,330 C655,410 590,455 535,480 L0,480 Z" fill="url(#galWaveGrad)" opacity="0.95"/>
-                    <!-- Mid soft blue contour wave -->
-                    <path d="M0,0 L600,0 C665,110 705,230 670,330 C640,410 575,455 520,480 L0,480 Z" fill="#BAE6FD"/>
-                    <!-- Main solid white wave panel covering left side completely -->
-                    <path d="M0,0 L585,0 C650,110 690,230 655,330 C625,410 560,455 505,480 L0,480 Z" fill="#FFFFFF"/>
-                </svg>
+            <div class="adv-gal-collage-item collage-2">
+                <img src="{{ asset('assets/images/gallery/gallery-classroom-learning.jpg') }}" alt="Interactive classroom learning" loading="eager">
             </div>
-
-            <!-- Left Dot Matrix Ambient Decor -->
-            <div class="adv-gal-hero-dots-decor" aria-hidden="true"></div>
-
-            <!-- Left Content Panel -->
-            <div class="adv-gal-hero-left-panel">
-                <div class="adv-gal-hero-content-inner">
-                    <!-- Breadcrumbs -->
-                    <nav class="adv-gal-breadcrumb" aria-label="Breadcrumb">
-                        <a href="{{ route('home') }}">Home</a>
-                        <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <span class="current">Gallery</span>
-                    </nav>
-
-                    <!-- Eyebrow -->
-                    <span class="adv-gal-eyebrow">MOMENTS THAT MATTER</span>
-
-                    <!-- Main Headline -->
-                    <h1 class="adv-gal-hero-title">Gallery</h1>
-
-                    <!-- Subtitle -->
-                    <h2 class="adv-gal-hero-subtitle">
-                        A glimpse into our <span class="adv-gal-accent-text">vibrant journey.</span>
-                    </h2>
-
-                    <!-- Description -->
-                    <p class="adv-gal-hero-desc">
-                        Explore moments of learning, celebration, creativity, and community life at Advaita School of Excellence.
-                    </p>
-                </div>
+            <div class="adv-gal-collage-item collage-3">
+                <img src="{{ asset('assets/images/gallery/science-exhibition.jpg') }}" alt="Student science exhibition project" loading="eager">
+            </div>
+            <div class="adv-gal-collage-item collage-4">
+                <img src="{{ asset('assets/images/gallery/gallery-football-match-sprint.jpg') }}" alt="Students playing football on campus" loading="eager">
+            </div>
+            <div class="adv-gal-collage-item collage-5">
+                <img src="{{ asset('assets/images/gallery/gallery-school-band.jpg') }}" alt="School marching band performance" loading="lazy">
+            </div>
+            <div class="adv-gal-collage-item collage-6">
+                <img src="{{ asset('assets/images/gallery/gallery-parachute-activity.jpg') }}" alt="Outdoor team parachute activity" loading="lazy">
+            </div>
+            <div class="adv-gal-collage-item collage-7">
+                <img src="{{ asset('assets/images/gallery/gallery-splash-pool-fun.jpg') }}" alt="Pre-primary splash pool fun" loading="lazy">
             </div>
         </div>
     </section>

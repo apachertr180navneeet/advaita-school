@@ -14,14 +14,20 @@ document.addEventListener('DOMContentLoaded', function () {
     const sidebarCatLinks = document.querySelectorAll('.adv-blog-cat-item a');
     const subscribeForm = document.getElementById('advBlogSubscribeForm');
 
-    let currentFilter = 'all';
+    const pageWrapper = document.querySelector('.adv-blog-page-wrapper');
+    let currentFilter = pageWrapper?.getAttribute('data-initial-category') || 'all';
     let currentSearch = '';
     let currentSort = 'latest';
+    let currentPage = 1;
+    const perPage = 6;
 
-    // Apply Filter & Search
-    function applyFilters() {
-        let visibleCount = 0;
+    // Apply Filter, Search & Pagination
+    function applyFilters(resetPage = true) {
+        if (resetPage) {
+            currentPage = 1;
+        }
         const query = currentSearch.toLowerCase().trim();
+        const matchingCards = [];
 
         cards.forEach(card => {
             const cardCat = card.getAttribute('data-category') || '';
@@ -32,21 +38,49 @@ document.addEventListener('DOMContentLoaded', function () {
             const matchesSearch = query === '' || cardTitle.includes(query) || cardExcerpt.includes(query) || cardCat.includes(query);
 
             if (matchesCategory && matchesSearch) {
-                card.style.display = '';
-                visibleCount++;
+                matchingCards.push(card);
             } else {
                 card.style.display = 'none';
             }
         });
 
+        const totalPages = Math.max(1, Math.ceil(matchingCards.length / perPage));
+        if (currentPage > totalPages) {
+            currentPage = totalPages;
+        }
+
+        const startIdx = (currentPage - 1) * perPage;
+        const endIdx = startIdx + perPage;
+
+        matchingCards.forEach((card, idx) => {
+            card.style.display = (idx >= startIdx && idx < endIdx) ? '' : 'none';
+        });
+
+        pageButtons.forEach(btn => {
+            if (!btn.classList.contains('prev-btn') && !btn.classList.contains('next-btn')) {
+                const num = parseInt(btn.textContent.trim(), 10);
+                if (!isNaN(num)) {
+                    btn.style.display = num <= totalPages ? '' : 'none';
+                    btn.classList.toggle('active', num === currentPage);
+                }
+            }
+        });
+
         if (emptyState) {
-            if (visibleCount === 0) {
+            if (matchingCards.length === 0) {
                 emptyState.classList.add('visible');
             } else {
                 emptyState.classList.remove('visible');
             }
         }
     }
+
+    if (currentFilter !== 'all') {
+        filterButtons.forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-category') === currentFilter);
+        });
+    }
+    applyFilters(true);
 
     // Category button clicks
     filterButtons.forEach(btn => {
@@ -155,15 +189,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     function setPage(pageNum) {
-        pageButtons.forEach(b => {
-            if (!b.classList.contains('prev-btn') && !b.classList.contains('next-btn')) {
-                if (parseInt(b.textContent.trim(), 10) === pageNum) {
-                    b.classList.add('active');
-                } else {
-                    b.classList.remove('active');
-                }
-            }
-        });
+        currentPage = pageNum;
+        applyFilters(false);
 
         const mainSection = document.getElementById('advBlogMainSection');
         if (mainSection) {

@@ -70,6 +70,21 @@ class PageController extends Controller
         ];
     }
 
+    /**
+     * Shared Vision & Mission statements used consistently across About Us and Vision & Mission pages.
+     *
+     * @return array<string, string>
+     */
+    protected function getSharedVisionMission(): array
+    {
+        return [
+            'vision_title' => Setting::get('vision_title', 'To nurture confident, creative and responsible global citizens.'),
+            'vision_text' => Setting::get('vision_text', 'We envision a progressive learning community where every child discovers their unique potential, builds a strong character and contributes positively to a brighter and better world.'),
+            'mission_title' => Setting::get('mission_title', 'To provide a holistic, value-based education with strong academic foundations.'),
+            'mission_text' => Setting::get('mission_text', 'Through innovative teaching, individual attention, modern facilities and strong NEET/IIT foundation programs, we empower students to achieve excellence in competitive exams and life.'),
+        ];
+    }
+
     public function aboutUs(): View
     {
         $seo = $this->getPageSeo(
@@ -79,12 +94,14 @@ class PageController extends Controller
             'About Advaita School, Parbhani CBSE school history, Vishal Vattamwar, Sanmati Sevabhavi Sanstha, CBSE school management Parbhani'
         );
 
+        $sharedVmv = $this->getSharedVisionMission();
+
         $content = [
             // 1. Hero Section
             'hero_badge' => Setting::get('about_hero_badge', 'ABOUT OUR SCHOOL'),
-            'hero_title' => Setting::get('about_hero_title', 'A Premier CBSE School with a'),
-            'hero_highlight' => Setting::get('about_hero_highlight', 'Stronger Purpose.'),
-            'hero_subtitle' => Setting::get('about_hero_subtitle', 'At Advaita School of Excellence, Parbhani, we believe education extends far beyond classrooms. We build individuals of curiosity, empathy, and resilience.'),
+            'hero_title' => Setting::get('about_hero_title', 'We Build Individuals with'),
+            'hero_highlight' => Setting::get('about_hero_highlight', 'Curiosity.'),
+            'hero_subtitle' => Setting::get('about_hero_subtitle', 'At Advaita School of Excellence, Parbhani, we believe education extends far beyond classrooms. We build individuals of curiosity, empathy and resilience.'),
             'hero_image' => Setting::get('about_hero_image', 'assets/images/about-hero-building.jpg'),
 
             // 2. Built on Values (Story) Section
@@ -92,25 +109,25 @@ class PageController extends Controller
             'story_eyebrow' => Setting::get('about_story_eyebrow', 'BUILT ON A STRONG FOUNDATION'),
             'story_title' => Setting::get('about_story_title', 'Built on Values.'),
             'story_highlight' => Setting::get('about_story_highlight', 'Academic Excellence.'),
-            'story_p1' => Setting::get('about_story_p1', 'At Advaita School of Excellence, we blend academic rigor, character development, and future-focused learning to help every child grow into a confident, compassionate, and capable individual.'),
+            'story_p1' => Setting::get('about_story_p1', 'At Advaita School of Excellence, we blend academic rigor, character development and future-focused learning to help every child grow into a confident, compassionate and capable individual.'),
             'story_p2' => Setting::get('about_story_p2', "Our focus on NEET/IIT foundation and various competitive exams, along with a strong CBSE curriculum, ensures that students are well-prepared for higher education and life's opportunities."),
             'story_badge_title' => Setting::get('about_story_badge_title', 'Best CBSE'),
-            'story_badge_sub' => Setting::get('about_story_badge_sub', 'Result Producer'),
-            'story_badge_tag' => Setting::get('about_story_badge_tag', 'Year after Year'),
-            'stat_students' => Setting::get('about_stat_students', '5000+'),
-            'stat_years' => Setting::get('about_stat_years', '25+'),
-            'stat_satisfaction' => Setting::get('about_stat_satisfaction', '95%'),
+            'story_badge_sub' => Setting::get('about_story_badge_sub', 'Result'),
+            'story_badge_tag' => Setting::get('about_story_badge_tag', 'Year After Year'),
+            'stat_students' => Setting::get('about_stat_students', '4,000'),
+            'stat_years' => Setting::get('about_stat_years', '10+'),
+            'stat_satisfaction' => Setting::get('about_stat_satisfaction', '100%'),
 
-            // 3. Vision, Mission & Values
-            'vision_text' => Setting::get('about_vmv_vision', 'To nurture confident, curious and responsible global citizens equipped to excel in academics and life.'),
-            'mission_text' => Setting::get('about_vmv_mission', 'To provide a safe, value-based learning environment with academic excellence, modern facilities and holistic growth opportunities.'),
+            // 3. Vision, Mission & Values (Shared Source)
+            'vision_text' => $sharedVmv['vision_text'],
+            'mission_text' => $sharedVmv['mission_text'],
 
             // 4. Education for Life (Philosophy) Section
             'philosophy_image' => Setting::get('about_philosophy_image', 'assets/images/student-science-lab.jpg'),
             'philosophy_eyebrow' => Setting::get('about_philosophy_eyebrow', 'PREPARING FOR A BRIGHTER TOMORROW'),
             'philosophy_title' => Setting::get('about_philosophy_title', 'Education for'),
             'philosophy_highlight' => Setting::get('about_philosophy_highlight', 'Not Just Exams.'),
-            'philosophy_desc' => Setting::get('about_philosophy_desc', 'We integrate CBSE academics with a focused NEET/IIT foundation and training for various competitive exams. Our student-centric approach ensures conceptual clarity, critical thinking, and real-world application — helping students achieve success in academics and beyond.'),
+            'philosophy_desc' => Setting::get('about_philosophy_desc', 'We integrate CBSE academics with a focused NEET/IIT foundation and training for various competitive exams. Our student-centric approach ensures conceptual clarity, critical thinking and real-world application — helping students achieve success in academics and beyond.'),
             'philosophy_badge_title' => Setting::get('about_philosophy_badge_title', 'Interactive Learning'),
             'philosophy_badge_sub' => Setting::get('about_philosophy_badge_sub', 'Conceptual Clarity & Beyond Textbooks'),
 
@@ -119,13 +136,13 @@ class PageController extends Controller
             'campus_eyebrow' => Setting::get('about_campus_eyebrow', 'A SPACE TO GROW'),
             'campus_title' => Setting::get('about_campus_title', 'A Space to Learn,'),
             'campus_highlight' => Setting::get('about_campus_highlight', 'Explore and Excel.'),
-            'campus_desc' => Setting::get('about_campus_desc', 'Our modern campus is designed to inspire curiosity, encourage collaboration, and provide the best learning experience. From spacious classrooms to advanced labs and vibrant activity spaces, every corner of Advaita nurtures growth and opportunity.'),
+            'campus_desc' => Setting::get('about_campus_desc', 'Our modern campus is designed to inspire curiosity, encourage collaboration and provide the best learning experience. From spacious classrooms to advanced labs and vibrant activity spaces, every corner of Advaita nurtures growth and opportunity.'),
 
             // 6. Admission Banner Section
             'cta_image' => Setting::get('about_cta_image', 'assets/images/about-cta-students-trio.png'),
             'cta_eyebrow' => Setting::get('about_cta_eyebrow', 'BE A PART OF ADVAITA'),
-            'cta_headline' => Setting::get('about_cta_headline', "Together, let's build brighter tomorrows."),
-            'cta_subtext' => Setting::get('about_cta_subtext', 'Admissions are open for CBSE, NEET/IIT Foundation & Competitive Exam Programmes.'),
+            'cta_headline' => Setting::get('about_cta_headline', "Together, Let's Build a Brighter Tomorrow."),
+            'cta_subtext' => Setting::get('about_cta_subtext', 'Admissions are open for CBSE, NEET/IIT Foundation & Competitive Exams Programs.'),
         ];
 
         $pillars = [
@@ -200,15 +217,17 @@ class PageController extends Controller
             'Advaita vision, school mission, core values, holistic education philosophy, Parbhani school principles'
         );
 
+        $sharedVmv = $this->getSharedVisionMission();
+
         $content = [
             'hero_badge' => Setting::get('vision_hero_badge', 'OUR VISION & MISSION'),
             'hero_title' => Setting::get('vision_hero_title', 'Guiding Young Minds Towards a'),
             'hero_highlight' => Setting::get('vision_hero_highlight', 'Brighter Tomorrow.'),
             'hero_desc' => Setting::get('vision_hero_desc', 'At Advaita School of Excellence, our vision and mission reflect our unwavering commitment to academic excellence, strong values and the all-round development of every child.'),
-            'vision_title' => Setting::get('vision_title', 'To nurture confident, creative and responsible global citizens.'),
-            'vision_text' => Setting::get('vision_text', 'We envision a progressive learning community where every child discovers their unique potential, builds a strong character and contributes positively to a brighter and better world.'),
-            'mission_title' => Setting::get('mission_title', 'To provide a holistic, value-based education with strong academic foundations.'),
-            'mission_text' => Setting::get('mission_text', 'Through innovative teaching, individual attention, world-class infrastructure and strong NEET/IIT foundation programmes, we empower students to achieve excellence in competitive exams and life.'),
+            'vision_title' => $sharedVmv['vision_title'],
+            'vision_text' => $sharedVmv['vision_text'],
+            'mission_title' => $sharedVmv['mission_title'],
+            'mission_text' => $sharedVmv['mission_text'],
             'cta_eyebrow' => Setting::get('vision_cta_eyebrow', 'TOGETHER TOWARDS A BRIGHTER TOMORROW'),
             'cta_headline' => Setting::get('vision_cta_headline', 'Be a Part of the Advaita Journey'),
             'cta_subtext' => Setting::get('vision_cta_subtext', 'Give your child the right start with strong academics, values and endless opportunities.'),
@@ -235,7 +254,7 @@ class PageController extends Controller
         $content = [
             'hero_eyebrow' => Setting::get('chairman_hero_eyebrow', 'FROM THE CHAIRMAN'),
             'hero_title' => Setting::get('chairman_hero_title', 'Building Stronger Foundations for'),
-            'hero_highlight' => Setting::get('chairman_hero_highlight', 'Brighter Tomorrows.'),
+            'hero_highlight' => Setting::get('chairman_hero_highlight', 'Brighter Tomorrow.'),
             'chairman_name' => Setting::get('chairman_name', 'Dr. Sureshji Jain'),
             'chairman_designation' => Setting::get('chairman_designation', 'Chairman, Sanmati Sevabhavi Sanstha'),
             'chairman_quote' => Setting::get('chairman_quote', 'True education is not mere accumulation of facts; it is the ignition of the human spirit to serve society and seek excellence in every endeavor.'),
@@ -249,8 +268,8 @@ class PageController extends Controller
 
             // Bottom CTA Banner
             'cta_eyebrow' => Setting::get('chairman_cta_eyebrow', 'BE A PART OF ADVAITA'),
-            'cta_headline' => Setting::get('chairman_cta_headline', 'Together, let’s build'),
-            'cta_highlight' => Setting::get('chairman_cta_highlight', 'brighter tomorrows.'),
+            'cta_headline' => Setting::get('chairman_cta_headline', 'Together, Let’s Build a'),
+            'cta_highlight' => Setting::get('chairman_cta_highlight', 'Brighter Tomorrow.'),
             'cta_subtext' => Setting::get('chairman_cta_subtext', 'Give your child the right start with strong academics, values and endless opportunities.'),
             'cta_btn1_text' => Setting::get('chairman_cta_btn1_text', 'Book a Campus Visit'),
             'cta_btn1_url' => Setting::get('chairman_cta_btn1_url', ''),
@@ -334,13 +353,13 @@ class PageController extends Controller
             'hero_image' => Setting::get('staff_hero_image', 'assets/images/about-hero-building.jpg'),
 
             'stat1_num' => Setting::get('staff_stat1_num', '80+'),
-            'stat1_label' => Setting::get('staff_stat1_label', 'Total Faculty'),
-            'stat2_num' => Setting::get('staff_stat2_num', '12+'),
+            'stat1_label' => Setting::get('staff_stat1_label', 'Faculty'),
+            'stat2_num' => Setting::get('staff_stat2_num', '10+'),
             'stat2_label' => Setting::get('staff_stat2_label', 'Departments'),
             'stat3_num' => Setting::get('staff_stat3_num', '10+'),
-            'stat3_label' => Setting::get('staff_stat3_label', 'Avg. Years Experience'),
+            'stat3_label' => Setting::get('staff_stat3_label', 'Years Average Experience'),
             'stat4_num' => Setting::get('staff_stat4_num', '100%'),
-            'stat4_label' => Setting::get('staff_stat4_label', 'Postgraduate Trained'),
+            'stat4_label' => Setting::get('staff_stat4_label', 'Trained Teachers'),
 
             'cta_eyebrow' => Setting::get('staff_cta_eyebrow', 'JOIN OUR TEAM'),
             'cta_title_prefix' => Setting::get('staff_cta_title_prefix', 'Want to Teach with'),
@@ -569,6 +588,37 @@ class PageController extends Controller
             'selectedYear',
             'categoryCounts',
             'featuredResults'
+        ));
+    }
+
+    /**
+     * Display the combined How to Apply page (Quick Inquiry Form + Admission Info & Guidelines).
+     */
+    public function howToApply(): View
+    {
+        $infoData = $this->admissionInfo()->getData();
+        $guidelinesData = $this->admissionGuidelines()->getData();
+
+        $seo = $this->getPageSeo(
+            'how_to_apply',
+            'How to Apply & Admission Guidelines - Advaita School of Excellence, Parbhani',
+            'Submit a quick admission enquiry and explore complete CBSE admission steps, age criteria, required documents, and guidelines for Pre-Primary to Grade 10 at Advaita School of Excellence.',
+            'How to apply Advaita School Parbhani, CBSE admission enquiry, school admission process, age criteria, required documents'
+        );
+
+        return view('pages.how-to-apply', array_merge(
+            $infoData,
+            [
+                'guidelinesContent' => $guidelinesData['content'] ?? [],
+                'cutoffDate' => $guidelinesData['cutoffDate'] ?? '30 June',
+                'ageCriteria' => $guidelinesData['ageCriteria'] ?? [],
+                'phasedSchedule' => $guidelinesData['phasedSchedule'] ?? [],
+                'requiredDocuments' => $guidelinesData['requiredDocuments'] ?? [],
+                'procedureSteps' => $guidelinesData['procedureSteps'] ?? [],
+                'classEligibility' => $guidelinesData['classEligibility'] ?? [],
+                'importantInstructions' => $guidelinesData['importantInstructions'] ?? [],
+                'seo' => $seo,
+            ]
         ));
     }
 
@@ -1289,7 +1339,7 @@ class PageController extends Controller
 
         $content = [
             'hero_badge' => Setting::get('facilities_hero_badge', 'OUR CAMPUS'),
-            'hero_title' => Setting::get('facilities_hero_title', 'More than Classrooms, A Place to Grow.'),
+            'hero_title' => Setting::get('facilities_hero_title', 'An Inspiring Smart Campus'),
             'hero_desc' => Setting::get('facilities_hero_desc', 'Our campus is thoughtfully designed to provide a safe, modern and inspiring environment where every child can learn, explore and excel across 10,000 sq. mtrs. of dedicated infrastructure.'),
             'campus_area' => Setting::get('facilities_campus_area', '10,000 Sq. Mtrs. (~2.47 Acres)'),
             'classrooms_count' => Setting::get('facilities_classrooms_count', '25 Smart Classrooms'),
@@ -1323,12 +1373,13 @@ class PageController extends Controller
         $facilityCards = [
             [
                 'image' => Setting::get('facilities_card4_image', 'assets/images/fac-library.jpg'),
+                'images_raw' => Setting::get('facilities_f1_images', "assets/images/fac-library.jpg\nassets/images/gallery/academic-learning.png"),
                 'icon' => 'fa-solid fa-book-bookmark',
-                'badge' => Setting::get('facilities_f1_badge', 'Futuristic Library'),
+                'badge' => Setting::get('facilities_f1_badge', 'Modern Library'),
                 'tag' => Setting::get('facilities_f1_tag', 'CBSE Curriculum'),
                 'tag_style' => 'color: #4338ca; background: #eef2ff; border: 1px solid #c7d2fe;',
                 'spec' => Setting::get('facilities_f1_spec', '10,000+ Volumes'),
-                'title' => Setting::get('facilities_f1_title', 'Well-Equipped Futuristic Library'),
+                'title' => Setting::get('facilities_f1_title', 'Well-Equipped Modern Library'),
                 'desc' => Setting::get('facilities_f1_desc', "A peaceful, high-tech reading sanctuary housing 10,000+ curated volumes, children's literature, encyclopedias, journals, and digital research bays that nurture lifelong inquisitive minds."),
                 'btn' => Setting::get('facilities_f1_btn', 'Explore Library'),
                 'url' => route('gallery'),
@@ -1503,6 +1554,40 @@ class PageController extends Controller
             ],
         ];
 
+
+
+        $defaultSecondaryImages = [
+            1 => ['assets/images/gallery/academic-learning.png', 'assets/images/gallery/gallery-classroom-learning.jpg'],
+            2 => ['assets/images/gallery/cultural.jpg', 'assets/images/gallery/student-life.jpg'],
+            3 => ['assets/images/gallery/robotics-lab.png', 'assets/images/gallery/academic-learning.png'],
+            4 => ['assets/images/gallery/cultural.jpg', 'assets/images/gallery/student-life.jpg'],
+            5 => ['assets/images/gallery/cultural.jpg', 'assets/images/gallery/achievements.jpg'],
+            6 => ['assets/images/gallery/gallery-parachute-activity.jpg', 'assets/images/gallery/yoga.jpg'],
+            7 => ['assets/images/gallery/sports.jpg', 'assets/images/gallery/gallery-sports-field-agility.jpg'],
+            8 => ['assets/images/gallery/sports.jpg', 'assets/images/gallery/gallery-hula-hoop-kid.jpg'],
+            9 => ['assets/images/gallery/gallery-football-juggling-boy.jpg', 'assets/images/gallery/sports.jpg'],
+            10 => ['assets/images/gallery/science-exhibition.jpg', 'assets/images/gallery/gallery-math-science-lab.jpg'],
+            11 => ['assets/images/gallery/computer-lab.png', 'assets/images/gallery/science-exhibition.jpg'],
+            12 => ['assets/images/gallery/gallery-math-science-lab.jpg', 'assets/images/gallery/gallery-classroom-learning.jpg'],
+            13 => ['assets/images/gallery/gallery-classroom-learning.jpg', 'assets/images/gallery/academic.jpg'],
+            14 => ['assets/images/gallery/educational-tour.jpg', 'assets/images/gallery/campus.jpg'],
+            15 => ['assets/images/gallery/yoga.jpg', 'assets/images/gallery/student-life.jpg'],
+        ];
+
+        foreach ($facilityCards as $idx => &$card) {
+            $num = $idx + 1;
+            $raw = Setting::get("facilities_f{$num}_images", '');
+            $parsed = array_values(array_filter(array_map('trim', preg_split('/[\r\n,]+/', (string) $raw) ?: [])));
+            if (empty($parsed)) {
+                $parsed = array_values(array_unique(array_filter(array_merge(
+                    [$card['image']],
+                    $defaultSecondaryImages[$num] ?? []
+                ))));
+            }
+            $card['images'] = $parsed;
+        }
+        unset($card);
+
         return view('pages.facilities', compact('seo', 'content', 'facilityCards'));
     }
 
@@ -1533,7 +1618,7 @@ class PageController extends Controller
         return view('pages.gallery', compact('seo', 'galleryItems', 'categories', 'content'));
     }
 
-    public function blog(): View
+    public function blog(Request $request): View
     {
         $seo = $this->getPageSeo(
             'blog',
@@ -1541,6 +1626,8 @@ class PageController extends Controller
             'Stay updated with school announcements, upcoming events, parenting tips, student articles, and educational insights from Advaita School of Excellence.',
             'Advaita school blog, school news Parbhani, educational articles, student achievements'
         );
+
+        $activeCategory = (string) $request->query('category', 'all');
 
         $content = [
             'hero_badge' => Setting::get('blog_hero_badge', 'ADVAITA CHRONICLES & BLOG'),
@@ -1551,7 +1638,7 @@ class PageController extends Controller
             'hero_image' => Setting::get('blog_hero_image', 'assets/images/about-hero-building.jpg'),
         ];
 
-        return view('pages.blog', compact('seo', 'content'));
+        return view('pages.blog', compact('seo', 'content', 'activeCategory'));
     }
 
     public function mandatoryDisclosure(): View

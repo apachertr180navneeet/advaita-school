@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AcademicProgrammeController as AdminAcademicProgrammeController;
 use App\Http\Controllers\Admin\AcademicResultController as AdminAcademicResultController;
 use App\Http\Controllers\Admin\AdmissionEnquiryController as AdminAdmissionEnquiryController;
+use App\Http\Controllers\Admin\CareerController as AdminCareerController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\CampusVisitController as AdminCampusVisitController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialControll
 use App\Http\Controllers\Admin\WelcomeSectionController as AdminWelcomeSectionController;
 use App\Http\Controllers\Admin\WhyChooseController as AdminWhyChooseController;
 use App\Http\Controllers\AdmissionEnquiryController;
+use App\Http\Controllers\CareerController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
@@ -59,6 +61,7 @@ Route::get('/secondary', fn () => redirect()->route('academics.j-j-foundation', 
 Route::get('/results', [PageController::class, 'results'])->name('results');
 
 // Admissions, Enquiries & Registration
+Route::get('/how-to-apply', [PageController::class, 'howToApply'])->name('how-to-apply');
 Route::get('/admission-info', [PageController::class, 'admissionInfo'])->name('admission-info');
 Route::get('/admission-guidelines', [PageController::class, 'admissionGuidelines'])->name('admission-guidelines');
 Route::get('/admission-guidelines/download', [PageController::class, 'downloadAdmissionGuidelinesPdf'])->name('admission-guidelines.download');
@@ -75,9 +78,11 @@ Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
 Route::get('/blog', [PageController::class, 'blog'])->name('blog');
 Route::get('/mandatory-disclosure', [PageController::class, 'mandatoryDisclosure'])->name('mandatory-disclosure');
 
-// Contact
+// Contact & Careers
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::get('/careers', [CareerController::class, 'index'])->name('careers');
+Route::post('/careers', [CareerController::class, 'store'])->name('careers.store');
 
 /*
 |--------------------------------------------------------------------------
@@ -139,6 +144,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/pages-content', [AdminPageContentController::class, 'index'])->name('pages.index');
         Route::get('/pages-content/{section}/edit', [AdminPageContentController::class, 'edit'])->name('pages.edit');
         Route::patch('/pages-content/{section?}', [AdminPageContentController::class, 'update'])->name('pages.update');
+
+        // Careers Applications Management
+        Route::get('/careers', [AdminCareerController::class, 'index'])->name('careers.index');
+        Route::get('/careers/{id}/download', [AdminCareerController::class, 'downloadResume'])->name('careers.download');
+        Route::patch('/careers/{id}/status', [AdminCareerController::class, 'updateStatus'])->name('careers.status');
+        Route::delete('/careers/{id}', [AdminCareerController::class, 'destroy'])->name('careers.destroy');
 
         // Global Site & Contact Settings Management
         Route::get('/site-settings', [AdminSiteSettingController::class, 'index'])->name('site-settings.index');

@@ -25,7 +25,7 @@ class SiteSettingSeeder extends Seeder
             'site_email_primary' => 'admissions.advaita@gmail.com',
             'site_email_admissions' => 'admissions.advaita@gmail.com',
             'site_email_principal' => 'principal.advaita2019@gmail.com',
-            'site_address' => '394, Madhav Nagar, Gangakhed Rd, Brahmangaon, Tq. Dist. Parbhani (MS)',
+            'site_address' => '394, Madhav Nagar, Gangakhed Rd, Brahmangaon, Tq. Dist. Parbhani (MH)',
             'site_school_hours' => 'Mon – Sat | 8:00 AM – 3:00 PM',
             'site_office_hours' => 'Mon – Sat | 9:00 AM – 5:00 PM',
             'site_facebook_url' => 'https://facebook.com',

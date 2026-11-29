@@ -29,7 +29,7 @@
                 <img src="{{ $heroImgUrl }}" alt="Advaita School of Excellence Campus" class="about-hero-bg-img" loading="eager">
                 <!-- Floating Script Badge in Sky -->
                 <div class="about-hero-script-tag">
-                    <span class="script-title">More<br>Than A School</span>
+                    <span class="script-title">More<br>Than a School</span>
                     <svg class="script-underline" viewBox="0 0 140 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M4 10C36 4 98 4 136 12" stroke="#F37021" stroke-width="3.5" stroke-linecap="round"/>
                         <path d="M18 14C48 9 92 8 126 15" stroke="#F37021" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
@@ -51,8 +51,8 @@
 
                     <span class="about-eyebrow">— {{ $content['hero_badge'] ?? 'WELCOME TO' }} —</span>
                     <h1 class="about-hero-title">
-                        {{ $content['hero_title'] ?? 'A Premier CBSE School with a' }}<br>
-                        <span class="about-text-orange">{{ $content['hero_highlight'] ?? 'Stronger Purpose.' }}</span>
+                        {{ $content['hero_title'] ?? 'We Build Individuals with' }}<br>
+                        <span class="about-text-orange">{{ $content['hero_highlight'] ?? 'Curiosity.' }}</span>
                     </h1>
                     
                     <div class="about-hero-highlights">
@@ -168,8 +168,8 @@
                             </div>
                             <div class="story-badge-text">
                                 <span class="story-badge-bold">{{ $content['story_badge_title'] ?? 'Best CBSE' }}</span>
-                                <span class="story-badge-bold">{{ $content['story_badge_sub'] ?? 'Result Producer' }}</span>
-                                <span class="story-badge-sub">{{ $content['story_badge_tag'] ?? 'Year after Year' }}</span>
+                                <span class="story-badge-bold">{{ $content['story_badge_sub'] ?? 'Result' }}</span>
+                                <span class="story-badge-sub">{{ $content['story_badge_tag'] ?? 'Year After Year' }}</span>
                             </div>
                             <div class="story-badge-arrow">
                                 <i class="fa-solid fa-chevron-right"></i>
@@ -201,17 +201,17 @@
                                 <i class="fa-solid fa-graduation-cap"></i>
                             </div>
                             <div class="stat-meta">
-                                <span class="stat-num">{{ $content['stat_students'] ?? '5000+' }}</span>
+                                <span class="stat-num">{{ $content['stat_students'] ?? '4,000' }}</span>
                                 <span class="stat-lbl">Happy Students</span>
                             </div>
                         </div>
 
                         <div class="about-stat-item">
                             <div class="stat-icon-square stat-icon-badge">
-                                <span class="stat-badge-inner">{{ $content['stat_years'] ?? '25+' }}</span>
+                                <span class="stat-badge-inner">{{ $content['stat_years'] ?? '10+' }}</span>
                             </div>
                             <div class="stat-meta">
-                                <span class="stat-num">{{ $content['stat_years'] ?? '25+' }}</span>
+                                <span class="stat-num">{{ $content['stat_years'] ?? '10+' }} Years</span>
                                 <span class="stat-lbl">Years of Academic Legacy</span>
                             </div>
                         </div>
@@ -221,7 +221,7 @@
                                 <i class="fa-regular fa-face-smile"></i>
                             </div>
                             <div class="stat-meta">
-                                <span class="stat-num">{{ $content['stat_satisfaction'] ?? '95%' }}</span>
+                                <span class="stat-num">{{ $content['stat_satisfaction'] ?? '100%' }}</span>
                                 <span class="stat-lbl">Parent Satisfaction</span>
                             </div>
                         </div>
@@ -318,7 +318,7 @@
                         </div>
                         <div class="philosophy-pill-item">
                             <span class="pill-badge-icon badge-blue"><i class="fa-solid fa-check"></i></span>
-                            <span class="pill-item-text">Beyond Text Learning</span>
+                            <span class="pill-item-text">Beyond Textbook Learning</span>
                         </div>
                         <div class="philosophy-pill-item">
                             <span class="pill-badge-icon badge-blue"><i class="fa-solid fa-check"></i></span>
@@ -384,8 +384,8 @@
                     <div class="apart-icon-box apart-orange">
                         <i class="fa-solid fa-certificate"></i>
                     </div>
-                    <h4 class="apart-title">Best CBSE<br>Results Producer</h4>
-                    <p class="apart-desc">Consistent academic excellence year after year.</p>
+                    <h4 class="apart-title">Best CBSE<br>Result</h4>
+                    <p class="apart-desc">Year After Year.</p>
                 </div>
 
                 <!-- Card 2 -->
@@ -430,7 +430,7 @@
                         <i class="fa-solid fa-shield-heart"></i>
                     </div>
                     <h4 class="apart-title">Safe &amp; Supportive<br>Environment</h4>
-                    <p class="apart-desc">A campus where every child feels valued and secure.</p>
+                    <p class="apart-desc">A campus where every child feels <strong>Valued and Safe</strong>.</p>
                 </div>
             </div>
         </div>
@@ -506,12 +506,12 @@
 
                 <!-- Heading -->
                 <h2 class="headline">
-                    {{ $content['cta_headline'] ?? "Together, let's build brighter tomorrows." }}
+                    {{ $content['cta_headline'] ?? "Together, Let's Build a Brighter Tomorrow." }}
                 </h2>
 
                 <!-- Description -->
                 <p class="subtext">
-                    {{ $content['cta_subtext'] ?? 'Admissions are open for CBSE, NEET/IIT Foundation & Competitive Exam Programmes.' }}
+                    {{ $content['cta_subtext'] ?? 'Admissions are open for CBSE, NEET/IIT Foundation & Competitive Exams Programs.' }}
                 </p>
 
                 <!-- Buttons -->

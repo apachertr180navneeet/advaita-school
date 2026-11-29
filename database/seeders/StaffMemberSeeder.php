@@ -248,7 +248,7 @@ class StaffMemberSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'name' => 'Mr. Dinesh Halge',
+                'name' => 'Dr. Dinesh Halge',
                 'designation' => 'TGT - Science',
                 'qualification' => 'B.Sc., B.D.S.',
                 'badge_color' => 'cyan',
