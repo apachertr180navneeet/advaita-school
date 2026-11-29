@@ -33,10 +33,10 @@ class WelcomeSectionController extends Controller
             'heading_prefix' => Setting::get('welcome_heading_prefix', 'Welcome to'),
             'heading_brand' => Setting::get('welcome_heading_brand', 'Advaita School of Excellence'),
             'quote' => Setting::get('welcome_quote', 'At Advaita School of Excellence, we believe education is more than academic achievement. It is about developing confident, responsible and compassionate individuals who are prepared for the future.'),
-            'description' => Setting::get('welcome_description', 'Established with a deep commitment to educational excellence, Advaita School of Excellence provides a seamless educational journey from Play Group onwards. We harmonize rigorous CBSE academic standards with experiential learning, cultural values, and modern 21st-century competencies.'),
+            'description' => Setting::get('welcome_description', 'Established with a deep commitment to educational excellence, Advaita School of Excellence provides a seamless educational journey from Playgroup to Grade 10. We harmonize rigorous CBSE academic standards with experiential learning, cultural values, and modern 21st-century competencies.'),
 
             'feat_1_title' => Setting::get('welcome_feat_1_title', 'Academic Excellence'),
-            'feat_1_sub' => Setting::get('welcome_feat_1_sub', 'Strong foundation for brighter futures'),
+            'feat_1_sub' => Setting::get('welcome_feat_1_sub', 'Strong foundation for brighter future'),
             'feat_1_icon' => Setting::get('welcome_feat_1_icon', 'fa-solid fa-book-open'),
 
             'feat_2_title' => Setting::get('welcome_feat_2_title', 'Holistic Development'),

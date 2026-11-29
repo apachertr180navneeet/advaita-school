@@ -35,6 +35,14 @@ class SiteSettingController extends Controller
             'site_linkedin_url' => Setting::get('site_linkedin_url', 'https://linkedin.com'),
             'site_google_map_embed' => Setting::get('site_google_map_embed', 'https://maps.google.com/maps?q=Advaita+School+of+Excellence,+Parbhani&t=&z=15&ie=UTF8&iwloc=&output=embed'),
             'site_google_map_link' => Setting::get('site_google_map_link', 'https://www.google.com/maps/place/Advaita+School+of+Excellence/@19.2634,76.7749,17z/'),
+            'site_ticker_enabled' => Setting::get('site_ticker_enabled', '1'),
+            'site_announcement_ticker' => Setting::get('site_announcement_ticker', 'Parbhani No. 1 School · Maharashtra No. 14 Ranked School · Admissions Open 2026–27 / 2027–28 · Trusted by 4,000+ Families & Students'),
+            'popup_enabled' => Setting::get('popup_enabled', '1'),
+            'popup_badge' => Setting::get('popup_badge', 'ADMISSIONS OPEN: 2026–27 / 2027–28'),
+            'popup_title' => Setting::get('popup_title', 'Parbhani No. 1 & Maharashtra No. 14'),
+            'popup_stat_1' => Setting::get('popup_stat_1', '4,000+ Families / Students'),
+            'popup_stat_2' => Setting::get('popup_stat_2', 'Parbhani No. 1 Recognition'),
+            'popup_stat_3' => Setting::get('popup_stat_3', 'Maharashtra No. 14'),
         ];
 
         return view('admin.site-settings.index', compact('settings'));
@@ -65,9 +73,21 @@ class SiteSettingController extends Controller
             'site_linkedin_url' => ['nullable', 'url', 'max:255'],
             'site_google_map_embed' => ['nullable', 'string', 'max:1000'],
             'site_google_map_link' => ['nullable', 'string', 'max:1000'],
+            'site_ticker_enabled' => ['nullable', 'in:0,1'],
+            'site_announcement_ticker' => ['nullable', 'string', 'max:500'],
+            'popup_enabled' => ['nullable', 'in:0,1'],
+            'popup_badge' => ['nullable', 'string', 'max:150'],
+            'popup_title' => ['nullable', 'string', 'max:200'],
+            'popup_stat_1' => ['nullable', 'string', 'max:120'],
+            'popup_stat_2' => ['nullable', 'string', 'max:120'],
+            'popup_stat_3' => ['nullable', 'string', 'max:120'],
         ]);
 
         foreach ($validated as $key => $value) {
+            if (in_array($key, ['site_ticker_enabled', 'popup_enabled'], true)) {
+                Setting::set($key, $value === '1' ? '1' : '0');
+                continue;
+            }
             Setting::set($key, $value ? trim($value) : null);
         }
 

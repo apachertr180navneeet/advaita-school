@@ -321,7 +321,7 @@
 
                     <!-- Explanatory Paragraph -->
                     <p class="adv-welcome-desc">
-                        {{ $welcomeSettings['description'] ?? 'Established with a deep commitment to educational excellence, Advaita School of Excellence provides a seamless educational journey from Play Group onwards. We harmonize rigorous CBSE academic standards with experiential learning, cultural values, and modern 21st-century competencies.' }}
+                        {{ $welcomeSettings['description'] ?? 'Established with a deep commitment to educational excellence, Advaita School of Excellence provides a seamless educational journey from Playgroup to Grade 10. We harmonize rigorous CBSE academic standards with experiential learning, cultural values, and modern 21st-century competencies.' }}
                     </p>
 
                     <!-- 4 Core Feature Cards (2x2 Grid) -->
@@ -334,7 +334,7 @@
                             </div>
                             <div class="adv-feature-info">
                                 <h3 class="adv-feature-heading">{{ $welcomeSettings['feat_1_title'] ?? 'Academic Excellence' }}</h3>
-                                <p class="adv-feature-subtext">{{ $welcomeSettings['feat_1_sub'] ?? 'Strong foundation for brighter futures' }}</p>
+                                <p class="adv-feature-subtext">{{ $welcomeSettings['feat_1_sub'] ?? 'Strong foundation for brighter future' }}</p>
                             </div>
                         </div>
 
@@ -446,13 +446,20 @@
                                     if ($lbl === 'Digital Maths Lab') {
                                         if (is_array($t)) { $t['label'] = 'Maths Lab'; } else { $t = 'Maths Lab'; }
                                     }
-                                    if ($lbl === 'Futuristic Library' || (is_array($t) && ($t['label'] ?? '') === 'Futuristic Library')) {
+                                    if ($lbl === 'Futuristic Library' || $lbl === 'Modern Library') {
+                                        if (is_array($t)) { $t['label'] = 'Modern Library'; } else { $t = 'Modern Library'; }
                                         $hasLibrary = true;
+                                    }
+                                    if ($lbl === 'Language Lab' || $lbl === 'Digital Language Learning') {
+                                        if (is_array($t)) { $t['label'] = 'Digital Language Learning'; } else { $t = 'Digital Language Learning'; }
+                                    }
+                                    if ($lbl === 'Co-Curricular') {
+                                        if (is_array($t)) { $t['label'] = 'Co-curricular Activities'; } else { $t = 'Co-curricular Activities'; }
                                     }
                                 }
                                 unset($t);
                                 if (! $hasLibrary && (int) ($pillar->order ?? 0) === 1) {
-                                    $pillarTags[] = ['label' => 'Futuristic Library', 'icon' => 'fa-solid fa-book-open'];
+                                    $pillarTags[] = ['label' => 'Modern Library', 'icon' => 'fa-solid fa-book-open'];
                                 }
                             @endphp
                             <div class="adv-pillar-tags-grid">
@@ -746,13 +753,13 @@
                     <!-- Floating Action Pods -->
                     <div class="adv-visit-action-pods">
                         
-                        <!-- Pod 1: Book A Campus Visit -->
+                        <!-- Pod 1: Book a Campus Visit -->
                         <a href="{{ $campusVisit['btn_url'] ?? '#contact' }}" class="adv-visit-pod-orange">
                             <div class="pod-icon-box">
                                 <i class="fa-solid fa-calendar-days"></i>
                             </div>
                             <div class="pod-text-box">
-                                <span class="pod-title">{{ $campusVisit['btn_title'] ?? 'Book A Campus Visit' }}</span>
+                                <span class="pod-title">{{ $campusVisit['btn_title'] ?? 'Book a Campus Visit' }}</span>
                                 <span class="pod-sub">{{ $campusVisit['btn_sub'] ?? 'Pick A Slot · Free' }}</span>
                             </div>
                             <div class="pod-arrow-btn">
@@ -993,7 +1000,7 @@
             </div>
 
             @php
-                $activeFaqs = isset($faqs) && $faqs->count() > 0 ? $faqs->take(5) : collect();
+                $activeFaqs = isset($faqs) && $faqs->count() > 0 ? $faqs : collect();
             @endphp
 
             @if($activeFaqs->isNotEmpty())
@@ -1024,6 +1031,7 @@
         </div>
     </section>
 
+    @if(\App\Models\Setting::get('popup_enabled', '1') === '1')
     <!-- ====================================================================
          ADMISSION OPEN ON-LOAD POPUP MODAL
          ==================================================================== -->
@@ -1037,8 +1045,20 @@
 
             <div class="adv-onload-card">
                 <a href="{{ route('online-registration') }}" class="adv-onload-poster-link" title="Apply for Admission">
-                    <img src="{{ asset('assets/images/onload-admission-popup.jpg') }}" alt="Admissions Open 2027-28 - Advaita School of Excellence" class="adv-onload-poster-img" loading="eager">
+                    <img src="{{ asset('assets/images/onload-admission-popup.jpg') }}" alt="Admissions Open 2026-27 / 2027-28 - Advaita School of Excellence" class="adv-onload-poster-img" loading="eager">
                 </a>
+
+                <div class="adv-onload-highlights">
+                    <div class="adv-onload-badge-pill">
+                        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                        <span>{{ \App\Models\Setting::get('popup_badge', 'ADMISSIONS OPEN: 2026–27 / 2027–28') }}</span>
+                    </div>
+                    <div class="adv-onload-stats-row">
+                        <span class="adv-onload-stat-chip"><i class="fa-solid fa-users" aria-hidden="true"></i> {{ \App\Models\Setting::get('popup_stat_1', '4,000+ Families / Students') }}</span>
+                        <span class="adv-onload-stat-chip highlight"><i class="fa-solid fa-trophy" aria-hidden="true"></i> {{ \App\Models\Setting::get('popup_stat_2', 'Parbhani No. 1 Recognition') }}</span>
+                        <span class="adv-onload-stat-chip"><i class="fa-solid fa-award" aria-hidden="true"></i> {{ \App\Models\Setting::get('popup_stat_3', 'Maharashtra No. 14') }}</span>
+                    </div>
+                </div>
 
                 <div class="adv-onload-footer-actions">
                     <a href="{{ route('online-registration') }}" class="adv-onload-btn-primary">
@@ -1053,6 +1073,7 @@
             </div>
         </div>
     </div>
+    @endif
 
 </main>
 @endsection

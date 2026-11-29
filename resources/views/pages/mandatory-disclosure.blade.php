@@ -73,6 +73,22 @@
          ========================================================================= -->
     <section class="disclosure-main-section">
         <div class="disclosure-container">
+            @if(!($isPublished ?? false))
+            <div class="disclosure-draft-notice" style="max-width: 780px; margin: 20px auto 40px; padding: 36px 28px; background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 20px; text-align: center;">
+                <div style="width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 16px; background: #F37021; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 24px;">
+                    <i class="fa-solid fa-file-shield"></i>
+                </div>
+                <span style="display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #c2410c; background: #ffedd5; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;">DRAFT · PENDING DOCUMENT VERIFICATION</span>
+                <h2 style="font-size: 1.5rem; font-weight: 800; color: #083B7A; margin-bottom: 12px;">Mandatory Public Disclosure Documents Coming Soon</h2>
+                <p style="font-size: 0.95rem; color: #475569; line-height: 1.65; max-width: 620px; margin: 0 auto 22px;">
+                    {{ $content['pending_notice'] ?? 'Official CBSE Mandatory Public Disclosure PDF documents are currently under verification and will be published shortly. For any immediate compliance or admission queries, please contact our school office.' }}
+                </p>
+                <a href="{{ route('contact') }}" class="btn-primary-pill" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; background: #083B7A; color: #ffffff; font-weight: 700; text-decoration: none;">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Contact School Office</span>
+                </a>
+            </div>
+            @else
             <div class="disclosure-accordions-stack">
 
                 <!-- SECTION A: GENERAL INFORMATION -->
@@ -568,6 +584,7 @@
                     <span>Chat on WhatsApp</span>
                 </a>
             </div>
+            @endif
         </div>
     </section>
 

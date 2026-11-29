@@ -94,15 +94,15 @@
                 </a>
                 <a href="{{ route('academics.pre-primary') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-shapes"></i>
-                    <span>Pre-Primary (Nursery–UKG)</span>
+                    <span>Pre-Primary (Play Group–UKG)</span>
                 </a>
                 <a href="{{ route('academics.primary') }}" class="acad-pill-btn active">
                     <i class="fa-solid fa-book-open-reader"></i>
                     <span>Primary Wing (1–5)</span>
                 </a>
-                <a href="{{ route('academics.secondary') }}" class="acad-pill-btn">
+                <a href="{{ route('academics.j-j-foundation') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-atom"></i>
-                    <span>Secondary (6–10)</span>
+                    <span>J / J Foundation (6–10)</span>
                 </a>
                 <a href="{{ route('results') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-award"></i>

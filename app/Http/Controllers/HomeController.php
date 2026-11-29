@@ -66,10 +66,10 @@ class HomeController extends Controller
             'heading_prefix' => Setting::get('welcome_heading_prefix', 'Welcome to'),
             'heading_brand' => Setting::get('welcome_heading_brand', 'Advaita School of Excellence'),
             'quote' => Setting::get('welcome_quote', 'At Advaita School of Excellence, we believe education is more than academic achievement. It is about developing confident, responsible and compassionate individuals who are prepared for the future.'),
-            'description' => Setting::get('welcome_description', 'Established with a deep commitment to educational excellence, Advaita School of Excellence provides a seamless educational journey from Play Group onwards. We harmonize rigorous CBSE academic standards with experiential learning, cultural values, and modern 21st-century competencies.'),
+            'description' => Setting::get('welcome_description', 'Established with a deep commitment to educational excellence, Advaita School of Excellence provides a seamless educational journey from Playgroup to Grade 10. We harmonize rigorous CBSE academic standards with experiential learning, cultural values, and modern 21st-century competencies.'),
 
             'feat_1_title' => Setting::get('welcome_feat_1_title', 'Academic Excellence'),
-            'feat_1_sub' => Setting::get('welcome_feat_1_sub', 'Strong foundation for brighter futures'),
+            'feat_1_sub' => Setting::get('welcome_feat_1_sub', 'Strong foundation for brighter future'),
             'feat_1_icon' => Setting::get('welcome_feat_1_icon', 'fa-solid fa-book-open'),
 
             'feat_2_title' => Setting::get('welcome_feat_2_title', 'Holistic Development'),
@@ -98,7 +98,7 @@ class HomeController extends Controller
         $pillarSettings = [
             'eyebrow' => Setting::get('pillar_section_eyebrow', 'WHAT MAKES ADVAITA SPECIAL'),
             'title_1' => Setting::get('pillar_section_title_1', 'Three pillars that shape'),
-            'title_2' => Setting::get('pillar_section_title_2', 'brighter futures.'),
+            'title_2' => Setting::get('pillar_section_title_2', 'brighter future.'),
             'subtitle' => Setting::get('pillar_section_subtitle', 'At Advaita, everything we do is driven by a clear purpose — to create an environment where children learn, grow, and discover their unique potential.'),
             'cta_text' => Setting::get('pillar_section_cta_text', 'Discover the Advaita Difference'),
             'cta_url' => Setting::get('pillar_section_cta_url', '#why-choose'),
@@ -131,7 +131,7 @@ class HomeController extends Controller
             'feat_2_sub' => Setting::get('campus_visit_feat_2_sub', 'On-call & on-campus'),
             'feat_3_title' => Setting::get('campus_visit_feat_3_title', 'No obligation'),
             'feat_3_sub' => Setting::get('campus_visit_feat_3_sub', 'Just a friendly chat'),
-            'btn_title' => Setting::get('campus_visit_btn_title', 'Book A Campus Visit'),
+            'btn_title' => Setting::get('campus_visit_btn_title', 'Book a Campus Visit'),
             'btn_sub' => Setting::get('campus_visit_btn_sub', 'Pick A Slot · Free'),
             'btn_url' => Setting::get('campus_visit_btn_url', '#contact'),
             'phone_label' => Setting::get('campus_visit_phone_label', 'TALK TO OUR COUNSELLOR'),
@@ -169,7 +169,6 @@ class HomeController extends Controller
         $faqs = Faq::where('is_active', true)
             ->orderBy('order', 'asc')
             ->orderBy('id', 'asc')
-            ->take(5)
             ->get();
 
         $faqSettings = [

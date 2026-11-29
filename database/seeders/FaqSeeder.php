@@ -38,10 +38,29 @@ class FaqSeeder extends Seeder
                 'answer' => 'Student safety is our foremost priority. Our campus features 24/7 high-resolution CCTV monitoring, controlled access entry gates with security personnel, GPS-enabled school transport with certified drivers and female attendants, an equipped medical infirmary with qualified nursing care, and rigorous child protection policies across all premises.',
                 'order' => 5,
             ],
+            [
+                'question' => 'What is the fee structure of the school?',
+                'answer' => "For detailed information about the school's fee structure, please contact the admissions team. Our team will be happy to assist you with the applicable fee details.",
+                'order' => 6,
+            ],
         ];
 
+        // Remove any duplicate FAQ rows before syncing
+        $seen = [];
+        foreach (Faq::orderBy('id')->get() as $existing) {
+            $norm = strtolower(trim($existing->question));
+            if (isset($seen[$norm])) {
+                $existing->delete();
+            } else {
+                $seen[$norm] = true;
+            }
+        }
+
         foreach ($faqs as $faq) {
-            Faq::create($faq);
+            Faq::updateOrCreate(
+                ['question' => $faq['question']],
+                array_merge($faq, ['is_active' => true])
+            );
         }
     }
 }

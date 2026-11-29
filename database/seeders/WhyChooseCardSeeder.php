@@ -72,7 +72,7 @@ class WhyChooseCardSeeder extends Seeder
                 'badge_number' => '06',
                 'theme_color' => 'cyan',
                 'title' => 'Strong Academic Results',
-                'description' => 'Consistent 100% board examination pass records, state & national Olympiad ranks, and successful career placements in premier universities.',
+                'description' => 'Consistent 100% Pass Rate in CBSE board examinations along with strong state & national Olympiad achievements.',
                 'image' => 'assets/images/adv-choose-6.jpg',
                 'is_active' => true,
             ],

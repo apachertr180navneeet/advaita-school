@@ -70,9 +70,9 @@
                             <i class="fa-solid fa-calculator"></i>
                             <span>Primary (Classes 1–5)</span>
                         </a>
-                        <a href="{{ route('academics.secondary') }}" class="btn-outline-pill">
+                        <a href="{{ route('academics.j-j-foundation') }}" class="btn-outline-pill">
                             <i class="fa-solid fa-atom"></i>
-                            <span>Secondary &amp; IIT Foundation</span>
+                            <span>J / J Foundation &amp; IIT Track</span>
                         </a>
                     </div>
                 </div>
@@ -94,15 +94,15 @@
                 </a>
                 <a href="{{ route('academics.pre-primary') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-shapes"></i>
-                    <span>Pre-Primary (Nursery–UKG)</span>
+                    <span>Pre-Primary (Play Group–UKG)</span>
                 </a>
                 <a href="{{ route('academics.primary') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-book-open-reader"></i>
                     <span>Primary Wing (1–5)</span>
                 </a>
-                <a href="{{ route('academics.secondary') }}" class="acad-pill-btn">
+                <a href="{{ route('academics.j-j-foundation') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-atom"></i>
-                    <span>Secondary (6–10)</span>
+                    <span>J / J Foundation (6–10)</span>
                 </a>
                 <a href="{{ route('results') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-award"></i>
@@ -237,27 +237,27 @@
                     </div>
                 </a>
 
-                <!-- Stage 4: Secondary Stage (Classes 9-10) -->
-                <a href="{{ route('academics.secondary') }}" class="acad-stage-card">
+                <!-- Stage 4: J / J Foundation (Grades 6-10) -->
+                <a href="{{ route('academics.j-j-foundation') }}" class="acad-stage-card">
                     <div class="acad-stage-thumb">
-                        <img src="{{ asset('assets/images/about-philosophy-student.jpg') }}" alt="Secondary Stage Students at Advaita" loading="lazy">
+                        <img src="{{ asset('assets/images/about-philosophy-student.jpg') }}" alt="J / J Foundation Students at Advaita" loading="lazy">
                         <span class="stage-badge-top purple">
-                            <i class="fa-solid fa-atom me-1"></i> Ages 14–16 · Secondary Track
+                            <i class="fa-solid fa-atom me-1"></i> Grades 6–10 · J / J Foundation
                         </span>
                     </div>
                     <div class="acad-stage-body">
                         <div class="acad-stage-header">
-                            <h3 class="acad-stage-title">Secondary Stage</h3>
-                            <span class="acad-stage-classes">Classes 9 &amp; 10 (Grades IX–X)</span>
+                            <h3 class="acad-stage-title">J / J Foundation</h3>
+                            <span class="acad-stage-classes">Grades 6 to 10 (Classes VI–X)</span>
                         </div>
-                        <p class="acad-stage-desc">Consistent 100% CBSE Class 10 Board results paired with integrated NEET/IIT Foundation mentoring and high-tech labs.</p>
+                        <p class="acad-stage-desc">Consistent 100% CBSE Class 10 Board Pass Rate paired with integrated NEET/IIT Foundation mentoring and high-tech labs.</p>
                         <ul class="stage-highlights-list">
                             <li><i class="fa-solid fa-circle-check"></i> 100% Board Pass Rate (District 1st Topper)</li>
                             <li><i class="fa-solid fa-circle-check"></i> Integrated JEE / NEET Milestone series</li>
                             <li><i class="fa-solid fa-circle-check"></i> Composite Science &amp; Robotics Labs</li>
                         </ul>
                         <div class="stage-card-footer-btn">
-                            <span>Explore Secondary &amp; IIT Track</span>
+                            <span>Explore J / J Foundation</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </div>
                     </div>
@@ -627,7 +627,7 @@
                     <i class="fa-solid fa-sparkles"></i> ADMISSIONS OPEN FOR ACADEMIC SESSION 2027–28
                 </span>
                 <h2>{{ $content['cta_headline'] ?? 'Give Your Child the Advaita Advantage.' }}</h2>
-                <p>{{ $content['cta_subtext'] ?? 'A strong academic foundation today, for a brighter and bolder tomorrow.' }} Enrol now across Pre-Primary, Primary, and Secondary Wings.</p>
+                <p>{{ $content['cta_subtext'] ?? 'A strong academic foundation today, for a brighter and bolder tomorrow.' }} Enrol now across Pre-Primary, Primary, and J / J Foundation.</p>
 
                 <div class="sec-contact-chips">
                     <a href="tel:{{ preg_replace('/[^0-9+]/', '', \App\Models\Setting::get('site_phone_primary', '+91 9689898973')) }}" class="sec-contact-chip">

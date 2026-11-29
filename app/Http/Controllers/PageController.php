@@ -427,7 +427,7 @@ class PageController extends Controller
             'play_facilities_desc' => Setting::get('pre_play_facilities_desc', 'Spacious outdoor lawn playgrounds, splash pool, ball pool, crawl tunnels, and soft play areas engineered for safe motor skill development.'),
             'safety_hygiene_desc' => Setting::get('pre_safety_hygiene_desc', 'Round-the-clock CCTV surveillance, child-safe rounded furniture, sanitized play equipment, and dedicated female caretakers for compassionate supervision.'),
             'cta_headline' => Setting::get('pre_cta_headline', 'Give Your Child the Best Start in Life.'),
-            'cta_subtext' => Setting::get('pre_cta_subtext', 'Admissions are now open for Nursery, LKG, and UKG for the upcoming session.'),
+            'cta_subtext' => Setting::get('pre_cta_subtext', 'Admissions are now open for Play Group, Nursery, LKG, and UKG for the upcoming session.'),
 
             // Imagery
             'hero_image' => Setting::get('pre_hero_image', 'assets/images/gallery/gallery-painted-hands-girl.jpg'),
@@ -475,13 +475,13 @@ class PageController extends Controller
     {
         $seo = $this->getPageSeo(
             'secondary',
-            'Secondary School (Classes 6 to 10) - Advaita School of Excellence, Parbhani',
-            'Secondary CBSE education (Classes 6-10) with integrated NEET/IIT Foundation, advanced science laboratories, 100% board exam passing record, and competitive mentoring.',
-            'Secondary school CBSE Parbhani, Class 6 to 10, IIT foundation school Parbhani, NEET foundation, CBSE board exam toppers'
+            'J / J Foundation (Grades 6 to 10) - Advaita School of Excellence, Parbhani',
+            'J / J Foundation CBSE education (Grades 6-10) with integrated NEET/IIT Foundation, advanced science laboratories, 100% board exam pass rate, and competitive mentoring.',
+            'J / J Foundation CBSE Parbhani, Grade 6 to 10, IIT foundation school Parbhani, NEET foundation, CBSE board exam toppers'
         );
 
         $content = [
-            'hero_badge' => Setting::get('secondary_hero_badge', 'SECONDARY WING (CLASSES 6 TO 10)'),
+            'hero_badge' => Setting::get('secondary_hero_badge', 'J / J FOUNDATION (GRADES 6 TO 10)'),
             'hero_title' => Setting::get('secondary_hero_title', 'CBSE Excellence & NEET / IIT'),
             'hero_highlight' => Setting::get('secondary_hero_highlight', 'Foundation Pathways.'),
             'hero_desc' => Setting::get('secondary_hero_desc', 'A rigorous secondary programme designed to build top board scores and instill early competitive mastery for India\'s premier entrance examinations.'),
@@ -1563,6 +1563,8 @@ class PageController extends Controller
             'CBSE mandatory disclosure, Affiliation 1130920, school NOC, recognition certificate, SARAS compliance'
         );
 
+        $isPublished = (bool) Setting::get('mandatory_disclosure_published', false);
+
         $content = [
             'hero_badge' => Setting::get('disclosure_hero_badge', 'OUR COMMITMENT'),
             'hero_title' => Setting::get('disclosure_hero_title', 'Mandatory Public Disclosure'),
@@ -1571,11 +1573,12 @@ class PageController extends Controller
             'society_name' => Setting::get('disclosure_society_name', 'Sanmati Sevabhavi Sanstha, Parbhani'),
             'trust_reg_no' => Setting::get('disclosure_trust_reg_no', 'F-3420 (Parbhani)'),
             'principal_qualification' => Setting::get('disclosure_principal_qualification', 'M.Sc., M.Ed., Ph.D.'),
+            'pending_notice' => Setting::get('disclosure_pending_notice', 'Official CBSE Mandatory Public Disclosure PDF documents are currently under verification and will be published shortly. For any immediate compliance or admission queries, please contact our school office.'),
 
             // Imagery
             'hero_image' => Setting::get('disclosure_hero_image', 'assets/images/about-hero-building.jpg'),
         ];
 
-        return view('pages.mandatory-disclosure', compact('seo', 'content'));
+        return view('pages.mandatory-disclosure', compact('seo', 'content', 'isPublished'));
     }
 }

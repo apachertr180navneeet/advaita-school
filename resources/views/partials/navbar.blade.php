@@ -1,5 +1,38 @@
 <!-- Main Navigation Header -->
 <header class="adv-main-header">
+    @if(\App\Models\Setting::get('site_ticker_enabled', '1') === '1')
+    @php
+        $tickerText = \App\Models\Setting::get('site_announcement_ticker', 'Parbhani No. 1 School · Maharashtra No. 14 Ranked School · Admissions Open 2026–27 / 2027–28 · Trusted by 4,000+ Families & Students');
+    @endphp
+    <!-- Top News-Style Scrolling Announcement Ticker -->
+    <div class="adv-announcement-ticker" role="region" aria-label="School Rankings and Announcements">
+        <div class="adv-ticker-badge">
+            <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+            <span>RECOGNITION</span>
+        </div>
+        <div class="adv-ticker-viewport">
+            <div class="adv-ticker-track">
+                <div class="adv-ticker-group">
+                    <span class="adv-ticker-item"><i class="fa-solid fa-award" aria-hidden="true"></i> <strong>Parbhani No. 1</strong></span>
+                    <span class="adv-ticker-sep" aria-hidden="true">•</span>
+                    <span class="adv-ticker-item"><i class="fa-solid fa-ranking-star" aria-hidden="true"></i> <strong>Maharashtra No. 14</strong></span>
+                    <span class="adv-ticker-sep" aria-hidden="true">•</span>
+                    <span class="adv-ticker-item">{{ $tickerText }}</span>
+                    <span class="adv-ticker-sep" aria-hidden="true">•</span>
+                </div>
+                <div class="adv-ticker-group" aria-hidden="true">
+                    <span class="adv-ticker-item"><i class="fa-solid fa-award"></i> <strong>Parbhani No. 1</strong></span>
+                    <span class="adv-ticker-sep">•</span>
+                    <span class="adv-ticker-item"><i class="fa-solid fa-ranking-star"></i> <strong>Maharashtra No. 14</strong></span>
+                    <span class="adv-ticker-sep">•</span>
+                    <span class="adv-ticker-item">{{ $tickerText }}</span>
+                    <span class="adv-ticker-sep">•</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
+
     <!-- Top Utility & Information Bar -->
     <div class="adv-topbar">
         <div class="adv-topbar-container">
@@ -103,7 +136,7 @@
                                         <i class="fa-solid fa-shapes"></i>
                                         <div class="adv-dropdown-link-content">
                                             <span>Pre-Primary</span>
-                                            <span class="adv-dropdown-subtext">Nursery · LKG · UKG</span>
+                                            <span class="adv-dropdown-subtext">Play Group · Nursery · LKG · UKG</span>
                                         </div>
                                         <span class="adv-dropdown-link-badge">New Wing</span>
                                     </a>
@@ -112,16 +145,16 @@
                                     <a href="{{ route('academics.primary') }}" class="adv-dropdown-link {{ request()->routeIs('academics.primary') ? 'active' : '' }}">
                                         <i class="fa-solid fa-book-open-reader"></i>
                                         <div class="adv-dropdown-link-content">
-                                            <span>Primary (Classes 1–5)</span>
+                                            <span>Primary (Grades 1–5)</span>
                                             <span class="adv-dropdown-subtext">Abacus &amp; Olympiads</span>
                                         </div>
                                     </a>
                                 </div>
                                 <div class="adv-dropdown-item">
-                                    <a href="{{ route('academics.secondary') }}" class="adv-dropdown-link {{ request()->routeIs('academics.secondary') ? 'active' : '' }}">
+                                    <a href="{{ route('academics.j-j-foundation') }}" class="adv-dropdown-link {{ request()->routeIs('academics.j-j-foundation', 'academics.secondary') ? 'active' : '' }}">
                                         <i class="fa-solid fa-atom"></i>
                                         <div class="adv-dropdown-link-content">
-                                            <span>Secondary (Classes 6–10)</span>
+                                            <span>J / J Foundation (Grades 6–10)</span>
                                             <span class="adv-dropdown-subtext">IIT Foundation &amp; CBSE</span>
                                         </div>
                                     </a>
@@ -389,20 +422,20 @@
                 <li>
                     <a href="{{ route('academics.pre-primary') }}" class="adv-mobile-submenu-link {{ request()->routeIs('academics.pre-primary') ? 'active' : '' }}">
                         <i class="fa-solid fa-shapes"></i>
-                        <span>Pre-Primary (Nursery–UKG)</span>
+                        <span>Pre-Primary (Play Group–UKG)</span>
                         <span class="adv-mobile-badge">New Wing</span>
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('academics.primary') }}" class="adv-mobile-submenu-link {{ request()->routeIs('academics.primary') ? 'active' : '' }}">
                         <i class="fa-solid fa-book-open-reader"></i>
-                        <span>Primary (Classes 1–5) · Abacus &amp; Olympiads</span>
+                        <span>Primary (Grades 1–5) · Abacus &amp; Olympiads</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('academics.secondary') }}" class="adv-mobile-submenu-link {{ request()->routeIs('academics.secondary') ? 'active' : '' }}">
+                    <a href="{{ route('academics.j-j-foundation') }}" class="adv-mobile-submenu-link {{ request()->routeIs('academics.j-j-foundation', 'academics.secondary') ? 'active' : '' }}">
                         <i class="fa-solid fa-atom"></i>
-                        <span>Secondary (Classes 6–10) · IIT Foundation</span>
+                        <span>J / J Foundation (Grades 6–10) · IIT Foundation</span>
                     </a>
                 </li>
                 <li>

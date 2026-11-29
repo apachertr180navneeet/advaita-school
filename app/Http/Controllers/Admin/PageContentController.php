@@ -236,13 +236,13 @@ class PageContentController extends Controller
             ],
         ],
         'pre_primary' => [
-            'name' => 'Pre-Primary Wing (Nursery – UKG)',
+            'name' => 'Pre-Primary Wing (Play Group – UKG)',
             'url' => '/academics/pre-primary',
             'seo_key' => 'pre_primary',
             'icon' => 'fa-solid fa-shapes',
             'category' => 'Academics & Programmes',
             'fields' => [
-                'pre_hero_badge' => ['label' => 'Hero Eyebrow Badge', 'type' => 'text', 'default' => 'PRE-PRIMARY WING (NURSERY · LKG · UKG)'],
+                'pre_hero_badge' => ['label' => 'Hero Eyebrow Badge', 'type' => 'text', 'default' => 'PRE-PRIMARY WING (PLAY GROUP · NURSERY · LKG · UKG)'],
                 'pre_hero_title' => ['label' => 'Hero Heading Line 1', 'type' => 'text', 'default' => 'Nurturing Curiosity in their'],
                 'pre_hero_highlight' => ['label' => 'Hero Highlight Line 2', 'type' => 'text', 'default' => 'Most Wonder-Filled Years.'],
                 'pre_hero_subtitle' => ['label' => 'Hero Subtitle Paragraph', 'type' => 'textarea', 'default' => 'A joyful, play-based early childhood environment blending Montessori methods, sensory learning, and creative discovery.'],
@@ -253,7 +253,7 @@ class PageContentController extends Controller
                 'pre_play_facilities_desc' => ['label' => 'Indoor & Outdoor Play Description', 'type' => 'textarea', 'default' => 'Spacious outdoor lawn playgrounds, splash pool, ball pool, crawl tunnels, and soft play areas engineered for safe motor skill development.'],
                 'pre_safety_hygiene_desc' => ['label' => 'Child Safety & Hygiene Statement', 'type' => 'textarea', 'default' => 'Round-the-clock CCTV surveillance, child-safe rounded furniture, sanitized play equipment, and dedicated female caretakers for compassionate supervision.'],
                 'pre_cta_headline' => ['label' => 'Admission CTA Headline', 'type' => 'text', 'default' => 'Give Your Child the Best Start in Life.'],
-                'pre_cta_subtext' => ['label' => 'Admission CTA Subtext', 'type' => 'textarea', 'default' => 'Admissions are now open for Nursery, LKG, and UKG for the upcoming session.'],
+                'pre_cta_subtext' => ['label' => 'Admission CTA Subtext', 'type' => 'textarea', 'default' => 'Admissions are now open for Play Group, Nursery, LKG, and UKG for the upcoming session.'],
 
                 // Imagery
                 'pre_hero_image' => ['label' => 'Hero Early Childhood Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-painted-hands-girl.jpg'],
@@ -285,13 +285,13 @@ class PageContentController extends Controller
             ],
         ],
         'secondary' => [
-            'name' => 'Secondary School (Classes 6 to 10)',
-            'url' => '/academics/secondary',
+            'name' => 'J / J Foundation (Grades 6 to 10)',
+            'url' => '/academics/j-j-foundation',
             'seo_key' => 'secondary',
-            'icon' => 'fa-solid fa-graduation-cap',
+            'icon' => 'fa-solid fa-atom',
             'category' => 'Academics & Programmes',
             'fields' => [
-                'secondary_hero_badge' => ['label' => 'Hero Eyebrow Badge', 'type' => 'text', 'default' => 'SECONDARY WING (CLASSES 6 TO 10)'],
+                'secondary_hero_badge' => ['label' => 'Hero Eyebrow Badge', 'type' => 'text', 'default' => 'J / J FOUNDATION (GRADES 6 TO 10)'],
                 'secondary_hero_title' => ['label' => 'Hero Heading Line 1', 'type' => 'text', 'default' => 'CBSE Excellence & NEET / IIT'],
                 'secondary_hero_highlight' => ['label' => 'Hero Highlight Line 2', 'type' => 'text', 'default' => 'Foundation Pathways.'],
                 'secondary_hero_desc' => ['label' => 'Hero Subtitle Paragraph', 'type' => 'textarea', 'default' => 'A rigorous secondary programme designed to build top board scores and instill early competitive mastery for India\'s premier entrance examinations.'],

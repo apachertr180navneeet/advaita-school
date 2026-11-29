@@ -39,7 +39,7 @@ class CampusVisitController extends Controller
             'feat_3_title' => Setting::get('campus_visit_feat_3_title', 'No obligation'),
             'feat_3_sub' => Setting::get('campus_visit_feat_3_sub', 'Just a friendly chat'),
 
-            'btn_title' => Setting::get('campus_visit_btn_title', 'Book A Campus Visit'),
+            'btn_title' => Setting::get('campus_visit_btn_title', 'Book a Campus Visit'),
             'btn_sub' => Setting::get('campus_visit_btn_sub', 'Pick A Slot · Free'),
             'btn_url' => Setting::get('campus_visit_btn_url', '#contact'),
 
@@ -95,7 +95,7 @@ class CampusVisitController extends Controller
         Setting::set('campus_visit_feat_3_title', $validated['feat_3_title'] ?? 'No obligation');
         Setting::set('campus_visit_feat_3_sub', $validated['feat_3_sub'] ?? 'Just a friendly chat');
 
-        Setting::set('campus_visit_btn_title', $validated['btn_title'] ?? 'Book A Campus Visit');
+        Setting::set('campus_visit_btn_title', $validated['btn_title'] ?? 'Book a Campus Visit');
         Setting::set('campus_visit_btn_sub', $validated['btn_sub'] ?? 'Pick A Slot · Free');
         Setting::set('campus_visit_btn_url', $validated['btn_url'] ?? '#contact');
 

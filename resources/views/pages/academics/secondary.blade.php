@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', "Secondary School (Classes 6 to 10) - Advaita School of Excellence, Parbhani | NEET / IIT Foundation")
-@section('meta_description', "Advaita Secondary School (Classes 6 to 10) delivers CBSE academic excellence, specialized NEET/IIT Foundation mentorship, science laboratories, and 100% board examination passing track records.")
+@section('title', "J / J Foundation (Grades 6 to 10) - Advaita School of Excellence, Parbhani | NEET / IIT Foundation")
+@section('meta_description', "Advaita J / J Foundation (Grades 6 to 10) delivers CBSE academic excellence, specialized NEET/IIT Foundation mentorship, science laboratories, and 100% board examination pass rate.")
 
 @section('content')
 <main id="main" class="main-content-wrapper acad-page-wrapper secondary-page">
@@ -41,13 +41,13 @@
                         <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
                         <a href="{{ route('academics') }}">Programmes</a>
                         <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <span class="active">Secondary (Classes 6–10)</span>
+                        <span class="active">J / J Foundation (Grades 6–10)</span>
                     </nav>
 
                     <!-- Eyebrow -->
                     <div class="admission-eyebrow">
                         <i class="fa-solid fa-graduation-cap text-orange me-1"></i>
-                        {{ $content['hero_badge'] ?? 'SECONDARY WING (CLASSES 6 TO 10)' }}
+                        {{ $content['hero_badge'] ?? 'J / J FOUNDATION (GRADES 6 TO 10)' }}
                     </div>
 
                     <!-- Main Headline -->
@@ -58,12 +58,12 @@
 
                     <!-- Description -->
                     <p class="admission-hero-desc">
-                        {{ $content['hero_desc'] ?? 'A rigorous secondary programme designed to build top board scores and instill early competitive mastery for India\'s premier entrance examinations.' }}
+                        {{ $content['hero_desc'] ?? 'A rigorous programme designed for Grades 6 to 10 to build top board scores and instill early competitive mastery for India\'s premier entrance examinations.' }}
                     </p>
 
                     <div class="d-flex align-items-center gap-12 mt-20 flex-wrap">
                         <a href="{{ route('online-registration') }}" class="btn-primary-pill">
-                            <span>Register for Secondary Wing</span>
+                            <span>Register for J / J Foundation</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
                         <a href="#iit-foundation" class="btn-outline-pill">
@@ -94,15 +94,15 @@
                 </a>
                 <a href="{{ route('academics.pre-primary') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-shapes"></i>
-                    <span>Pre-Primary (Nursery–UKG)</span>
+                    <span>Pre-Primary (Play Group–UKG)</span>
                 </a>
                 <a href="{{ route('academics.primary') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-book-open-reader"></i>
                     <span>Primary Wing (1–5)</span>
                 </a>
-                <a href="{{ route('academics.secondary') }}" class="acad-pill-btn active">
+                <a href="{{ route('academics.j-j-foundation') }}" class="acad-pill-btn active">
                     <i class="fa-solid fa-atom"></i>
-                    <span>Secondary (6–10)</span>
+                    <span>J / J Foundation (6–10)</span>
                 </a>
                 <a href="{{ route('results') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-award"></i>

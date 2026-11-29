@@ -162,6 +162,67 @@
             </div>
         </div>
 
+        <!-- Card 4: Announcement Ticker & Admission Popup -->
+        <div class="settings-card-full">
+            <div class="settings-card-header">
+                <div class="settings-card-icon settings-icon-orange">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <div>
+                    <h3 class="settings-card-title">Announcement Ticker &amp; Admission Popup</h3>
+                    <span class="settings-card-subtitle">Manage the top scrolling announcement bar and homepage admission popup</span>
+                </div>
+            </div>
+
+            <div class="settings-social-grid">
+                <div>
+                    <label class="settings-social-label">Top Announcement Ticker Status</label>
+                    <select name="site_ticker_enabled" class="settings-input-control">
+                        <option value="1" {{ old('site_ticker_enabled', $settings['site_ticker_enabled']) === '1' ? 'selected' : '' }}>Enabled (Visible on all pages)</option>
+                        <option value="0" {{ old('site_ticker_enabled', $settings['site_ticker_enabled']) === '0' ? 'selected' : '' }}>Hidden</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="settings-social-label">Scrolling Ticker Text</label>
+                    <input type="text" name="site_announcement_ticker" value="{{ old('site_announcement_ticker', $settings['site_announcement_ticker']) }}" class="settings-input-control">
+                </div>
+
+                <div>
+                    <label class="settings-social-label">Admission Popup Status</label>
+                    <select name="popup_enabled" class="settings-input-control">
+                        <option value="1" {{ old('popup_enabled', $settings['popup_enabled']) === '1' ? 'selected' : '' }}>Enabled on Homepage</option>
+                        <option value="0" {{ old('popup_enabled', $settings['popup_enabled']) === '0' ? 'selected' : '' }}>Disabled</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="settings-social-label">Popup Top Badge</label>
+                    <input type="text" name="popup_badge" value="{{ old('popup_badge', $settings['popup_badge']) }}" class="settings-input-control">
+                </div>
+
+                <div>
+                    <label class="settings-social-label">Popup Recognition Title</label>
+                    <input type="text" name="popup_title" value="{{ old('popup_title', $settings['popup_title']) }}" class="settings-input-control">
+                </div>
+
+                <div>
+                    <label class="settings-social-label">Popup Highlight 1</label>
+                    <input type="text" name="popup_stat_1" value="{{ old('popup_stat_1', $settings['popup_stat_1']) }}" class="settings-input-control">
+                </div>
+
+                <div>
+                    <label class="settings-social-label">Popup Highlight 2</label>
+                    <input type="text" name="popup_stat_2" value="{{ old('popup_stat_2', $settings['popup_stat_2']) }}" class="settings-input-control">
+                </div>
+
+                <div>
+                    <label class="settings-social-label">Popup Highlight 3</label>
+                    <input type="text" name="popup_stat_3" value="{{ old('popup_stat_3', $settings['popup_stat_3']) }}" class="settings-input-control">
+                </div>
+            </div>
+        </div>
+
         <!-- Card 5: Social Media Profiles -->
         <div class="settings-card-full">
             <div class="settings-card-header">
