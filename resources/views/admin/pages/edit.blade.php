@@ -163,12 +163,21 @@
                             </div>
 
                             <div>
-                                <div class="d-flex align-items-center justify-content-between mb-6">
+                                <div class="d-flex align-items-center justify-content-between mb-6 gap-8 flex-wrap">
                                     <label for="{{ $fKey }}" class="text-navy fs-13 font-bold mb-0">
                                         {{ $fConfig['label'] }}
                                     </label>
-                                    <span class="badge-blue-pill">Live on {{ $currentSection['name'] }}</span>
+                                    <div class="d-flex align-items-center gap-8">
+                                        <span class="badge-blue-pill">Live on {{ $currentSection['name'] }}</span>
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-danger"
+                                                style="font-size: 11px; padding: 3px 10px; border-radius: 999px;"
+                                                onclick="const r=document.getElementById('{{ $fKey }}_remove');const i=document.getElementById('{{ $fKey }}');const f=document.getElementById('{{ $fKey }}_file');const p=document.getElementById('preview_{{ $fKey }}');if(r)r.value='1';if(i)i.value='';if(f)f.value='';if(p)p.src='{{ asset('assets/images/logo.png') }}';this.innerHTML='<i class=\'fa-solid fa-check me-1\'></i>Removed (Save to apply)';this.disabled=true;">
+                                            <i class="fa-solid fa-trash-can me-1"></i> Remove Image
+                                        </button>
+                                    </div>
                                 </div>
+                                <input type="hidden" name="{{ $fKey }}_remove" id="{{ $fKey }}_remove" value="0">
                                 <div class="text-muted fs-11 mb-10">
                                     Active Source: <code class="text-navy font-semibold">{{ $fConfig['value'] }}</code>
                                 </div>
@@ -178,7 +187,7 @@
                                            name="{{ $fKey }}_file" 
                                            id="{{ $fKey }}_file" 
                                            accept="image/*"
-                                           onchange="if(this.files[0]){const r=new FileReader();r.onload=(e)=>{document.getElementById('preview_{{ $fKey }}').src=e.target.result;};r.readAsDataURL(this.files[0]);}">
+                                           onchange="const rem=document.getElementById('{{ $fKey }}_remove');if(rem)rem.value='0';if(this.files[0]){const r=new FileReader();r.onload=(e)=>{document.getElementById('preview_{{ $fKey }}').src=e.target.result;};r.readAsDataURL(this.files[0]);}">
                                     <i class="fa-solid fa-cloud-arrow-up fs-24 text-orange mb-6"></i>
                                     <div class="text-navy fs-13 font-bold">
                                         Click or drag new image here to upload

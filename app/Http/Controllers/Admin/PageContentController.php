@@ -847,6 +847,15 @@ class PageContentController extends Controller
                 $cleanName = 'page_'.$sectionKey.'_'.str_replace($sectionKey.'_', '', $fieldKey).'_'.time().'_'.uniqid().'.'.$ext;
                 $file->move($uploadDir, $cleanName);
                 Setting::set($fieldKey, 'assets/images/uploads/'.$cleanName);
+            } elseif ($request->input($fieldKey.'_remove') === '1') {
+                $currentVal = Setting::get($fieldKey, '');
+                if (is_string($currentVal) && str_starts_with($currentVal, 'assets/images/uploads/')) {
+                    $oldPath = public_path($currentVal);
+                    if (is_file($oldPath)) {
+                        @unlink($oldPath);
+                    }
+                }
+                Setting::set($fieldKey, '');
             } elseif ($request->filled($fieldKey)) {
                 Setting::set($fieldKey, trim((string) $request->input($fieldKey)));
             }
