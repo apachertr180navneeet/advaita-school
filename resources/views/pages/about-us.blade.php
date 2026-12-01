@@ -207,8 +207,8 @@
                         </div>
 
                         <div class="about-stat-item">
-                            <div class="stat-icon-square stat-icon-badge">
-                                <span class="stat-badge-inner">{{ $content['stat_years'] ?? '10+' }}</span>
+                            <div class="stat-icon-square">
+                                <i class="fa-solid fa-calendar-days"></i>
                             </div>
                             <div class="stat-meta">
                                 <span class="stat-num">{{ $content['stat_years'] ?? '10+' }} Years</span>
