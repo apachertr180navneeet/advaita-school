@@ -1397,7 +1397,7 @@ class PageController extends Controller
                 'tag' => Setting::get('facilities_f2_tag', 'Performing Arts'),
                 'tag_style' => 'color: #c026d3; background: #fdf4ff; border: 1px solid #f5d0fe;',
                 'spec' => Setting::get('facilities_f2_spec', 'Mirrored Floor'),
-                'title' => Setting::get('facilities_f2_title', 'Dedicated Dance Room'),
+                'title' => Setting::get('facilities_f2_title', 'Dedicated Dance and Music Room'),
                 'desc' => Setting::get('facilities_f2_desc', 'Spacious performing arts studio designed for Indian classical dance, Bharatnatyam, folk choreography, and rhythm movement under specialized instructors to develop poise and grace.'),
                 'btn' => Setting::get('facilities_f2_btn', 'View Dance Performances'),
                 'url' => route('gallery'),
@@ -1413,18 +1413,6 @@ class PageController extends Controller
                 'desc' => Setting::get('facilities_f3_desc', 'State-of-the-art computer workstations connected to high-speed fiber internet for AI coding, Python programming, Typing Master, and foundational digital literacy in a secure environment.'),
                 'btn' => Setting::get('facilities_f3_btn', 'Explore Digital Skills'),
                 'url' => route('academics'),
-            ],
-            [
-                'image' => Setting::get('facilities_music_image', 'assets/images/gallery/gallery-school-band.jpg'),
-                'icon' => 'fa-solid fa-music',
-                'badge' => Setting::get('facilities_f4_badge', 'Music Studio'),
-                'tag' => Setting::get('facilities_f4_tag', 'Vocal & Band'),
-                'tag_style' => 'color: #ea580c; background: #fff7ed; border: 1px solid #fed7aa;',
-                'spec' => Setting::get('facilities_f4_spec', 'Marching Troupe'),
-                'title' => Setting::get('facilities_f4_title', 'Music Room & Band Studio'),
-                'desc' => Setting::get('facilities_f4_desc', 'Acoustically optimized practice studio for classical vocal training, harmonium, keyboards, tabla, and ceremonial school marching band brass and percussion troupes.'),
-                'btn' => Setting::get('facilities_f4_btn', 'View Music Gallery'),
-                'url' => route('gallery'),
             ],
             [
                 'image' => Setting::get('facilities_card6_image', 'assets/images/gallery-assembly.jpg'),
@@ -1581,7 +1569,7 @@ class PageController extends Controller
         ];
 
         foreach ($facilityCards as $idx => &$card) {
-            $num = $idx + 1;
+            $num = ($idx < 3) ? ($idx + 1) : ($idx + 2);
             $slide2 = trim((string) Setting::get("facilities_f{$num}_image_2", $defaultSecondaryImages[$num][0] ?? ''));
             $slide3 = trim((string) Setting::get("facilities_f{$num}_image_3", $defaultSecondaryImages[$num][1] ?? ''));
             $raw = Setting::get("facilities_f{$num}_images", '');
