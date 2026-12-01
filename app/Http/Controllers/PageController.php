@@ -1294,8 +1294,8 @@ class PageController extends Controller
             'Advaita school fee structure, Parbhani school fees, CBSE school tuition fees, installment plans, CBSE fee schedule'
         );
 
-        $isPublished = (bool) Setting::get('fee_structure_published', false);
-        $academicYear = $this->resolveAcademicYear(Setting::get('fee_academic_year'));
+        $isPublished = (bool) Setting::get('fee_structure_published', true);
+        $academicYear = $this->resolveAcademicYear(Setting::get('fee_academic_year', '2027-28'));
         $lastUpdated = Setting::get('fee_last_updated', date('F Y'));
         $pendingNotice = Setting::get('fee_pending_notice', 'The class-wise fee structure for Academic Session 2027–28 is currently under final review and will be published shortly upon approval by school management. For provisional fee estimates or immediate admission counseling, please contact our admissions office or submit a Quick Enquiry.');
 
@@ -1303,6 +1303,16 @@ class PageController extends Controller
         $primaryFees = FeeStructure::where('wing', 'primary')->orderBy('order')->get();
         $secondaryFees = FeeStructure::where('wing', 'secondary')->orderBy('order')->get();
         $allFees = FeeStructure::orderBy('order')->get();
+
+        if ($allFees->isEmpty()) {
+            $allFees = collect([
+                (object) ['class_name' => 'Play & Nursery', 'wing' => 'pre_primary', 'admission_fee' => 0, 'tuition_fee' => 30000, 'annual_total' => 30000, 'term1_fee' => 10000, 'term2_fee' => 10000, 'term3_fee' => 10000, 'formatted_annual_total' => '₹ 30,000'],
+                (object) ['class_name' => 'Jr. Kg. to Sr. Kg.', 'wing' => 'pre_primary', 'admission_fee' => 2000, 'tuition_fee' => 38000, 'annual_total' => 40000, 'term1_fee' => 12667, 'term2_fee' => 12667, 'term3_fee' => 12666, 'formatted_annual_total' => '₹ 40,000'],
+                (object) ['class_name' => 'I to V', 'wing' => 'primary', 'admission_fee' => 3000, 'tuition_fee' => 51000, 'annual_total' => 54000, 'term1_fee' => 17000, 'term2_fee' => 17000, 'term3_fee' => 17000, 'formatted_annual_total' => '₹ 54,000'],
+                (object) ['class_name' => 'VI to VIII', 'wing' => 'secondary', 'admission_fee' => 5000, 'tuition_fee' => 56000, 'annual_total' => 61000, 'term1_fee' => 18667, 'term2_fee' => 18667, 'term3_fee' => 18666, 'formatted_annual_total' => '₹ 61,000'],
+                (object) ['class_name' => 'IX & X', 'wing' => 'secondary', 'admission_fee' => 7000, 'tuition_fee' => 60000, 'annual_total' => 67000, 'term1_fee' => 20000, 'term2_fee' => 20000, 'term3_fee' => 20000, 'formatted_annual_total' => '₹ 67,000'],
+            ]);
+        }
 
         $content = [
             'hero_badge' => Setting::get('fee_hero_badge', 'ADMISSIONS 2027–28'),

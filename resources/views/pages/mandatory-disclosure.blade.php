@@ -182,86 +182,34 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    @php
+                                        $sectionBRows = [
+                                            ['sl' => 1, 'key' => 'b1', 'label' => 'COPIES OF AFFILIATION/UPGRADATION LETTER AND RECENT EXTENSION OF AFFILIATION, IF ANY'],
+                                            ['sl' => 2, 'key' => 'b2', 'label' => 'COPIES OF SOCIETIES/TRUST/COMPANY REGISTRATION/ RENEWAL CERTIFICATE, AS APPLICABLE'],
+                                            ['sl' => 3, 'key' => 'b3', 'label' => 'COPY OF NO OBJECTION CERTIFICATE (NOC) ISSUED, IF APPLICABLE, BY THE STATE GOVT./UT'],
+                                            ['sl' => 4, 'key' => 'b4', 'label' => "COPIES OF RECOGNITION CERTIFICATE UNDER RTE ACT, 2009, AND IT'S RENEWAL IF APPLICABLE"],
+                                            ['sl' => 5, 'key' => 'b5', 'label' => 'COPY OF VALID BUILDING SAFETY CERTIFICATE AS PER THE NATIONAL BUILDING CODE'],
+                                            ['sl' => 6, 'key' => 'b6', 'label' => 'COPY OF VALID FIRE SAFETY CERTIFICATE ISSUED BY THE COMPETENT AUTHORITY'],
+                                            ['sl' => 7, 'key' => 'b7', 'label' => 'COPY OF THE DEO CERTIFICATE SUBMITTED BY THE SCHOOL FOR AFFILIATION/ UPGRADATION/EXTENSION OF AFFILIATION OR SELF CERTIFICATION BY SCHOOL'],
+                                            ['sl' => 8, 'key' => 'b8', 'label' => 'COPIES OF VALID WATER, HEALTH AND SANITATION CERTIFICATES'],
+                                        ];
+                                    @endphp
+                                    @foreach($sectionBRows as $row)
                                     <tr>
-                                        <td class="td-sr">1</td>
-                                        <td class="td-info">COPIES OF AFFILIATION/UPGRADATION LETTER AND RECENT EXTENSION OF AFFILIATION, IF ANY</td>
+                                        <td class="td-sr">{{ $row['sl'] }}</td>
+                                        <td class="td-info">{{ $row['label'] }}</td>
                                         <td class="td-details">
-                                            <a href="{{ route('about-us') }}" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
-                                                <i class="fa-solid fa-file-pdf"></i>
-                                                <span>Click Here</span>
-                                            </a>
+                                            @if(!empty($docs[$row['key']] ?? ''))
+                                                <a href="{{ asset($docs[$row['key']]) }}" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
+                                                    <i class="fa-solid fa-file-pdf"></i>
+                                                    <span>View PDF</span>
+                                                </a>
+                                            @else
+                                                <span class="text-muted" style="font-size: 0.85rem; font-weight: 600;">Pending Upload</span>
+                                            @endif
                                         </td>
                                     </tr>
-                                    <tr>
-                                        <td class="td-sr">2</td>
-                                        <td class="td-info">COPIES OF SOCIETIES/TRUST/COMPANY REGISTRATION/ RENEWAL CERTIFICATE, AS APPLICABLE</td>
-                                        <td class="td-details">
-                                            <a href="{{ route('about-us') }}" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
-                                                <i class="fa-solid fa-file-pdf"></i>
-                                                <span>Click Here</span>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="td-sr">3</td>
-                                        <td class="td-info">COPY OF NO OBJECTION CERTIFICATE (NOC) ISSUED, IF APPLICABLE, BY THE STATE GOVT./UT</td>
-                                        <td class="td-details">
-                                            <a href="{{ route('about-us') }}" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
-                                                <i class="fa-solid fa-file-pdf"></i>
-                                                <span>Click Here</span>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="td-sr">4</td>
-                                        <td class="td-info">COPIES OF RECOGNITION CERTIFICATE UNDER RTE ACT, 2009, AND IT'S RENEWAL IF APPLICABLE</td>
-                                        <td class="td-details">
-                                            <a href="{{ route('about-us') }}" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
-                                                <i class="fa-solid fa-file-pdf"></i>
-                                                <span>Click Here</span>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="td-sr">5</td>
-                                        <td class="td-info">COPY OF VALID BUILDING SAFETY CERTIFICATE AS PER THE NATIONAL BUILDING CODE</td>
-                                        <td class="td-details">
-                                            <a href="{{ route('about-us') }}" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
-                                                <i class="fa-solid fa-file-pdf"></i>
-                                                <span>Click Here</span>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="td-sr">6</td>
-                                        <td class="td-info">COPY OF VALID FIRE SAFETY CERTIFICATE ISSUED BY THE COMPETENT AUTHORITY</td>
-                                        <td class="td-details">
-                                            <a href="{{ route('about-us') }}" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
-                                                <i class="fa-solid fa-file-pdf"></i>
-                                                <span>Click Here</span>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="td-sr">7</td>
-                                        <td class="td-info">COPY OF THE DEO CERTIFICATE SUBMITTED BY THE SCHOOL FOR AFFILIATION/ UPGRADATION/EXTENSION OF AFFILIATION OR SELF CERTIFICATION BY SCHOOL</td>
-                                        <td class="td-details">
-                                            <a href="{{ route('about-us') }}" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
-                                                <i class="fa-solid fa-file-pdf"></i>
-                                                <span>Click Here</span>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="td-sr">8</td>
-                                        <td class="td-info">COPIES OF VALID WATER, HEALTH AND SANITATION CERTIFICATES</td>
-                                        <td class="td-details">
-                                            <a href="{{ route('about-us') }}" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
-                                                <i class="fa-solid fa-file-pdf"></i>
-                                                <span>Click Here</span>
-                                            </a>
-                                        </td>
-                                    </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -293,56 +241,31 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    @php
+                                        $sectionCRows = [
+                                            ['sl' => 1, 'key' => 'c1', 'label' => 'FEE STRUCTURE OF THE SCHOOL'],
+                                            ['sl' => 2, 'key' => 'c2', 'label' => 'ANNUAL ACADEMIC CALENDAR'],
+                                            ['sl' => 3, 'key' => 'c3', 'label' => 'LIST OF SCHOOL MANAGEMENT COMMITTEE (SMC)'],
+                                            ['sl' => 4, 'key' => 'c4', 'label' => 'LIST OF PARENTS TEACHERS ASSOCIATION (PTA) MEMBERS'],
+                                            ['sl' => 5, 'key' => 'c5', 'label' => 'LAST THREE-YEAR RESULT OF THE BOARD EXAMINATION AS PER APPLICABILITY'],
+                                        ];
+                                    @endphp
+                                    @foreach($sectionCRows as $row)
                                     <tr>
-                                        <td class="td-sr">1</td>
-                                        <td class="td-info">FEE STRUCTURE OF THE SCHOOL</td>
+                                        <td class="td-sr">{{ $row['sl'] }}</td>
+                                        <td class="td-info">{{ $row['label'] }}</td>
                                         <td class="td-details">
-                                            <a href="{{ route('home') }}#admissions" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
-                                                <i class="fa-solid fa-file-pdf"></i>
-                                                <span>Click Here</span>
-                                            </a>
+                                            @if(!empty($docs[$row['key']] ?? ''))
+                                                <a href="{{ asset($docs[$row['key']]) }}" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
+                                                    <i class="fa-solid fa-file-pdf"></i>
+                                                    <span>View PDF</span>
+                                                </a>
+                                            @else
+                                                <span class="text-muted" style="font-size: 0.85rem; font-weight: 600;">Pending Upload</span>
+                                            @endif
                                         </td>
                                     </tr>
-                                    <tr>
-                                        <td class="td-sr">2</td>
-                                        <td class="td-info">ANNUAL ACADEMIC CALENDER</td>
-                                        <td class="td-details">
-                                            <a href="{{ route('home') }}#academics" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
-                                                <i class="fa-solid fa-file-pdf"></i>
-                                                <span>Click Here</span>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="td-sr">3</td>
-                                        <td class="td-info">LIST OF SCHOOL MANAGEMENT COMMITTEE (SMC)</td>
-                                        <td class="td-details">
-                                            <a href="{{ route('about-us') }}" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
-                                                <i class="fa-solid fa-file-pdf"></i>
-                                                <span>Click Here</span>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="td-sr">4</td>
-                                        <td class="td-info">LIST OF PARENTS TEACHERS ASSOCIATION (PTA) MEMBERS</td>
-                                        <td class="td-details">
-                                            <a href="{{ route('about-us') }}" class="disclosure-pdf-link" target="_blank" rel="noopener noreferrer">
-                                                <i class="fa-solid fa-file-pdf"></i>
-                                                <span>Click Here</span>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="td-sr">5</td>
-                                        <td class="td-info">LAST THREE-YEAR RESULT OF THE BOARD EXAMINATION AS PER APPLICABILITY</td>
-                                        <td class="td-details">
-                                            <a href="#section-d" class="disclosure-pdf-link">
-                                                <i class="fa-solid fa-file-pdf"></i>
-                                                <span>Click Here</span>
-                                            </a>
-                                        </td>
-                                    </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -538,7 +461,7 @@
                                         <td class="td-sr">7</td>
                                         <td class="td-info">LINK OF YOUTUBE VIDEO OF THE INSPECTION OF SCHOOL COVERING THE INFRASTRUCTURE OF THE SCHOOL</td>
                                         <td class="td-details">
-                                            <a href="https://youtube.com" class="disclosure-pdf-link disclosure-yt-link" target="_blank" rel="noopener noreferrer">
+                                            <a href="https://www.youtube.com/watch?v=rBMLlY_SEG0" class="disclosure-pdf-link disclosure-yt-link" target="_blank" rel="noopener noreferrer">
                                                 <i class="fa-brands fa-youtube"></i>
                                                 <span>Click Here</span>
                                             </a>

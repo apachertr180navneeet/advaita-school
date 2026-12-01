@@ -215,6 +215,58 @@
                 </div>
                 @endif
 
+                <!-- Official PDF Documents Uploads -->
+                @if(count($pdfFields) > 0)
+                <div class="field-group-card" id="pdf-section">
+                    <div class="fgc-header">
+                        <div class="fgc-header-left">
+                            <div class="fgc-icon icon-badge-orange">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+                            <div>
+                                <h3 class="fgc-title">Official PDF Documents</h3>
+                                <span class="fgc-subtitle">Upload official CBSE compliance PDFs for {{ $currentSection['name'] }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-column gap-14">
+                        @foreach($pdfFields as $fKey => $fConfig)
+                        <div class="p-14 border rounded-12" style="background: #F8FAFC;">
+                            <div class="d-flex align-items-center justify-content-between gap-10 flex-wrap mb-8">
+                                <label for="{{ $fKey }}_file" class="text-navy fs-13 font-bold mb-0">{{ $fConfig['label'] }}</label>
+                                <div class="d-flex align-items-center gap-8">
+                                    @if(!empty($fConfig['value']))
+                                        <a href="{{ asset($fConfig['value']) }}" target="_blank" class="btn btn-sm btn-outline-primary" style="font-size: 11px; padding: 3px 10px; border-radius: 999px;">
+                                            <i class="fa-solid fa-file-pdf me-1"></i> View Current PDF
+                                        </a>
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-danger"
+                                                style="font-size: 11px; padding: 3px 10px; border-radius: 999px;"
+                                                onclick="document.getElementById('{{ $fKey }}_remove').value='1';document.getElementById('{{ $fKey }}_file').value='';this.innerHTML='<i class=\'fa-solid fa-check me-1\'></i>Removed (Save to apply)';this.disabled=true;">
+                                            <i class="fa-solid fa-trash-can me-1"></i> Remove PDF
+                                        </button>
+                                    @else
+                                        <span class="badge bg-secondary" style="font-size: 11px;">Not Uploaded</span>
+                                    @endif
+                                </div>
+                            </div>
+                            <input type="hidden" name="{{ $fKey }}_remove" id="{{ $fKey }}_remove" value="0">
+                            <input type="file"
+                                   name="{{ $fKey }}_file"
+                                   id="{{ $fKey }}_file"
+                                   accept="application/pdf,.pdf"
+                                   class="form-control form-control-sm"
+                                   onchange="document.getElementById('{{ $fKey }}_remove').value='0';">
+                            @if(!empty($fConfig['value']))
+                                <div class="text-muted fs-11 mt-6">Current file: <code>{{ $fConfig['value'] }}</code></div>
+                            @endif
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+                @endif
+
                 <!-- Hero & Heading Group -->
                 @if(count($heroFields) > 0)
                 <div class="field-group-card">

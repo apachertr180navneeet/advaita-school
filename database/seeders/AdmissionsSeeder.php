@@ -95,25 +95,20 @@ class AdmissionsSeeder extends Seeder
             ['value' => 'admissions@advaita.edu.in']
         );
 
-        // 2. Class-Wise Fee Structures (Management drafts)
+        // 2. Class-Wise Fee Structures (Official 2027-28 Schedule)
+        FeeStructure::query()->delete();
+
         $classes = [
-            ['class_name' => 'Nursery', 'wing' => 'pre_primary', 'tuition_fee' => 38000, 'dev_fee' => 6000, 'exam_fee' => 2000, 'term1' => 18000, 'term2' => 14000, 'term3' => 14000, 'order' => 1],
-            ['class_name' => 'LKG', 'wing' => 'pre_primary', 'tuition_fee' => 40000, 'dev_fee' => 6000, 'exam_fee' => 2000, 'term1' => 19000, 'term2' => 14500, 'term3' => 14500, 'order' => 2],
-            ['class_name' => 'UKG', 'wing' => 'pre_primary', 'tuition_fee' => 42000, 'dev_fee' => 6000, 'exam_fee' => 2000, 'term1' => 20000, 'term2' => 15000, 'term3' => 15000, 'order' => 3],
-            ['class_name' => 'Class 1', 'wing' => 'primary', 'tuition_fee' => 44000, 'dev_fee' => 7000, 'exam_fee' => 2500, 'term1' => 21500, 'term2' => 16000, 'term3' => 16000, 'order' => 4],
-            ['class_name' => 'Class 2', 'wing' => 'primary', 'tuition_fee' => 46000, 'dev_fee' => 7000, 'exam_fee' => 2500, 'term1' => 22500, 'term2' => 16500, 'term3' => 16500, 'order' => 5],
-            ['class_name' => 'Class 3', 'wing' => 'primary', 'tuition_fee' => 48000, 'dev_fee' => 7000, 'exam_fee' => 2500, 'term1' => 23500, 'term2' => 17000, 'term3' => 17000, 'order' => 6],
-            ['class_name' => 'Class 4', 'wing' => 'primary', 'tuition_fee' => 50000, 'dev_fee' => 7500, 'exam_fee' => 2500, 'term1' => 24500, 'term2' => 17750, 'term3' => 17750, 'order' => 7],
-            ['class_name' => 'Class 5', 'wing' => 'primary', 'tuition_fee' => 52000, 'dev_fee' => 7500, 'exam_fee' => 2500, 'term1' => 25500, 'term2' => 18250, 'term3' => 18250, 'order' => 8],
-            ['class_name' => 'Class 6', 'wing' => 'secondary', 'tuition_fee' => 55000, 'dev_fee' => 8000, 'exam_fee' => 3000, 'term1' => 27000, 'term2' => 19500, 'term3' => 19500, 'order' => 9],
-            ['class_name' => 'Class 7', 'wing' => 'secondary', 'tuition_fee' => 58000, 'dev_fee' => 8000, 'exam_fee' => 3000, 'term1' => 28000, 'term2' => 20500, 'term3' => 20500, 'order' => 10],
-            ['class_name' => 'Class 8', 'wing' => 'secondary', 'tuition_fee' => 60000, 'dev_fee' => 8500, 'exam_fee' => 3500, 'term1' => 29500, 'term2' => 21250, 'term3' => 21250, 'order' => 11],
-            ['class_name' => 'Class 9', 'wing' => 'secondary', 'tuition_fee' => 64000, 'dev_fee' => 9000, 'exam_fee' => 4000, 'term1' => 31500, 'term2' => 22750, 'term3' => 22750, 'order' => 12],
-            ['class_name' => 'Class 10', 'wing' => 'secondary', 'tuition_fee' => 68000, 'dev_fee' => 9000, 'exam_fee' => 4500, 'term1' => 33500, 'term2' => 24000, 'term3' => 24000, 'order' => 13],
+            ['class_name' => 'Play & Nursery', 'wing' => 'pre_primary', 'admission_fee' => 0, 'tuition_fee' => 30000, 'order' => 1],
+            ['class_name' => 'Jr. Kg. to Sr. Kg.', 'wing' => 'pre_primary', 'admission_fee' => 2000, 'tuition_fee' => 38000, 'order' => 2],
+            ['class_name' => 'I to V', 'wing' => 'primary', 'admission_fee' => 3000, 'tuition_fee' => 51000, 'order' => 3],
+            ['class_name' => 'VI to VIII', 'wing' => 'secondary', 'admission_fee' => 5000, 'tuition_fee' => 56000, 'order' => 4],
+            ['class_name' => 'IX & X', 'wing' => 'secondary', 'admission_fee' => 7000, 'tuition_fee' => 60000, 'order' => 5],
         ];
 
         foreach ($classes as $item) {
-            $annualTotal = $item['tuition_fee'] + $item['dev_fee'] + $item['exam_fee'];
+            $annualTotal = $item['admission_fee'] + $item['tuition_fee'];
+            $term = round($item['tuition_fee'] / 3, 2);
 
             FeeStructure::updateOrCreate(
                 [
@@ -122,16 +117,16 @@ class AdmissionsSeeder extends Seeder
                 ],
                 [
                     'wing' => $item['wing'],
-                    'admission_fee' => 5000,
+                    'admission_fee' => $item['admission_fee'],
                     'tuition_fee' => $item['tuition_fee'],
-                    'development_fee' => $item['dev_fee'],
-                    'exam_fee' => $item['exam_fee'],
+                    'development_fee' => 0,
+                    'exam_fee' => 0,
                     'annual_total' => $annualTotal,
-                    'term1_fee' => $item['term1'],
-                    'term2_fee' => $item['term2'],
-                    'term3_fee' => $item['term3'],
-                    'is_published' => false,
-                    'notes' => 'Includes curricular books guidance and sports mentoring.',
+                    'term1_fee' => $term,
+                    'term2_fee' => $term,
+                    'term3_fee' => $item['tuition_fee'] - (2 * $term),
+                    'is_published' => true,
+                    'notes' => 'Official Fee Structure for Academic Session 2027-28.',
                     'order' => $item['order'],
                 ]
             );

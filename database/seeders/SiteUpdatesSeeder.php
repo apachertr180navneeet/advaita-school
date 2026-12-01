@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\FeeStructure;
 use App\Models\Pillar;
 use App\Models\Setting;
 use App\Models\StaffMember;
@@ -138,5 +139,36 @@ class SiteUpdatesSeeder extends Seeder
                 $pillar->save();
             }
         }
+
+        // 5. Replace previous session fee structures with official 2027-28 Fee Structure
+        FeeStructure::query()->delete();
+        $feeRows = [
+            ['class_name' => 'Play & Nursery', 'wing' => 'pre_primary', 'admission_fee' => 0, 'tuition_fee' => 30000, 'order' => 1],
+            ['class_name' => 'Jr. Kg. to Sr. Kg.', 'wing' => 'pre_primary', 'admission_fee' => 2000, 'tuition_fee' => 38000, 'order' => 2],
+            ['class_name' => 'I to V', 'wing' => 'primary', 'admission_fee' => 3000, 'tuition_fee' => 51000, 'order' => 3],
+            ['class_name' => 'VI to VIII', 'wing' => 'secondary', 'admission_fee' => 5000, 'tuition_fee' => 56000, 'order' => 4],
+            ['class_name' => 'IX & X', 'wing' => 'secondary', 'admission_fee' => 7000, 'tuition_fee' => 60000, 'order' => 5],
+        ];
+        foreach ($feeRows as $row) {
+            $term = round($row['tuition_fee'] / 3, 2);
+            FeeStructure::create([
+                'class_name' => $row['class_name'],
+                'wing' => $row['wing'],
+                'academic_year' => '2027-28',
+                'admission_fee' => $row['admission_fee'],
+                'tuition_fee' => $row['tuition_fee'],
+                'development_fee' => 0,
+                'exam_fee' => 0,
+                'annual_total' => $row['admission_fee'] + $row['tuition_fee'],
+                'term1_fee' => $term,
+                'term2_fee' => $term,
+                'term3_fee' => $row['tuition_fee'] - (2 * $term),
+                'is_published' => true,
+                'notes' => 'Official Fee Structure for Academic Session 2027-28.',
+                'order' => $row['order'],
+            ]);
+        }
+        Setting::set('fee_structure_published', '1');
+        Setting::set('fee_academic_year', '2027-28');
     }
 }

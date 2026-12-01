@@ -2,78 +2,106 @@
 
 @section('title', "Fee Structure 2027-28 - Advaita School of Excellence, Parbhani | Transparent Fees")
 
+@section('styles')
+<style>
+.fee-direct-header {
+    background: linear-gradient(180deg, #EEF6FC 0%, #FFFFFF 100%);
+    padding: 28px 24px 22px;
+    border-bottom: 1px solid #E2E8F0;
+}
+.fee-direct-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+}
+.fee-direct-title {
+    font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+    font-weight: 800;
+    color: #083B7A;
+    margin: 8px 0 6px;
+    line-height: 1.18;
+}
+.fee-direct-desc {
+    max-width: 660px;
+    color: #475569;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    margin: 0;
+}
+.fee-direct-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.fee-page-container {
+    padding-top: 28px !important;
+}
+.fee-main-card {
+    border: 1.5px solid #E2E8F0 !important;
+    box-shadow: 0 14px 36px rgba(8, 59, 122, 0.07) !important;
+}
+.fee-classwise-table th {
+    background: #083B7A !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+.fee-classwise-table th .fee-th-subtext {
+    color: #CBD5E1 !important;
+}
+.fee-total-highlight {
+    display: inline-block;
+    background: #FFF3EB;
+    color: #C2410C !important;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 800 !important;
+}
+</style>
+@endsection
+
 @section('content')
 <main id="main" class="main-content-wrapper fee-page-wrapper">
 
     <!-- =========================================================================
-         1. HERO SECTION: Breadcrumb + Title + Visual with 3 Students & Script Tag
+         1. COMPACT DIRECT HEADER (Immediate Content Visibility)
          ========================================================================= -->
-    <section class="admission-hero-section">
-        <div class="admission-hero-canvas">
-            <!-- Hero Students Visual -->
-            <div class="admission-hero-bg-visual" aria-hidden="true">
-                <img src="{{ asset($content['hero_image'] ?? 'assets/images/about-cta-students-clean.png') }}" alt="Advaita Students" class="admission-hero-bg-img" width="1024" height="682">
-            </div>
+    <section class="fee-direct-header">
+        <div class="fee-direct-inner">
+            <div>
+                <nav class="admission-breadcrumb" aria-label="Breadcrumb">
+                    <a href="{{ route('home') }}">Home</a>
+                    <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+                    <a href="{{ route('how-to-apply') }}">Admissions</a>
+                    <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+                    <span class="active">Fee Structure</span>
+                </nav>
 
-            <!-- SVG Wave Overlay for Smooth Translucent Backdrop -->
-            <div class="admission-hero-wave-overlay" aria-hidden="true">
-                <svg viewBox="0 0 1200 440" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0 0H540C570 120 520 280 620 440H0V0Z" fill="#EEF6FC" fill-opacity="0.96"/>
-                    <path d="M520 0C550 140 500 280 600 440H580C480 280 530 140 500 0H520Z" fill="#F37021" fill-opacity="0.25"/>
-                </svg>
-            </div>
-
-            <!-- Floating Handwritten Script Tag at Top Right -->
-            <div class="admission-hero-script-tag" aria-hidden="true">
-                <span class="script-title">Transparent<br>Education Fees</span>
-                <svg class="script-underline" viewBox="0 0 120 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 12C38 3 84 4 116 14" stroke="#F37021" stroke-width="3" stroke-linecap="round"/>
-                </svg>
-            </div>
-
-            <!-- Left Content Panel -->
-            <div class="admission-hero-left-panel">
-                <div class="admission-hero-content-inner">
-                    <!-- Breadcrumbs -->
-                    <nav class="admission-breadcrumb" aria-label="Breadcrumb">
-                        <a href="{{ route('home') }}">Home</a>
-                        <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <a href="{{ route('admission-info') }}">Admissions</a>
-                        <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <span class="active">Fee Structure</span>
-                    </nav>
-
-                    <!-- Eyebrow Pill -->
-                    <div class="admission-eyebrow">
-                        <i class="fa-solid fa-graduation-cap me-1"></i> {{ $content['hero_badge'] ?? 'ADMISSIONS 2027–28' }}
-                    </div>
-
-                    <!-- Main Headline -->
-                    <h1 class="admission-hero-title">
-                        Fees, Paid in <span class="highlight-serif">Simple Terms.</span>
-                    </h1>
-
-                    <!-- Description -->
-                    <p class="admission-hero-desc">
-                        {{ $content['hero_desc'] ?? 'A clear, transparent fee structure designed to make quality education accessible for every child with zero hidden levies.' }}
-                    </p>
-
-                    <!-- Quick Navigation CTA Group -->
-                    <div class="d-flex align-items-center gap-12 flex-wrap mt-20">
-                        <a href="#fee-tables" class="admission-btn-primary" title="View Fee Schedule">
-                            <i class="fa-solid fa-table-list"></i>
-                            <span>View Class Fee Table</span>
-                        </a>
-                        <a href="{{ route('online-registration') }}" class="admission-btn-visit" style="background: rgba(8, 59, 122, 0.08); border-color: rgba(8, 59, 122, 0.2); color: #083B7A;" title="Online Registration">
-                            <i class="fa-solid fa-file-pen"></i>
-                            <span>Register Online</span>
-                        </a>
-                        <a href="{{ route('admission-guidelines') }}" class="admission-btn-visit" title="Admission Guidelines">
-                            <i class="fa-solid fa-book-open-reader"></i>
-                            <span>Admission Guidelines</span>
-                        </a>
-                    </div>
+                <div class="admission-eyebrow" style="margin-top: 8px;">
+                    <i class="fa-solid fa-graduation-cap me-1"></i> {{ $content['hero_badge'] ?? 'ADMISSIONS 2027–28' }}
                 </div>
+
+                <h1 class="fee-direct-title">
+                    Fee Structure <span class="highlight-serif" style="color: #F37021;">{{ $academicYear ?? '2027–28' }}</span>
+                </h1>
+
+                <p class="fee-direct-desc">
+                    {{ $content['hero_desc'] ?? 'A clear, transparent fee structure designed to make quality education accessible for every child with zero hidden levies.' }}
+                </p>
+            </div>
+
+            <div class="fee-direct-actions">
+                <a href="{{ route('online-registration') }}" class="admission-btn-primary" title="Online Registration">
+                    <i class="fa-solid fa-file-pen"></i>
+                    <span>Apply Online</span>
+                </a>
+                <a href="{{ route('how-to-apply') }}" class="admission-btn-visit" style="background: #FFFFFF; border: 1.5px solid #BFDBFE; color: #083B7A;" title="How to Apply">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>How to Apply</span>
+                </a>
             </div>
         </div>
     </section>
@@ -117,15 +145,21 @@
                 <table class="fee-classwise-table">
                     <thead>
                         <tr>
-                            <th scope="col" class="fee-th-class">Class / Grade</th>
-                            <th scope="col" class="text-right fee-th-col20">Tuition Fee<br><span class="fee-th-subtext">(Annual)</span></th>
-                            <th scope="col" class="text-right fee-th-col20">Development Fee<br><span class="fee-th-subtext">(Annual)</span></th>
-                            <th scope="col" class="text-right fee-th-col18">Exam Fee<br><span class="fee-th-subtext">(Annual)</span></th>
-                            <th scope="col" class="text-right fee-th-col20">Total Annual Fee</th>
+                            <th scope="col" class="fee-th-class">Class</th>
+                            <th scope="col" class="text-right fee-th-col20">Admission Fee<br><span class="fee-th-subtext">(In Rupees)</span></th>
+                            <th scope="col" class="text-right fee-th-col20">Tuition Fees<br><span class="fee-th-subtext">(In Rupees)</span></th>
+                            <th scope="col" class="text-right fee-th-col18">For New</th>
+                            <th scope="col" class="text-right fee-th-col20">For Regular</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($allFees as $fee)
+                        @php
+                            $admFee = (float) ($fee->admission_fee ?? 0);
+                            $tutFee = (float) ($fee->tuition_fee ?? 0);
+                            $forNew = $admFee + $tutFee;
+                            $forRegular = $tutFee;
+                        @endphp
                         <tr>
                             <td class="td-class">
                                 <div class="fee-grade-wrap">
@@ -138,10 +172,10 @@
                                     @endif
                                 </div>
                             </td>
-                            <td class="td-amount"><span class="currency-symbol">₹</span> {{ number_format((float) $fee->tuition_fee, 0) }}</td>
-                            <td class="td-amount"><span class="currency-symbol">₹</span> {{ number_format((float) $fee->development_fee, 0) }}</td>
-                            <td class="td-amount"><span class="currency-symbol">₹</span> {{ number_format((float) $fee->exam_fee, 0) }}</td>
-                            <td class="td-total"><span class="fee-total-highlight">{{ $fee->formatted_annual_total }}</span></td>
+                            <td class="td-amount">{!! $admFee > 0 ? '<span class="currency-symbol">₹</span> ' . number_format($admFee, 0) : '&mdash;' !!}</td>
+                            <td class="td-amount"><span class="currency-symbol">₹</span> {{ number_format($tutFee, 0) }}</td>
+                            <td class="td-total"><span class="fee-total-highlight">₹ {{ number_format($forNew, 0) }}</span></td>
+                            <td class="td-amount"><span class="currency-symbol">₹</span> {{ number_format($forRegular, 0) }}</td>
                         </tr>
                         @endforeach
                     </tbody>
