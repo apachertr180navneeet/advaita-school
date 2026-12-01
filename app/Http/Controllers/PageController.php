@@ -1345,6 +1345,11 @@ class PageController extends Controller
             'campus_area' => Setting::get('facilities_campus_area', '10,000 Sq. Mtrs. (~2.47 Acres)'),
             'classrooms_count' => Setting::get('facilities_classrooms_count', '25 Smart Classrooms'),
             'labs_count' => Setting::get('facilities_labs_count', '3 Dedicated Labs'),
+            'section_pill' => Setting::get('facilities_section_pill', 'Campus Infrastructure & Amenities'),
+            'section_title' => Setting::get('facilities_section_title', 'Spaces That'),
+            'section_title_highlight' => Setting::get('facilities_section_title_highlight', 'Inspire'),
+            'section_title_suffix' => Setting::get('facilities_section_title_suffix', 'Every Day.'),
+            'section_desc' => Setting::get('facilities_section_desc', 'From technology-enabled learning to outdoor physical fitness, every facility at Advaita School of Excellence is verified and maintained to high educational and safety benchmarks.'),
             'cta_headline' => Setting::get('facilities_cta_headline', 'Take a Campus Tour.'),
             'cta_desc' => Setting::get('facilities_cta_desc', 'Visit our campus and explore the facilities that make learning at Advaita a truly enriching experience.'),
 
@@ -1577,15 +1582,14 @@ class PageController extends Controller
 
         foreach ($facilityCards as $idx => &$card) {
             $num = $idx + 1;
+            $slide2 = trim((string) Setting::get("facilities_f{$num}_image_2", $defaultSecondaryImages[$num][0] ?? ''));
+            $slide3 = trim((string) Setting::get("facilities_f{$num}_image_3", $defaultSecondaryImages[$num][1] ?? ''));
             $raw = Setting::get("facilities_f{$num}_images", '');
-            $parsed = array_values(array_filter(array_map('trim', preg_split('/[\r\n,]+/', (string) $raw) ?: [])));
-            if (empty($parsed)) {
-                $parsed = array_values(array_unique(array_filter(array_merge(
-                    [$card['image']],
-                    $defaultSecondaryImages[$num] ?? []
-                ))));
-            }
-            $card['images'] = $parsed;
+            $extra = array_values(array_filter(array_map('trim', preg_split('/[\r\n,]+/', (string) $raw) ?: [])));
+            $card['images'] = array_values(array_unique(array_filter(array_merge(
+                [$card['image'], $slide2, $slide3],
+                $extra
+            ))));
         }
         unset($card);
 

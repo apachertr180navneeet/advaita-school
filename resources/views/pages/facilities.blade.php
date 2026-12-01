@@ -213,13 +213,15 @@
         <div class="facilities-section-header">
             <span class="section-header-pill">
                 <i class="fa-solid fa-landmark text-orange me-1"></i>
-                Campus Infrastructure &amp; Amenities
+                {{ $content['section_pill'] ?? 'Campus Infrastructure & Amenities' }}
             </span>
             <h2 class="facilities-section-title">
-                Spaces That <span class="highlight-serif">Inspire</span> Every Day.
+                {{ $content['section_title'] ?? 'Spaces That' }}
+                <span class="highlight-serif">{{ $content['section_title_highlight'] ?? 'Inspire' }}</span>
+                {{ $content['section_title_suffix'] ?? 'Every Day.' }}
             </h2>
             <p class="facilities-section-desc">
-                From technology-enabled learning to outdoor physical fitness, every facility at Advaita School of Excellence is verified and maintained to high educational and safety benchmarks.
+                {{ $content['section_desc'] ?? 'From technology-enabled learning to outdoor physical fitness, every facility at Advaita School of Excellence is verified and maintained to high educational and safety benchmarks.' }}
             </p>
         </div>
 
