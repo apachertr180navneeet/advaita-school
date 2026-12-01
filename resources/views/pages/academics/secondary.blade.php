@@ -39,7 +39,7 @@
                     <nav class="admission-breadcrumb" aria-label="Breadcrumb">
                         <a href="{{ route('home') }}">Home</a>
                         <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <a href="{{ route('academics') }}">Programs</a>
+                        <a href="{{ route('academics') }}">Programmes</a>
                         <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
                         <span class="active">NEET/JEE Foundation Wing (Grades 6–10)</span>
                     </nav>

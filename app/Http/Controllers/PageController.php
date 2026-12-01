@@ -81,7 +81,7 @@ class PageController extends Controller
             'vision_title' => Setting::get('vision_title', 'To nurture confident, creative and responsible global citizens.'),
             'vision_text' => Setting::get('vision_text', 'We envision a progressive learning community where every child discovers their unique potential, builds a strong character and contributes positively to a brighter and better world.'),
             'mission_title' => Setting::get('mission_title', 'To provide a holistic, value-based education with strong academic foundations.'),
-            'mission_text' => Setting::get('mission_text', 'Through innovative teaching, individual attention, modern facilities and strong NEET/IIT foundation programs, we empower students to achieve excellence in competitive exams and life.'),
+            'mission_text' => Setting::get('mission_text', 'Through innovative teaching, individual attention, modern facilities and strong NEET/IIT foundation programmes, we empower students to achieve excellence in competitive exams and life.'),
         ];
     }
 
@@ -142,7 +142,7 @@ class PageController extends Controller
             'cta_image' => Setting::get('about_cta_image', 'assets/images/about-cta-students-trio.png'),
             'cta_eyebrow' => Setting::get('about_cta_eyebrow', 'BE A PART OF ADVAITA'),
             'cta_headline' => Setting::get('about_cta_headline', "Together, Let's Build a Brighter Tomorrow."),
-            'cta_subtext' => Setting::get('about_cta_subtext', 'Admissions are open for CBSE, NEET/IIT Foundation & Competitive Exams Programs.'),
+            'cta_subtext' => Setting::get('about_cta_subtext', 'Admissions are open for CBSE, NEET/IIT Foundation & Competitive Exams Programmes.'),
         ];
 
         $pillars = [
@@ -399,7 +399,7 @@ class PageController extends Controller
             'academics',
             'Academics & Curriculum - Advaita School of Excellence, Parbhani',
             'Explore the CBSE academic curriculum, pedagogical approach, STEAM education, language labs, and developmental stages from Kindergarten to Class 10.',
-            'CBSE curriculum Parbhani, academic programs, STEAM labs, robotics education, school syllabus'
+            'CBSE curriculum Parbhani, academic programmes, STEAM labs, robotics education, school syllabus'
         );
 
         $content = [

@@ -70,7 +70,7 @@ class SeoController extends Controller
             'icon' => 'fa-solid fa-book-open',
             'default_title' => 'Academics & Curriculum - Advaita School of Excellence, Parbhani',
             'default_description' => 'Explore the CBSE academic curriculum, pedagogical approach, STEAM education, language labs, and developmental stages from Kindergarten to Class 10.',
-            'default_keywords' => 'CBSE curriculum Parbhani, academic programs, STEAM labs, robotics education, school syllabus',
+            'default_keywords' => 'CBSE curriculum Parbhani, academic programmes, STEAM labs, robotics education, school syllabus',
         ],
         'results' => [
             'name' => 'Board Results',

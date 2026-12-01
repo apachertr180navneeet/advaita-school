@@ -59,7 +59,7 @@ class PillarSeeder extends Seeder
                 'image' => 'assets/images/pillar-card-2.jpg',
                 'tags' => [
                     ['label' => 'Sports & Games', 'icon' => 'fa-solid fa-trophy'],
-                    ['label' => 'Cultural Programs', 'icon' => 'fa-solid fa-music'],
+                    ['label' => 'Cultural Programmes', 'icon' => 'fa-solid fa-music'],
                     ['label' => 'Co-curricular Activities', 'icon' => 'fa-solid fa-palette'],
                     ['label' => 'Educational Tours', 'icon' => 'fa-solid fa-bus'],
                     ['label' => 'Night Camps', 'icon' => 'fa-solid fa-campground'],

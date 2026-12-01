@@ -511,7 +511,7 @@
 
                 <!-- Description -->
                 <p class="subtext">
-                    {{ $content['cta_subtext'] ?? 'Admissions are open for CBSE, NEET/IIT Foundation & Competitive Exams Programs.' }}
+                    {{ $content['cta_subtext'] ?? 'Admissions are open for CBSE, NEET/IIT Foundation & Competitive Exams Programmes.' }}
                 </p>
 
                 <!-- Buttons -->

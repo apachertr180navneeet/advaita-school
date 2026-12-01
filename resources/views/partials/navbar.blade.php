@@ -118,10 +118,10 @@
                         </ul>
                     </li>
 
-                    <!-- Programs Dropdown Menu -->
+                    <!-- Programmes Dropdown Menu -->
                     <li class="adv-nav-item has-dropdown {{ request()->routeIs('academics*', 'results*') ? 'active' : '' }}">
                         <a href="{{ route('academics') }}" class="adv-nav-link" aria-haspopup="true" aria-expanded="false">
-                            <span>Programs</span>
+                            <span>Programmes</span>
                             <i class="fa-solid fa-chevron-down chevron-icon"></i>
                         </a>
                         <div class="adv-dropdown adv-dropdown-split" role="menu">
@@ -419,7 +419,7 @@
             <a href="#" class="adv-mobile-link" role="button" aria-expanded="{{ request()->routeIs('academics*', 'results*') ? 'true' : 'false' }}">
                 <span class="adv-mobile-link-text">
                     <i class="fa-solid fa-book-open-reader"></i>
-                    <span>Programs</span>
+                    <span>Programmes</span>
                 </span>
                 <i class="fa-solid fa-chevron-down adv-mobile-chevron"></i>
             </a>

@@ -237,7 +237,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'dr.shinde.hospital@gmail.com',
                 'phone' => '9423112299',
                 'subject' => 'Academic Curriculum & Foundation',
-                'message' => 'Interested in knowing details about the NEET/IIT Foundation mentorship program for Class 9 students and weekend doubt-solving sessions.',
+                'message' => 'Interested in knowing details about the NEET/IIT Foundation mentorship programme for Class 9 students and weekend doubt-solving sessions.',
                 'status' => 'resolved',
             ]);
 

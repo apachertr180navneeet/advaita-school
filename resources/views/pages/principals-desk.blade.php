@@ -262,7 +262,7 @@
                         </div>
                         <div class="principal-cta-pill-item">
                             <span class="cta-pill-icon icon-purple"><i class="fa-solid fa-shapes"></i></span>
-                            <span class="cta-pill-text">Experience Our Programs</span>
+                            <span class="cta-pill-text">Experience Our Programmes</span>
                         </div>
                     </div>
                 </div>

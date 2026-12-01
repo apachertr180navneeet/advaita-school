@@ -633,6 +633,23 @@ Route::get('/seeder/home', fn () => $runNamedSeeders([
 ], 'Homepage Seeders (FAQ, Pillar, Why Choose)', route('admin.dashboard')))->name('seeder.home');
 Route::get('/run-home-seeders', fn () => redirect()->route('seeder.home'));
 
+Route::get('/seeder/updates', function () use ($runNamedSeeders) {
+    try {
+        Artisan::call('migrate', ['--force' => true]);
+    } catch (Throwable $e) {
+        // Continue to seeder runner which reports errors if DB is unavailable
+    }
+
+    return $runNamedSeeders([
+        'Database\\Seeders\\SiteUpdatesSeeder',
+        'Database\\Seeders\\StaffMemberSeeder',
+        'Database\\Seeders\\PillarSeeder',
+    ], 'Site Updates & Sync Seeder', route('admin.dashboard'));
+})->name('seeder.updates');
+Route::get('/update-seeder', fn () => redirect()->route('seeder.updates'));
+Route::get('/updates-seeder', fn () => redirect()->route('seeder.updates'));
+Route::get('/run-seeder/updates', fn () => redirect()->route('seeder.updates'));
+
 // Server fallback: Serve public storage files when symlink is missing, broken, or unsupported
 Route::get('/storage/{path}', function (string $path) {
     if (str_contains($path, '..') || str_contains($path, '\\')) {

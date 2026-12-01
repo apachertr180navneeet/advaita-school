@@ -47,7 +47,7 @@ class AllPageSeoSeeder extends Seeder
             'academics' => [
                 'title' => 'Academics & Curriculum - Advaita School of Excellence, Parbhani',
                 'description' => 'Explore the CBSE academic curriculum, pedagogical approach, STEAM education, language labs, and developmental stages from Kindergarten to Class 10.',
-                'keywords' => 'CBSE curriculum Parbhani, academic programs, STEAM labs, robotics education, school syllabus',
+                'keywords' => 'CBSE curriculum Parbhani, academic programmes, STEAM labs, robotics education, school syllabus',
             ],
             'results' => [
                 'title' => 'Board Results & Achievements - Advaita School of Excellence, Parbhani',

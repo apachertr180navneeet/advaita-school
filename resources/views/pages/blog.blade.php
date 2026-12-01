@@ -268,7 +268,7 @@
                                 <a href="javascript:void(0);">Sports Build Stronger Minds and Friendships</a>
                             </h3>
                             <p class="adv-blog-card-excerpt">
-                                From football to athletics, our sports programs empower students to stay fit, learn teamwork and develop a winning attitude.
+                                From football to athletics, our sports programmes empower students to stay fit, learn teamwork and develop a winning attitude.
                             </p>
                             <a href="javascript:void(0);" class="adv-blog-card-link">
                                 <span>Read More</span>
@@ -293,7 +293,7 @@
                                 <a href="javascript:void(0);">Students Spread Smiles Through Community Service</a>
                             </h3>
                             <p class="adv-blog-card-excerpt">
-                                Our students visited a nearby village as part of the community outreach program, spreading awareness about education and hygiene.
+                                Our students visited a nearby village as part of the community outreach programme, spreading awareness about education and hygiene.
                             </p>
                             <a href="javascript:void(0);" class="adv-blog-card-link">
                                 <span>Read More</span>

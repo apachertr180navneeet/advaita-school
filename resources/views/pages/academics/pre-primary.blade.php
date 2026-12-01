@@ -386,7 +386,7 @@
                     <div class="pre-exp-body">
                         <h3 class="pre-exp-title">Phonics &amp; Language Lab / Reading Nook</h3>
                         <p class="pre-exp-desc">
-                            Jolly Phonics based early reading program. Multi-sensory sound blending, large picture books, tactile letter tracing, and cozy storytelling floor nests.
+                            Jolly Phonics based early reading programme. Multi-sensory sound blending, large picture books, tactile letter tracing, and cozy storytelling floor nests.
                         </p>
                         <div class="pre-exp-tags">
                             <span class="exp-tag-pill">Jolly Phonics</span>

@@ -737,7 +737,7 @@
 
                     <div class="fee-notice-banner mt-16">
                         <i class="fa-solid fa-circle-info text-blue"></i>
-                        <span>Includes computer lab, science laboratory, and co-curricular programs. Board registration charges extra as per CBSE norms.</span>
+                        <span>Includes computer lab, science laboratory, and co-curricular programmes. Board registration charges extra as per CBSE norms.</span>
                     </div>
                 </div>
 
