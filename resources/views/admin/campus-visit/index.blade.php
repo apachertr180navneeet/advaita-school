@@ -242,11 +242,11 @@
                     <!-- Pod 1: Campus Visit Button -->
                     <div class="notice-box-orange">
                         <strong class="text-orange fs-13 d-block mb-12">
-                            <i class="fa-solid fa-calendar-days"></i> Primary Button: Book A Campus Visit
+                            <i class="fa-solid fa-calendar-days"></i> Primary Button: Book a campus visit
                         </strong>
                         <div class="form-group-item mb-10">
                             <label class="form-label-item">Button Title</label>
-                            <input type="text" id="inputBtnTitle" name="btn_title" class="form-input-item" value="{{ old('btn_title', $settings['btn_title']) }}" placeholder="e.g. Book A Campus Visit" maxlength="100">
+                            <input type="text" id="inputBtnTitle" name="btn_title" class="form-input-item" value="{{ old('btn_title', $settings['btn_title']) }}" placeholder="e.g. Book a Campus Visit" maxlength="100">
                         </div>
                         <div class="form-group-item mb-10">
                             <label class="form-label-item">Button Subtitle</label>
@@ -330,7 +330,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (inputFeat1) inputFeat1.addEventListener('input', () => { previewFeat1.textContent = inputFeat1.value || 'Counsellors available'; });
     if (inputFeat2) inputFeat2.addEventListener('input', () => { previewFeat2.textContent = inputFeat2.value || 'Hindi · English'; });
     if (inputFeat3) inputFeat3.addEventListener('input', () => { previewFeat3.textContent = inputFeat3.value || 'No obligation'; });
-    if (inputBtnTitle) inputBtnTitle.addEventListener('input', () => { previewBtnTitle.textContent = inputBtnTitle.value || 'Book A Campus Visit'; });
+    if (inputBtnTitle) inputBtnTitle.addEventListener('input', () => { previewBtnTitle.textContent = inputBtnTitle.value || 'Book a Campus Visit'; });
     if (inputBtnSub) inputBtnSub.addEventListener('input', () => { previewBtnSub.textContent = inputBtnSub.value || 'Pick A Slot · Free'; });
     if (inputPhoneLabel) inputPhoneLabel.addEventListener('input', () => { previewPhoneLabel.textContent = inputPhoneLabel.value || 'TALK TO OUR COUNSELLOR'; });
     if (inputPhoneNumber) inputPhoneNumber.addEventListener('input', () => { previewPhoneNumber.textContent = inputPhoneNumber.value || '094130 62851'; });

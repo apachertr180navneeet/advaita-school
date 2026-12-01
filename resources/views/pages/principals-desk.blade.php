@@ -227,7 +227,7 @@
                 <div class="principal-cta-action-buttons">
                     <a href="{{ route('home') }}#admissions" class="principal-cta-btn-orange">
                         <span class="cta-btn-icon"><i class="fa-solid fa-calendar-days"></i></span>
-                        <span class="cta-btn-text">Book A Campus Visit</span>
+                        <span class="cta-btn-text">Book a campus visit</span>
                         <i class="fa-solid fa-arrow-right cta-btn-arrow"></i>
                     </a>
                     <a href="{{ route('home') }}#contact" class="principal-cta-btn-white">

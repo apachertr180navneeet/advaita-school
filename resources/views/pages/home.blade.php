@@ -623,7 +623,7 @@
     <!-- ====================================================================
          SECTION 6: CAMPUS VISIT / ADMISSIONS CTA BANNER (DESIGN SPEC)
          ==================================================================== -->
-    <section class="adv-visit-banner-section" id="admissions" aria-label="Book A Campus Visit">
+    <section class="adv-visit-banner-section" id="admissions" aria-label="Book a campus cisit">
         <div class="adv-visit-container">
             <div class="adv-visit-card">
                 

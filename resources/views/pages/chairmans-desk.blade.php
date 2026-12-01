@@ -248,7 +248,7 @@
                 </p>
                 <div class="buttons">
                     <a href="{{ !empty($content['cta_btn1_url']) ? $content['cta_btn1_url'] : (route('home') . '#admissions') }}" class="staff-btn-orange">
-                        <span>{{ $content['cta_btn1_text'] ?? 'Book a Campus Visit' }}</span>
+                        <span>{{ $content['cta_btn1_text'] ?? 'Book a campus visit' }}</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
                     <a href="{{ !empty($content['cta_btn2_url']) ? $content['cta_btn2_url'] : (route('home') . '#contact') }}" class="staff-btn-outline">

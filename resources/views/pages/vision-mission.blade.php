@@ -298,7 +298,7 @@
                 </p>
                 <div class="buttons">
                     <a href="{{ route('home') }}#admissions" class="staff-btn-orange">
-                        <span>Book a Campus Visit</span>
+                        <span>Book a campus visit</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
                     <a href="{{ route('home') }}#contact" class="staff-btn-outline">

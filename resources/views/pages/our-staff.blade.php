@@ -218,7 +218,7 @@
             <!-- Right Action Buttons -->
             <div class="staff-showcase-actions">
                 <a href="{{ $showcaseBtn1Url }}" class="staff-showcase-btn-orange">
-                    <span>{{ $content['showcase_btn1_text'] ?? 'Book a Campus Visit' }}</span>
+                    <span>{{ $content['showcase_btn1_text'] ?? 'Book a campus visit' }}</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
                 <a href="{{ $showcaseBtn2Url }}" class="staff-showcase-btn-video">
