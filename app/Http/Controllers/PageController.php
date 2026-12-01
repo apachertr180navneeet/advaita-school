@@ -609,6 +609,7 @@ class PageController extends Controller
         return view('pages.how-to-apply', array_merge(
             $infoData,
             [
+                'content' => array_merge($guidelinesData['content'] ?? [], $infoData['content'] ?? []),
                 'guidelinesContent' => $guidelinesData['content'] ?? [],
                 'cutoffDate' => $guidelinesData['cutoffDate'] ?? '30 June',
                 'ageCriteria' => $guidelinesData['ageCriteria'] ?? [],
