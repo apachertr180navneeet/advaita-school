@@ -107,7 +107,7 @@
                 </a>
                 <a href="{{ route('academics.j-j-foundation') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-atom"></i>
-                    <span>J / J Foundation (6–10)</span>
+                    <span>NEET/JEE Foundation Wing</span>
                 </a>
                 <a href="{{ route('results') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-award"></i>

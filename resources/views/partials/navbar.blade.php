@@ -2,7 +2,7 @@
 <header class="adv-main-header">
     @if(\App\Models\Setting::get('site_ticker_enabled', '1') === '1')
     @php
-        $tickerText = \App\Models\Setting::get('site_announcement_ticker', 'Parbhani No. 1 School · Maharashtra No. 14 Ranked School · Admissions Open 2026–27 / 2027–28 · Trusted by 4,000+ Families & Students');
+        $tickerText = \App\Models\Setting::get('site_announcement_ticker', 'Parbhani No. 1 School · Maharashtra No. 14 Ranked School · Admissions Open 2027–28 · Trusted by 4,000+ Families & Students');
     @endphp
     <!-- Top News-Style Scrolling Announcement Ticker -->
     <div class="adv-announcement-ticker" role="region" aria-label="School Rankings and Announcements">
@@ -154,8 +154,8 @@
                                     <a href="{{ route('academics.j-j-foundation') }}" class="adv-dropdown-link {{ request()->routeIs('academics.j-j-foundation', 'academics.secondary') ? 'active' : '' }}">
                                         <i class="fa-solid fa-atom"></i>
                                         <div class="adv-dropdown-link-content">
-                                            <span>J / J Foundation (Grades 6–10)</span>
-                                            <span class="adv-dropdown-subtext">IIT Foundation &amp; CBSE</span>
+                                            <span>NEET/JEE Foundation Wing</span>
+                                            <span class="adv-dropdown-subtext">Grades 6–10 · IIT/NEET &amp; CBSE</span>
                                         </div>
                                     </a>
                                 </div>
@@ -444,7 +444,7 @@
                 <li>
                     <a href="{{ route('academics.j-j-foundation') }}" class="adv-mobile-submenu-link {{ request()->routeIs('academics.j-j-foundation', 'academics.secondary') ? 'active' : '' }}">
                         <i class="fa-solid fa-atom"></i>
-                        <span>J / J Foundation (Grades 6–10) · IIT Foundation</span>
+                        <span>NEET/JEE Foundation Wing (Grades 6–10)</span>
                     </a>
                 </li>
                 <li>

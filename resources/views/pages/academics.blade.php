@@ -72,7 +72,7 @@
                         </a>
                         <a href="{{ route('academics.j-j-foundation') }}" class="btn-outline-pill">
                             <i class="fa-solid fa-atom"></i>
-                            <span>J / J Foundation &amp; IIT Track</span>
+                            <span>NEET/JEE Foundation Wing</span>
                         </a>
                     </div>
                 </div>
@@ -102,7 +102,7 @@
                 </a>
                 <a href="{{ route('academics.j-j-foundation') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-atom"></i>
-                    <span>J / J Foundation (6–10)</span>
+                    <span>NEET/JEE Foundation Wing</span>
                 </a>
                 <a href="{{ route('results') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-award"></i>
@@ -237,17 +237,17 @@
                     </div>
                 </a>
 
-                <!-- Stage 4: J / J Foundation (Grades 6-10) -->
+                <!-- Stage 4: NEET/JEE Foundation Wing (Grades 6-10) -->
                 <a href="{{ route('academics.j-j-foundation') }}" class="acad-stage-card">
                     <div class="acad-stage-thumb">
-                        <img src="{{ asset('assets/images/about-philosophy-student.jpg') }}" alt="J / J Foundation Students at Advaita" loading="lazy">
+                        <img src="{{ asset('assets/images/about-philosophy-student.jpg') }}" alt="NEET/JEE Foundation Wing Students at Advaita" loading="lazy">
                         <span class="stage-badge-top purple">
-                            <i class="fa-solid fa-atom me-1"></i> Grades 6–10 · J / J Foundation
+                            <i class="fa-solid fa-atom me-1"></i> Grades 6–10 · NEET/JEE Foundation Wing
                         </span>
                     </div>
                     <div class="acad-stage-body">
                         <div class="acad-stage-header">
-                            <h3 class="acad-stage-title">J / J Foundation</h3>
+                            <h3 class="acad-stage-title">NEET/JEE Foundation Wing</h3>
                             <span class="acad-stage-classes">Grades 6 to 10 (Classes VI–X)</span>
                         </div>
                         <p class="acad-stage-desc">Consistent 100% CBSE Class 10 Board Pass Rate paired with integrated NEET/IIT Foundation mentoring and high-tech labs.</p>
@@ -257,7 +257,7 @@
                             <li><i class="fa-solid fa-circle-check"></i> Composite Science &amp; Robotics Labs</li>
                         </ul>
                         <div class="stage-card-footer-btn">
-                            <span>Explore J / J Foundation</span>
+                            <span>Explore NEET/JEE Foundation Wing</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </div>
                     </div>
@@ -627,7 +627,7 @@
                     <i class="fa-solid fa-sparkles"></i> ADMISSIONS OPEN FOR ACADEMIC SESSION 2027–28
                 </span>
                 <h2>{{ $content['cta_headline'] ?? 'Give Your Child the Advaita Advantage.' }}</h2>
-                <p>{{ $content['cta_subtext'] ?? 'A strong academic foundation today, for a brighter and bolder tomorrow.' }} Enrol now across Pre-Primary, Primary, and J / J Foundation.</p>
+                <p>{{ $content['cta_subtext'] ?? 'A strong academic foundation today, for a brighter and bolder tomorrow.' }} Enrol now across Pre-Primary, Primary, and NEET/JEE Foundation Wing.</p>
 
                 <div class="sec-contact-chips">
                     <a href="tel:{{ preg_replace('/[^0-9+]/', '', \App\Models\Setting::get('site_phone_primary', '+91 9689898973')) }}" class="sec-contact-chip">

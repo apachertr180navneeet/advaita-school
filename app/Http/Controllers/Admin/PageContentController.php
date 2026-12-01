@@ -285,13 +285,13 @@ class PageContentController extends Controller
             ],
         ],
         'secondary' => [
-            'name' => 'J / J Foundation (Grades 6 to 10)',
+            'name' => 'NEET/JEE Foundation Wing (Grades 6 to 10)',
             'url' => '/academics/j-j-foundation',
             'seo_key' => 'secondary',
             'icon' => 'fa-solid fa-atom',
-            'category' => 'Academics & Programmes',
+            'category' => 'Academics & Programs',
             'fields' => [
-                'secondary_hero_badge' => ['label' => 'Hero Eyebrow Badge', 'type' => 'text', 'default' => 'J / J FOUNDATION (GRADES 6 TO 10)'],
+                'secondary_hero_badge' => ['label' => 'Hero Eyebrow Badge', 'type' => 'text', 'default' => 'NEET/JEE FOUNDATION WING (GRADES 6 TO 10)'],
                 'secondary_hero_title' => ['label' => 'Hero Heading Line 1', 'type' => 'text', 'default' => 'CBSE Excellence & NEET / IIT'],
                 'secondary_hero_highlight' => ['label' => 'Hero Highlight Line 2', 'type' => 'text', 'default' => 'Foundation Pathways.'],
                 'secondary_hero_desc' => ['label' => 'Hero Subtitle Paragraph', 'type' => 'textarea', 'default' => 'A rigorous secondary programme designed to build top board scores and instill early competitive mastery for India\'s premier entrance examinations.'],

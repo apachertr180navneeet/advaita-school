@@ -494,13 +494,13 @@ class PageController extends Controller
     {
         $seo = $this->getPageSeo(
             'secondary',
-            'J / J Foundation (Grades 6 to 10) - Advaita School of Excellence, Parbhani',
-            'J / J Foundation CBSE education (Grades 6-10) with integrated NEET/IIT Foundation, advanced science laboratories, 100% board exam pass rate, and competitive mentoring.',
-            'J / J Foundation CBSE Parbhani, Grade 6 to 10, IIT foundation school Parbhani, NEET foundation, CBSE board exam toppers'
+            'NEET/JEE Foundation Wing (Grades 6 to 10) - Advaita School of Excellence, Parbhani',
+            'NEET/JEE Foundation Wing CBSE education (Grades 6-10) with integrated NEET/IIT Foundation, advanced science laboratories, 100% board exam pass rate, and competitive mentoring.',
+            'NEET/JEE Foundation Wing CBSE Parbhani, Grade 6 to 10, IIT foundation school Parbhani, NEET foundation, CBSE board exam toppers'
         );
 
         $content = [
-            'hero_badge' => Setting::get('secondary_hero_badge', 'J / J FOUNDATION (GRADES 6 TO 10)'),
+            'hero_badge' => Setting::get('secondary_hero_badge', 'NEET/JEE FOUNDATION WING (GRADES 6 TO 10)'),
             'hero_title' => Setting::get('secondary_hero_title', 'CBSE Excellence & NEET / IIT'),
             'hero_highlight' => Setting::get('secondary_hero_highlight', 'Foundation Pathways.'),
             'hero_desc' => Setting::get('secondary_hero_desc', 'A rigorous secondary programme designed to build top board scores and instill early competitive mastery for India\'s premier entrance examinations.'),

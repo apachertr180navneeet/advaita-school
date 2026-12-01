@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', "J / J Foundation (Grades 6 to 10) - Advaita School of Excellence, Parbhani | NEET / IIT Foundation")
-@section('meta_description', "Advaita J / J Foundation (Grades 6 to 10) delivers CBSE academic excellence, specialized NEET/IIT Foundation mentorship, science laboratories, and 100% board examination pass rate.")
+@section('title', "NEET/JEE Foundation Wing (Grades 6 to 10) - Advaita School of Excellence, Parbhani | NEET / IIT Foundation")
+@section('meta_description', "Advaita NEET/JEE Foundation Wing (Grades 6 to 10) delivers CBSE academic excellence, specialized NEET/IIT Foundation mentorship, science laboratories, and 100% board examination pass rate.")
 
 @section('content')
 <main id="main" class="main-content-wrapper acad-page-wrapper secondary-page">
@@ -39,15 +39,15 @@
                     <nav class="admission-breadcrumb" aria-label="Breadcrumb">
                         <a href="{{ route('home') }}">Home</a>
                         <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <a href="{{ route('academics') }}">Programmes</a>
+                        <a href="{{ route('academics') }}">Programs</a>
                         <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <span class="active">J / J Foundation (Grades 6–10)</span>
+                        <span class="active">NEET/JEE Foundation Wing (Grades 6–10)</span>
                     </nav>
 
                     <!-- Eyebrow -->
                     <div class="admission-eyebrow">
                         <i class="fa-solid fa-graduation-cap text-orange me-1"></i>
-                        {{ $content['hero_badge'] ?? 'J / J FOUNDATION (GRADES 6 TO 10)' }}
+                        {{ $content['hero_badge'] ?? 'NEET/JEE FOUNDATION WING (GRADES 6 TO 10)' }}
                     </div>
 
                     <!-- Main Headline -->
@@ -63,7 +63,7 @@
 
                     <div class="d-flex align-items-center gap-12 mt-20 flex-wrap">
                         <a href="{{ route('online-registration') }}" class="btn-primary-pill">
-                            <span>Register for J / J Foundation</span>
+                            <span>Register for NEET/JEE Foundation Wing</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
                         <a href="#iit-foundation" class="btn-outline-pill">
@@ -102,7 +102,7 @@
                 </a>
                 <a href="{{ route('academics.j-j-foundation') }}" class="acad-pill-btn active">
                     <i class="fa-solid fa-atom"></i>
-                    <span>J / J Foundation (6–10)</span>
+                    <span>NEET/JEE Foundation Wing</span>
                 </a>
                 <a href="{{ route('results') }}" class="acad-pill-btn">
                     <i class="fa-solid fa-award"></i>

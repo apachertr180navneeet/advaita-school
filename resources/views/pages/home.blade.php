@@ -1045,13 +1045,13 @@
 
             <div class="adv-onload-card">
                 <a href="{{ route('online-registration') }}" class="adv-onload-poster-link" title="Apply for Admission">
-                    <img src="{{ asset('assets/images/onload-admission-popup.jpg') }}" alt="Admissions Open 2026-27 / 2027-28 - Advaita School of Excellence" class="adv-onload-poster-img" loading="eager">
+                    <img src="{{ asset('assets/images/onload-admission-popup.jpg') }}?v={{ file_exists(public_path('assets/images/onload-admission-popup.jpg')) ? filemtime(public_path('assets/images/onload-admission-popup.jpg')) : '1' }}" alt="Admissions Open 2027-28 - Advaita School of Excellence" class="adv-onload-poster-img" loading="eager">
                 </a>
 
                 <div class="adv-onload-highlights">
                     <div class="adv-onload-badge-pill">
                         <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-                        <span>{{ \App\Models\Setting::get('popup_badge', 'ADMISSIONS OPEN: 2026–27 / 2027–28') }}</span>
+                        <span>{{ \App\Models\Setting::get('popup_badge', 'ADMISSIONS OPEN: 2027–28') }}</span>
                     </div>
                     <div class="adv-onload-stats-row">
                         <span class="adv-onload-stat-chip"><i class="fa-solid fa-users" aria-hidden="true"></i> {{ \App\Models\Setting::get('popup_stat_1', '4,000+ Families / Students') }}</span>
