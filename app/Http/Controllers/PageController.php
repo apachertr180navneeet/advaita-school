@@ -1643,7 +1643,23 @@ class PageController extends Controller
             'CBSE mandatory disclosure, Affiliation 1130920, school NOC, recognition certificate, SARAS compliance'
         );
 
-        $isPublished = (bool) Setting::get('mandatory_disclosure_published', false);
+        $isPublished = true;
+
+        $docs = [
+            'b1' => Setting::get('disclosure_doc_b1', ''),
+            'b2' => Setting::get('disclosure_doc_b2', ''),
+            'b3' => Setting::get('disclosure_doc_b3', ''),
+            'b4' => Setting::get('disclosure_doc_b4', ''),
+            'b5' => Setting::get('disclosure_doc_b5', ''),
+            'b6' => Setting::get('disclosure_doc_b6', ''),
+            'b7' => Setting::get('disclosure_doc_b7', ''),
+            'b8' => Setting::get('disclosure_doc_b8', ''),
+            'c1' => Setting::get('disclosure_doc_c1', ''),
+            'c2' => Setting::get('disclosure_doc_c2', ''),
+            'c3' => Setting::get('disclosure_doc_c3', ''),
+            'c4' => Setting::get('disclosure_doc_c4', ''),
+            'c5' => Setting::get('disclosure_doc_c5', ''),
+        ];
 
         $content = [
             'hero_badge' => Setting::get('disclosure_hero_badge', 'OUR COMMITMENT'),
@@ -1659,6 +1675,6 @@ class PageController extends Controller
             'hero_image' => Setting::get('disclosure_hero_image', 'assets/images/about-hero-building.jpg'),
         ];
 
-        return view('pages.mandatory-disclosure', compact('seo', 'content', 'isPublished'));
+        return view('pages.mandatory-disclosure', compact('seo', 'content', 'isPublished', 'docs'));
     }
 }

@@ -679,6 +679,21 @@ class PageContentController extends Controller
 
                 // Imagery
                 'disclosure_hero_image' => ['label' => 'Hero Campus Building Image', 'type' => 'image', 'default' => 'assets/images/about-hero-building.jpg'],
+
+                // Official CBSE PDF Documents (Section B & Section C)
+                'disclosure_doc_b1' => ['label' => 'B1. Affiliation / Extension Letter (PDF)', 'type' => 'pdf', 'default' => ''],
+                'disclosure_doc_b2' => ['label' => 'B2. Society / Trust Registration Certificate (PDF)', 'type' => 'pdf', 'default' => ''],
+                'disclosure_doc_b3' => ['label' => 'B3. No Objection Certificate - NOC (PDF)', 'type' => 'pdf', 'default' => ''],
+                'disclosure_doc_b4' => ['label' => 'B4. Recognition Certificate under RTE Act (PDF)', 'type' => 'pdf', 'default' => ''],
+                'disclosure_doc_b5' => ['label' => 'B5. Building Safety Certificate (PDF)', 'type' => 'pdf', 'default' => ''],
+                'disclosure_doc_b6' => ['label' => 'B6. Fire Safety Certificate (PDF)', 'type' => 'pdf', 'default' => ''],
+                'disclosure_doc_b7' => ['label' => 'B7. DEO / Self Certification (PDF)', 'type' => 'pdf', 'default' => ''],
+                'disclosure_doc_b8' => ['label' => 'B8. Water, Health & Sanitation Certificate (PDF)', 'type' => 'pdf', 'default' => ''],
+                'disclosure_doc_c1' => ['label' => 'C1. Fee Structure of the School (PDF)', 'type' => 'pdf', 'default' => ''],
+                'disclosure_doc_c2' => ['label' => 'C2. Annual Academic Calendar (PDF)', 'type' => 'pdf', 'default' => ''],
+                'disclosure_doc_c3' => ['label' => 'C3. School Management Committee - SMC List (PDF)', 'type' => 'pdf', 'default' => ''],
+                'disclosure_doc_c4' => ['label' => 'C4. Parents Teachers Association - PTA List (PDF)', 'type' => 'pdf', 'default' => ''],
+                'disclosure_doc_c5' => ['label' => 'C5. Last Three-Year Board Result (PDF)', 'type' => 'pdf', 'default' => ''],
             ],
         ],
         'gallery' => [
@@ -822,9 +837,33 @@ class PageContentController extends Controller
         if (! file_exists($uploadDir)) {
             mkdir($uploadDir, 0755, true);
         }
+        $pdfDir = public_path('assets/documents/disclosure');
+        if (! file_exists($pdfDir)) {
+            mkdir($pdfDir, 0755, true);
+        }
 
         foreach ($fields as $fieldKey => $fConfig) {
             $fileInputKey = $fieldKey.'_file';
+            $isPdf = ($fConfig['type'] ?? '') === 'pdf';
+            if ($isPdf) {
+                if ($request->hasFile($fileInputKey)) {
+                    $file = $request->file($fileInputKey);
+                    $ext = strtolower($file->getClientOriginalExtension() ?: 'pdf');
+                    $cleanName = 'disclosure_'.$fieldKey.'_'.time().'_'.uniqid().'.'.$ext;
+                    $file->move($pdfDir, $cleanName);
+                    Setting::set($fieldKey, 'assets/documents/disclosure/'.$cleanName);
+                } elseif ($request->input($fieldKey.'_remove') === '1') {
+                    $currentVal = Setting::get($fieldKey, '');
+                    if (is_string($currentVal) && str_starts_with($currentVal, 'assets/documents/disclosure/')) {
+                        $oldPath = public_path($currentVal);
+                        if (is_file($oldPath)) {
+                            @unlink($oldPath);
+                        }
+                    }
+                    Setting::set($fieldKey, '');
+                }
+                continue;
+            }
             if ($request->hasFile($fileInputKey)) {
                 $file = $request->file($fileInputKey);
                 $ext = $file->getClientOriginalExtension() ?: 'jpg';

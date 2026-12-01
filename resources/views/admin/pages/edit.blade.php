@@ -115,13 +115,16 @@
             @php
                 // Categorize fields into Hero, Stats, Profile/Quote, and General
                 $imageFields = [];
+                $pdfFields = [];
                 $heroFields = [];
                 $statFields = [];
                 $quoteFields = [];
                 $generalFields = [];
 
                 foreach ($currentSection['fields'] as $fKey => $fConfig) {
-                    if (($fConfig['type'] ?? '') === 'image' || str_contains($fKey, '_image')) {
+                    if (($fConfig['type'] ?? '') === 'pdf') {
+                        $pdfFields[$fKey] = $fConfig;
+                    } elseif (($fConfig['type'] ?? '') === 'image' || str_contains($fKey, '_image')) {
                         $imageFields[$fKey] = $fConfig;
                     } elseif (str_contains($fKey, '_stat_') || str_starts_with($fKey, 'stat_')) {
                         $statFields[$fKey] = $fConfig;
