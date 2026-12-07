@@ -26,7 +26,6 @@ function switchFeeTab(tabName) {
     const tabMap = {
         'primary': 'primary',
         'secondary': 'secondary',
-        'transport': 'transport',
         'schedule': 'schedule',
         'annual': 'primary',
         'notes': 'schedule'
