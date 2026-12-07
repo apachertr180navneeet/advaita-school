@@ -1048,18 +1048,6 @@
                     <img src="{{ asset('assets/images/onload-admission-popup.jpg') }}?v={{ file_exists(public_path('assets/images/onload-admission-popup.jpg')) ? filemtime(public_path('assets/images/onload-admission-popup.jpg')) : '1' }}" alt="Admissions Open 2027-28 - Advaita School of Excellence" class="adv-onload-poster-img" loading="eager">
                 </a>
 
-                <div class="adv-onload-highlights">
-                    <div class="adv-onload-badge-pill">
-                        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-                        <span>{{ \App\Models\Setting::get('popup_badge', 'ADMISSIONS OPEN: 2027–28') }}</span>
-                    </div>
-                    <div class="adv-onload-stats-row">
-                        <span class="adv-onload-stat-chip"><i class="fa-solid fa-users" aria-hidden="true"></i> {{ \App\Models\Setting::get('popup_stat_1', '4,000+ Families / Students') }}</span>
-                        <span class="adv-onload-stat-chip highlight"><i class="fa-solid fa-trophy" aria-hidden="true"></i> {{ \App\Models\Setting::get('popup_stat_2', 'Parbhani No. 1 Recognition') }}</span>
-                        <span class="adv-onload-stat-chip"><i class="fa-solid fa-award" aria-hidden="true"></i> {{ \App\Models\Setting::get('popup_stat_3', 'Maharashtra No. 14') }}</span>
-                    </div>
-                </div>
-
                 <div class="adv-onload-footer-actions">
                     <a href="{{ route('online-registration') }}" class="adv-onload-btn-primary">
                         <i class="fa-solid fa-paper-plane"></i>
