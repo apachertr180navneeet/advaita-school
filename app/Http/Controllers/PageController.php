@@ -889,14 +889,6 @@ class PageController extends Controller
             ],
             [
                 'number' => 3,
-                'title' => "Student's Aadhaar Card Number",
-                'desc' => 'Valid 12-digit Aadhaar UID number recorded on application form for official student portal enrollment.',
-                'icon' => 'fa-solid fa-fingerprint',
-                'mandatory' => true,
-                'badge' => 'UID Number',
-            ],
-            [
-                'number' => 4,
                 'title' => 'Original School Leaving Certificate (SLC)',
                 'desc' => 'Original School Leaving Certificate (SLC) / Transfer Certificate (TC) counter-signed by the competent education officer for Class 2 and above.',
                 'icon' => 'fa-solid fa-file-signature',
@@ -904,7 +896,7 @@ class PageController extends Controller
                 'badge' => 'Original Document',
             ],
             [
-                'number' => 5,
+                'number' => 4,
                 'title' => 'Photocopy of Any One Address Proof',
                 'desc' => 'Photocopy of any one valid residential proof: Ration Card, Electricity Bill, Passport, or Aadhaar Card.',
                 'icon' => 'fa-solid fa-house-chimney',
@@ -913,7 +905,7 @@ class PageController extends Controller
                 'options' => ['Ration Card', 'Electricity Bill', 'Passport', 'Aadhaar Card'],
             ],
             [
-                'number' => 6,
+                'number' => 5,
                 'title' => 'Photocopy of Aadhaar Card of Either Parent / Guardian',
                 'desc' => 'Photocopy of the Aadhaar card of either father, mother, or legal guardian.',
                 'icon' => 'fa-solid fa-user-shield',
@@ -921,7 +913,7 @@ class PageController extends Controller
                 'badge' => 'Photocopy',
             ],
             [
-                'number' => 7,
+                'number' => 6,
                 'title' => 'Photocopy of PAN Card of Either Parent / Guardian',
                 'desc' => 'Photocopy of the Permanent Account Number (PAN) card of either parent or legal guardian.',
                 'icon' => 'fa-solid fa-credit-card',
@@ -929,7 +921,7 @@ class PageController extends Controller
                 'badge' => 'Photocopy',
             ],
             [
-                'number' => 8,
+                'number' => 7,
                 'title' => 'Three Passport-size Photographs of the Student',
                 'desc' => '3 recent identical, colored passport-size photographs of the student in formal appearance.',
                 'icon' => 'fa-solid fa-camera',
@@ -937,7 +929,7 @@ class PageController extends Controller
                 'badge' => '3 Photographs',
             ],
             [
-                'number' => 9,
+                'number' => 8,
                 'title' => 'Caste Certificate (If Applicable)',
                 'desc' => 'Competent authority caste certificate for candidates belonging to SC, ST, VJNT, NT, or OBC categories.',
                 'icon' => 'fa-solid fa-certificate',
@@ -945,7 +937,7 @@ class PageController extends Controller
                 'badge' => 'If Applicable',
             ],
             [
-                'number' => 10,
+                'number' => 9,
                 'title' => 'UDISE Number of the Previous / Current School',
                 'desc' => '11-digit Unified District Information System for Education (UDISE) code of the previous or currently enrolled school.',
                 'icon' => 'fa-solid fa-hashtag',

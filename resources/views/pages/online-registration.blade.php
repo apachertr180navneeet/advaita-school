@@ -1177,7 +1177,6 @@
                                 <ol class="docs-guide-list" style="margin: 6px 0 10px 0; padding-left: 18px; line-height: 1.6; font-size: 12.5px;">
                                     <li>Photocopy of the student's Birth Certificate.</li>
                                     <li>Photocopy of the student's Aadhaar Card.</li>
-                                    <li>Student's Aadhaar Card number.</li>
                                     <li>Original School Leaving Certificate (SLC).</li>
                                     <li>Photocopy of any one address proof (Ration Card, Electricity Bill, Passport, Aadhaar Card).</li>
                                     <li>Photocopy of Aadhaar Card of either parent/guardian.</li>

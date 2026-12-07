@@ -103,34 +103,30 @@
                         </div>
                         <div style="display: flex; align-items: flex-start; gap: 8px;">
                             <span style="color: #083B7A; font-weight: 800;">3.</span>
-                            <span>Student's Aadhaar Card number.</span>
-                        </div>
-                        <div style="display: flex; align-items: flex-start; gap: 8px;">
-                            <span style="color: #083B7A; font-weight: 800;">4.</span>
                             <span>Original School Leaving Certificate (SLC).</span>
                         </div>
                         <div style="display: flex; align-items: flex-start; gap: 8px; grid-column: 1 / -1;">
-                            <span style="color: #083B7A; font-weight: 800;">5.</span>
+                            <span style="color: #083B7A; font-weight: 800;">4.</span>
                             <span>Photocopy of any one address proof (Ration Card, Electricity Bill, Passport, or Aadhaar Card).</span>
                         </div>
                         <div style="display: flex; align-items: flex-start; gap: 8px;">
-                            <span style="color: #083B7A; font-weight: 800;">6.</span>
+                            <span style="color: #083B7A; font-weight: 800;">5.</span>
                             <span>Photocopy of Aadhaar Card of either parent/guardian.</span>
                         </div>
                         <div style="display: flex; align-items: flex-start; gap: 8px;">
-                            <span style="color: #083B7A; font-weight: 800;">7.</span>
+                            <span style="color: #083B7A; font-weight: 800;">6.</span>
                             <span>Photocopy of PAN Card of either parent/guardian.</span>
                         </div>
                         <div style="display: flex; align-items: flex-start; gap: 8px;">
-                            <span style="color: #083B7A; font-weight: 800;">8.</span>
+                            <span style="color: #083B7A; font-weight: 800;">7.</span>
                             <span>Three passport-size photographs of the student.</span>
                         </div>
                         <div style="display: flex; align-items: flex-start; gap: 8px;">
-                            <span style="color: #083B7A; font-weight: 800;">9.</span>
+                            <span style="color: #083B7A; font-weight: 800;">8.</span>
                             <span>Caste Certificate (if applicable).</span>
                         </div>
                         <div style="display: flex; align-items: flex-start; gap: 8px; grid-column: 1 / -1;">
-                            <span style="color: #083B7A; font-weight: 800;">10.</span>
+                            <span style="color: #083B7A; font-weight: 800;">9.</span>
                             <span>UDISE Number of the previous/current school.</span>
                         </div>
                     </div>
