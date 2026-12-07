@@ -222,7 +222,7 @@
             <div class="fee-table-note">
                 <div class="fee-note-icon"><i class="fa-solid fa-circle-info"></i></div>
                 <div class="fee-note-text">
-                    <strong>Transparent Fee Policy:</strong> The above fee structure is officially applicable for Academic Session {{ $academicYear }}. One-time admission fee applies for fresh enrollments only. Transport charges are computed separately according to designated pickup corridors across Parbhani.
+                    <strong>Transparent Fee Policy:</strong> The above fee structure is officially applicable for Academic Session {{ $academicYear }}. One-time admission fee applies for fresh enrollments only.
                 </div>
             </div>
         </div>

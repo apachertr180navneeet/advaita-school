@@ -508,16 +508,6 @@
                     </div>
                 </div>
 
-                <div class="fee-info-pill-card clickable-pill" onclick="openFeeModal('transport')" role="button" tabindex="0" title="Click to view Transport Charges">
-                    <div class="fip-icon green" aria-hidden="true">
-                        <i class="fa-solid fa-bus"></i>
-                    </div>
-                    <div class="fip-text">
-                        <h4 class="fip-title">{{ $content['fee_info2_title'] ?? 'Transport Charges' }}</h4>
-                        <p class="fip-desc">{{ $content['fee_info2_desc'] ?? 'Third-party facility • Head: Shakir Bhai (+91 99237 47775)' }}</p>
-                    </div>
-                </div>
-
                 <div class="fee-info-pill-card clickable-pill" onclick="openFeeModal('schedule')" role="button" tabindex="0" title="Click to view Payment Schedule">
                     <div class="fip-icon pink" aria-hidden="true">
                         <i class="fa-regular fa-calendar-check"></i>
@@ -543,7 +533,7 @@
             <div class="adm-inline-enquiry-bar alt-amber">
                 <div class="aieb-content">
                     <span class="aieb-badge"><i class="fa-solid fa-receipt"></i> 100% TRANSPARENT FEE POLICY</span>
-                    <p class="aieb-lead"><strong>Want a detailed breakdown of tuition fees, transport bus routes, or installment payment plans?</strong> We believe in complete transparency with zero hidden surprises.</p>
+                    <p class="aieb-lead"><strong>Want a detailed breakdown of tuition fees or installment payment plans?</strong> We believe in complete transparency with zero hidden surprises.</p>
                 </div>
                 <div class="aieb-buttons">
                     <button type="button" onclick="openFeeModal('primary')" class="btn-enquiry-pill">
@@ -613,10 +603,6 @@
                 <button type="button" class="fee-tab-btn" data-tab="secondary" onclick="switchFeeTab('secondary')">
                     <i class="fa-solid fa-graduation-cap"></i>
                     <span>Classes VI–X</span>
-                </button>
-                <button type="button" class="fee-tab-btn" data-tab="transport" onclick="switchFeeTab('transport')">
-                    <i class="fa-solid fa-bus"></i>
-                    <span>Transport</span>
                 </button>
                 <button type="button" class="fee-tab-btn" data-tab="schedule" onclick="switchFeeTab('schedule')">
                     <i class="fa-regular fa-calendar-check"></i>
@@ -741,67 +727,7 @@
                     </div>
                 </div>
 
-                <!-- Tab Pane 3: Transport Charges -->
-                <div class="fee-tab-pane" id="feeTabPane-transport">
-                    <div class="fee-pane-header">
-                        <span class="fee-wing-badge green">BUS SERVICE &amp; COMMUTE</span>
-                        <h4 class="fee-pane-title">Safe &amp; Tracked School Bus Facility</h4>
-                        <p class="fee-pane-desc">Advaita School of Excellence provides safe, dependable transport facility via a verified third party, equipped with GPS tracking, CCTV surveillance, speed governors, and female attendants.</p>
-                    </div>
-
-                    <!-- Third-Party Transport Coordinator Card -->
-                    <div class="transport-coordinator-card">
-                        <div class="tcc-left">
-                            <div class="tcc-avatar">
-                                <i class="fa-solid fa-user-tie"></i>
-                            </div>
-                            <div class="tcc-details">
-                                <span class="tcc-kicker"><i class="fa-solid fa-shield-halved text-green me-1"></i> THIRD-PARTY TRANSPORT SERVICE</span>
-                                <h4 class="tcc-name">Shakir Bhai</h4>
-                                <p class="tcc-role">Head of Transport Facility</p>
-                                <p class="tcc-note">School transport is managed via third party under Shakir Bhai. For exact route-wise bus charges, pickup/drop points, and seat availability, please connect with him directly.</p>
-                            </div>
-                        </div>
-                        <div class="tcc-actions">
-                            <a href="tel:+919923747775" class="btn-tcc-call">
-                                <i class="fa-solid fa-phone"></i>
-                                <span>+91 99237 47775</span>
-                            </a>
-                            <a href="https://wa.me/919923747775?text=Hello%20Shakir%20Bhai,%20I%20would%20like%20to%20enquire%20about%20Advaita%20School%20bus%20routes%20and%20charges" target="_blank" class="btn-tcc-wa">
-                                <i class="fa-brands fa-whatsapp"></i>
-                                <span>WhatsApp Shakir Bhai</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="transport-routes-list mt-20">
-                        <div class="routes-header-badge">
-                            <i class="fa-solid fa-route text-orange me-1"></i>
-                            <span>Key Operational Bus Corridors in Parbhani</span>
-                        </div>
-                        @foreach($transportRoutes ?? [] as $tr)
-                        <div class="tr-route-row">
-                            <div class="tr-icon-box"><i class="{{ $tr['icon'] ?? 'fa-solid fa-bus' }}"></i></div>
-                            <div class="tr-info">
-                                <h5 class="tr-name">{{ $tr['route'] }}</h5>
-                                <p class="tr-stops">{{ $tr['coverage'] }}</p>
-                            </div>
-                            <div class="tr-action-tag">
-                                <a href="tel:+919923747775" class="tr-call-link" title="Call Shakir Bhai for route fare">
-                                    <i class="fa-solid fa-phone"></i> Enquire Fare
-                                </a>
-                            </div>
-                        </div>
-                        @endforeach
-                    </div>
-
-                    <div class="fee-notice-banner mt-16">
-                        <i class="fa-solid fa-circle-info text-green"></i>
-                        <span><strong>Important Note:</strong> Transport is provided via a third party. Route-wise bus charges are calculated according to the designated pickup/drop corridor across Parbhani. Please contact <strong>Shakir Bhai (Head of Transport Facility) at <a href="tel:+919923747775" class="text-green fw-bold">+91 99237 47775</a></strong> for route-wise fare details and seat booking.</span>
-                    </div>
-                </div>
-
-                <!-- Tab Pane 4: Payment Schedule & Policy -->
+                <!-- Tab Pane 3: Payment Schedule & Policy -->
                 <div class="fee-tab-pane" id="feeTabPane-schedule">
                     <div class="fee-pane-header">
                         <span class="fee-wing-badge blue">PAYMENT POLICY</span>
@@ -890,7 +816,6 @@ function switchFeeTab(tabName) {
     const tabMap = {
         'primary': 'primary',
         'secondary': 'secondary',
-        'transport': 'transport',
         'schedule': 'schedule',
         'annual': 'primary',
         'notes': 'schedule'

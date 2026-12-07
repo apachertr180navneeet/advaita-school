@@ -780,7 +780,7 @@ class PageController extends Controller
                 'icon_class' => 'step-icon-gold',
                 'icon' => Setting::get('admission_step5_icon', 'fa-solid fa-coins'),
                 'title' => Setting::get('admission_step5_title', 'Fee Structure'),
-                'desc' => Setting::get('admission_step5_desc', 'Class-wise fee details, transport charges and payment schedule.'),
+                'desc' => Setting::get('admission_step5_desc', 'Class-wise fee details and payment schedule.'),
                 'target' => '#fee-structure',
                 'action_type' => 'scroll',
             ],
