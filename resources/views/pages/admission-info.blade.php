@@ -266,7 +266,7 @@
             <div class="admission-section-header">
                 <div class="admission-eyebrow text-orange"><i class="fa-solid fa-star me-1"></i> PARENT TRUST &amp; PROVEN RESULTS</div>
                 <h2 class="admission-section-title">
-                    Why 1,500+ Parents Entrust Their Child's Future to <span class="highlight-serif highlight-orange">Advaita.</span>
+                    Why 4,000+ Parents Entrust Their Child's Future to <span class="highlight-serif highlight-orange">Advaita.</span>
                 </h2>
                 <p class="admission-section-desc">
                     From joyful early foundational learning to Class 10 board exam mastery, Advaita blends rigorous CBSE academics with empathetic, holistic care so your child thrives every single day.
