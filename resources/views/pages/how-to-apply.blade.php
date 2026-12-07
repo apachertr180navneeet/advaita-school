@@ -7,9 +7,19 @@
 @include('partials.admissions.guidelines-styles')
 <style>
 .hta-top-wrap {
-    background: linear-gradient(180deg, #EEF6FC 0%, #FFFFFF 100%);
-    padding: 28px 0 26px;
+    background: linear-gradient(180deg, #EAF3FC 0%, #F7FAFF 58%, #FFFFFF 100%);
+    padding: 38px 0 30px;
     border-bottom: 1px solid #E2E8F0;
+}
+@media (min-width: 992px) {
+    .hta-top-wrap {
+        background-image:
+            linear-gradient(135deg, rgba(234, 243, 252, 0.88) 0%, rgba(247, 250, 255, 0.80) 55%, rgba(255, 255, 255, 0.92) 100%),
+            url('{{ asset('assets/images/how-to-apply-desktop-bg.jpg') }}?v={{ file_exists(public_path('assets/images/how-to-apply-desktop-bg.jpg')) ? filemtime(public_path('assets/images/how-to-apply-desktop-bg.jpg')) : '1' }}');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
 }
 .hta-container {
     max-width: 1200px;
@@ -18,73 +28,167 @@
 }
 .hta-header-bar {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px;
-    margin-bottom: 22px;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 26px;
+}
+.hta-header-copy {
+    flex: 1;
+    min-width: 0;
 }
 .hta-breadcrumb {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.875rem;
+    font-size: 0.82rem;
     color: #64748B;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid #DCE8F5;
+    padding: 4px 12px;
+    border-radius: 999px;
 }
 .hta-breadcrumb a {
     color: #083B7A;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
 }
+.hta-breadcrumb a:hover {
+    color: #F37021;
+}
 .hta-title {
-    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
     font-weight: 800;
     color: #083B7A;
     margin: 0;
-    line-height: 1.2;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
 }
 .hta-title span {
     color: #F37021;
 }
 .hta-subtitle {
-    margin: 6px 0 0;
+    margin: 8px 0 0;
     color: #475569;
     font-size: 0.98rem;
+    line-height: 1.55;
+    max-width: 640px;
+}
+.hta-actions-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+.hta-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #083B7A;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    border: 1.5px solid #CBD5E1;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
+}
+.hta-btn-secondary:hover {
+    border-color: #083B7A;
+    color: #083B7A;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(8, 59, 122, 0.1);
+}
+.hta-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #083B7A 0%, #0D4D9B 100%);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(8, 59, 122, 0.22);
+    transition: all 0.2s ease;
+}
+.hta-btn-primary:hover {
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(8, 59, 122, 0.28);
 }
 .hta-quick-card {
     background: #FFFFFF;
-    border: 1.5px solid #E2E8F0;
+    border: 1.5px solid #DCE6F2;
+    border-top: 4px solid #F37021;
     border-radius: 20px;
-    padding: 24px 28px;
-    box-shadow: 0 10px 30px rgba(8, 59, 122, 0.06);
-    margin-bottom: 22px;
+    padding: 24px 28px 26px;
+    box-shadow: 0 14px 36px rgba(8, 59, 122, 0.07);
+    margin-bottom: 24px;
 }
 .hta-quick-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
+    gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #F1F5F9;
 }
 .hta-quick-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     background: #FFF3EB;
-    color: #F37021;
-    font-weight: 700;
-    font-size: 0.78rem;
+    color: #EA580C;
+    font-weight: 800;
+    font-size: 0.74rem;
     padding: 5px 12px;
     border-radius: 999px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
+}
+.hta-quick-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #083B7A;
+    margin: 8px 0 0;
+    line-height: 1.3;
+}
+.hta-counsellor-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    color: #334155;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+.hta-counsellor-chip:hover {
+    border-color: #F37021;
+    background: #FFFBF7;
+    color: #083B7A;
+}
+.hta-counsellor-chip i {
+    color: #F37021;
+    font-size: 0.95rem;
 }
 .hta-quick-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr auto;
-    gap: 14px;
+    grid-template-columns: 1.25fr 1fr 1fr auto;
+    gap: 16px;
     align-items: end;
 }
 .hta-field label {
@@ -92,31 +196,32 @@
     font-size: 0.82rem;
     font-weight: 700;
     color: #1E293B;
-    margin-bottom: 6px;
+    margin-bottom: 7px;
 }
 .hta-field input,
 .hta-field select {
     width: 100%;
-    height: 46px;
-    padding: 0 14px;
+    height: 48px;
+    padding: 0 15px;
     border: 1.5px solid #CBD5E1;
-    border-radius: 10px;
-    font-size: 0.95rem;
+    border-radius: 12px;
+    font-size: 0.94rem;
     color: #0F172A;
-    background: #FFFFFF;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #F8FAFC;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 .hta-field input:focus,
 .hta-field select:focus {
     outline: none;
+    background: #FFFFFF;
     border-color: #083B7A;
     box-shadow: 0 0 0 3px rgba(8, 59, 122, 0.1);
 }
 .hta-submit-btn {
-    height: 46px;
-    padding: 0 24px;
+    height: 48px;
+    padding: 0 26px;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     background: linear-gradient(135deg, #F37021 0%, #E05A0D 100%);
     color: #FFFFFF;
     font-weight: 700;
@@ -124,37 +229,46 @@
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(243, 112, 33, 0.26);
     transition: transform 0.15s, box-shadow 0.2s;
 }
 .hta-submit-btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 8px 18px rgba(243, 112, 33, 0.28);
+    box-shadow: 0 10px 22px rgba(243, 112, 33, 0.34);
 }
 .hta-tabs-bar {
-    display: flex;
+    display: inline-flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
+    background: #F1F5F9;
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
 }
 .hta-tab-btn {
     padding: 11px 22px;
-    border-radius: 999px;
-    border: 1.5px solid #CBD5E1;
-    background: #FFFFFF;
-    color: #334155;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: #475569;
     font-weight: 700;
     font-size: 0.92rem;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
+}
+.hta-tab-btn:hover {
+    color: #083B7A;
+    background: rgba(255, 255, 255, 0.6);
 }
 .hta-tab-btn.active {
     background: #083B7A;
-    border-color: #083B7A;
     color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(8, 59, 122, 0.22);
 }
 .hta-tab-panel {
     display: none;
@@ -162,35 +276,15 @@
 .hta-tab-panel.active {
     display: block;
 }
-.hta-actions-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-.hta-btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    border-radius: 10px;
-    background: #FFFFFF;
-    color: #083B7A;
-    font-weight: 700;
-    font-size: 0.9rem;
-    text-decoration: none;
-    border: 1.5px solid #BFDBFE;
-}
-.hta-btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    border-radius: 10px;
-    background: #083B7A;
-    color: #FFFFFF;
-    font-weight: 700;
-    font-size: 0.9rem;
-    text-decoration: none;
+@media (max-width: 991px) {
+    .hta-header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+    .hta-actions-row {
+        flex-wrap: wrap;
+    }
 }
 @media (max-width: 900px) {
     .hta-quick-grid {
@@ -198,6 +292,14 @@
     }
     .hta-submit-btn {
         width: 100%;
+        justify-content: center;
+    }
+    .hta-tabs-bar {
+        display: flex;
+        width: 100%;
+    }
+    .hta-tab-btn {
+        flex: 1;
         justify-content: center;
     }
 }
@@ -230,7 +332,7 @@
             @endif
 
             <div class="hta-header-bar">
-                <div>
+                <div class="hta-header-copy">
                     <nav class="hta-breadcrumb" aria-label="Breadcrumb">
                         <a href="{{ route('home') }}">Home</a>
                         <span><i class="fa-solid fa-chevron-right"></i></span>
@@ -256,11 +358,12 @@
                 <div class="hta-quick-head">
                     <div>
                         <span class="hta-quick-badge"><i class="fa-solid fa-bolt"></i> Quick Admission Enquiry</span>
-                        <h2 style="font-size: 1.2rem; font-weight: 800; color: #083B7A; margin: 8px 0 0;">Request a Call Back from Our Admissions Team</h2>
+                        <h2 class="hta-quick-title">Request a Call Back from Our Admissions Team</h2>
                     </div>
-                    <div style="font-size: 0.88rem; color: #475569;">
-                        <i class="fa-solid fa-phone text-orange"></i> Counsellor: <strong>{{ $counsellorName ?? 'Ms. Vaishnavi' }}</strong> ({{ $counsellorPhone ?? '9689898973' }})
-                    </div>
+                    <a href="tel:+91{{ preg_replace('/[^0-9]/', '', $counsellorPhone ?? '9689898973') }}" class="hta-counsellor-chip">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Counsellor: <strong>{{ $counsellorName ?? 'Ms. Vaishnavi' }}</strong> ({{ $counsellorPhone ?? '9689898973' }})</span>
+                    </a>
                 </div>
 
                 <form action="{{ route('admission-enquiry.store') }}" method="POST">
