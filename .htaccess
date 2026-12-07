@@ -1,5 +1,11 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Redirect external /public or /public/... requests to remove /public from URL
+    RewriteCond %{THE_REQUEST} \s/+public(?:/([^\s?]*))?(?:\?|\s) [NC]
+    RewriteRule ^ /%1 [R=301,L]
+
+    # Internally route all requests to public/
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>

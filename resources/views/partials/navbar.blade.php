@@ -50,10 +50,6 @@
                     <a href="{{ \App\Models\Setting::get('site_instagram_url', 'https://instagram.com') }}" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                     <a href="{{ \App\Models\Setting::get('site_linkedin_url', 'https://linkedin.com') }}" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
                 </div>
-                <a href="{{ route('admin.dashboard') }}" class="adv-topbar-admin-badge" title="Admin Portal">
-                    <i class="fa-solid fa-lock adv-topbar-admin-icon"></i>
-                    <span>Admin</span>
-                </a>
             </div>
         </div>
     </div>
