@@ -630,7 +630,7 @@
                     Give Your Child the <span class="highlight-orange">Best Start in Life.</span>
                 </h2>
                 <p class="pre-helpline-desc">
-                    Admissions are now open for Play Group, Nursery, LKG, and UKG for the upcoming academic session. Limited seats per batch to preserve our 1:15 educator ratio.
+                    Admissions are now open for Play Group, Nursery, LKG, and UKG for the upcoming academic session. Limited seats per batch to preserve our 1:35 educator ratio.
                 </p>
 
                 <div class="pre-helpline-meta-list">

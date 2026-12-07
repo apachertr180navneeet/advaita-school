@@ -151,7 +151,7 @@
             <div class="adm-inline-enquiry-bar">
                 <div class="aieb-content">
                     <span class="aieb-badge"><i class="fa-solid fa-bolt text-orange"></i> ADMISSIONS 2027–28 LIVE · NURSERY TO CLASS X</span>
-                    <p class="aieb-lead"><strong>Ready to give your child an exceptional learning foundation?</strong> Limited seats per division to preserve our 1:15 student-teacher ratio. Get instant admission assistance today.</p>
+                    <p class="aieb-lead"><strong>Ready to give your child an exceptional learning foundation?</strong> Limited seats per division to preserve our 1:35 student-teacher ratio. Get instant admission assistance today.</p>
                 </div>
                 <div class="aieb-buttons">
                     <button type="button" onclick="openEnquiryModal()" class="btn-enquiry-pill">
@@ -305,7 +305,7 @@
                 <div class="convince-pillar-card p-purple">
                     <div class="cpc-badge">STUDENT CENTRIC</div>
                     <div class="cpc-icon-wrap"><i class="fa-solid fa-heart-pulse"></i></div>
-                    <h3 class="cpc-title">1:15 Ratio &amp; Transparent Support</h3>
+                    <h3 class="cpc-title">1:35 Ratio &amp; Transparent Support</h3>
                     <p class="cpc-desc">Low teacher-student ratio ensures gentle personal attention. Fast 48-hour admission confirmation, zero hidden fees, and transparent term installments.</p>
                     <div class="cpc-foot-tag"><i class="fa-solid fa-circle-check"></i> Transparent &amp; Fair Process</div>
                 </div>
@@ -314,7 +314,7 @@
             <!-- Inline Enquiry Action -->
             <div class="convince-cta-strip">
                 <div class="ccs-left">
-                    <strong>Seats for Academic Session {{ $academicYear ?? '2027–28' }} are limited to preserve our 1:15 ratio.</strong>
+                    <strong>Seats for Academic Session {{ $academicYear ?? '2027–28' }} are limited to preserve our 1:35 ratio.</strong>
                     <span>Take the first step today — submit a quick enquiry to schedule your campus visit and secure your seat.</span>
                 </div>
                 <div class="ccs-right">
