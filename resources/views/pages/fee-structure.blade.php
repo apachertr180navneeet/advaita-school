@@ -274,8 +274,8 @@
                         <a href="{{ route('online-registration') }}" class="btn-adv-secondary">
                             <i class="fa-solid fa-file-pen me-2"></i> Register Online
                         </a>
-                        <a href="tel:+919422175522" class="btn-adv-outline">
-                            <i class="fa-solid fa-phone me-2"></i> Call: +91 94221 75522
+                        <a href="tel:+919689898973" class="btn-adv-outline">
+                            <i class="fa-solid fa-phone me-2"></i> Call: +91 9689898973
                         </a>
                     </div>
                 </div>
@@ -680,7 +680,7 @@
                 <div class="fee-helpline-meta-list">
                     <div class="fee-meta-row">
                         <i class="fa-solid fa-user-tie"></i>
-                        <span>Admission Counsellor: <strong>Ms. Vaishnavi (+91 94221 75522)</strong></span>
+                        <span>Admission Counsellor: <strong>Ms. Vaishnavi (+91 9689898973)</strong></span>
                     </div>
                     <div class="fee-meta-row">
                         <i class="fa-solid fa-building-columns"></i>
@@ -694,13 +694,13 @@
             </div>
 
             <div class="fee-helpline-right">
-                <a href="tel:+919422175522" class="btn-fee-call" title="Call the Admissions Team">
+                <a href="tel:+919689898973" class="btn-fee-call" title="Call the Admissions Team">
                     <i class="fa-solid fa-phone"></i>
                     <span>Call Admission Counsellor</span>
                 </a>
-                <a href="https://wa.me/919422175522?text=Hello%20Advaita%20School,%20I%20have%20a%20query%20regarding%20the%20fee%20structure%202027-28." target="_blank" rel="noopener noreferrer" class="btn-fee-wa" title="Chat on WhatsApp">
+                <a href="https://wa.me/919689898973?text=Hello%20Advaita%20School,%20I%20have%20a%20query%20regarding%20the%20fee%20structure%202027-28." target="_blank" rel="noopener noreferrer" class="btn-fee-wa" title="Chat on WhatsApp">
                     <i class="fa-brands fa-whatsapp"></i>
-                    <span>Chat on WhatsApp (+91 94221 75522)</span>
+                    <span>Chat on WhatsApp (+91 9689898973)</span>
                 </a>
                 <a href="{{ route('admission-info') }}#quick-enquiry" class="btn-fee-enquiry" title="Submit Quick Enquiry">
                     <i class="fa-solid fa-paper-plane"></i>
