@@ -60,6 +60,20 @@
     border-radius: 999px;
     font-weight: 800 !important;
 }
+@media (max-width: 991px) {
+    .fee-direct-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .fee-direct-desc {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .fee-direct-actions {
+        justify-content: center;
+    }
+}
 </style>
 @endsection
 

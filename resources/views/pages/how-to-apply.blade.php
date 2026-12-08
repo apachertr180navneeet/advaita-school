@@ -279,11 +279,17 @@
 @media (max-width: 991px) {
     .hta-header-bar {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
+        text-align: center;
         gap: 18px;
+    }
+    .hta-subtitle {
+        margin-left: auto;
+        margin-right: auto;
     }
     .hta-actions-row {
         flex-wrap: wrap;
+        justify-content: center;
     }
 }
 @media (max-width: 900px) {
