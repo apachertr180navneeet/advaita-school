@@ -56,6 +56,7 @@ class CareerPageTest extends TestCase
         $response->assertSee('WE ARE HIRING');
         $response->assertSee('Build Your');
         $response->assertSee('Future Here');
+        $response->assertSee('principal.advaita2019@gmail.com');
         $response->assertSee('TGT Mathematics');
         $response->assertSee('Secondary Wing');
         $response->assertDontSee('Hidden Role');

@@ -198,7 +198,7 @@ class PageContentController extends Controller
                 'staff_cta_btn1_text' => ['label' => 'CTA Primary Button Text', 'type' => 'text', 'default' => 'See Open Roles'],
                 'staff_cta_btn1_url' => ['label' => 'CTA Primary Button URL (Optional)', 'type' => 'text', 'default' => ''],
                 'staff_cta_btn2_text' => ['label' => 'CTA Secondary Button Text', 'type' => 'text', 'default' => 'Send Your CV'],
-                'staff_cta_btn2_email' => ['label' => 'CTA Secondary Button Email / URL', 'type' => 'text', 'default' => 'principal.advaita2019@gmail.com'],
+                'staff_cta_btn2_email' => ['label' => 'CTA Secondary Button Email / URL', 'type' => 'text', 'default' => 'admissions.advaita@gmail.com'],
                 'staff_cta_image' => ['label' => 'CTA Students Image', 'type' => 'image', 'default' => 'assets/images/about-cta-students-trio.png'],
 
                 // Campus Showcase Strip
@@ -770,7 +770,8 @@ class PageContentController extends Controller
 
                 'careers_perk_3_icon' => ['label' => 'Highlight Card 3 Icon Class (FontAwesome)', 'type' => 'text', 'default' => 'fa-solid fa-envelope-open-text'],
                 'careers_perk_3_title' => ['label' => 'Highlight Card 3 Title', 'type' => 'text', 'default' => 'Direct HR Contact'],
-                'careers_perk_3_desc' => ['label' => 'Highlight Card 3 Description (leave blank to auto-use Site Phone & Email)', 'type' => 'textarea', 'default' => ''],
+                'careers_hr_email' => ['label' => 'HR Contact Email (Careers Page)', 'type' => 'text', 'default' => 'principal.advaita2019@gmail.com'],
+                'careers_perk_3_desc' => ['label' => 'Highlight Card 3 Description (leave blank to auto-use Site Phone & HR Email)', 'type' => 'textarea', 'default' => ''],
 
                 'careers_openings_eyebrow' => ['label' => 'Openings Section Eyebrow', 'type' => 'text', 'default' => 'OPEN POSITIONS'],
                 'careers_openings_title' => ['label' => 'Openings Section Heading', 'type' => 'text', 'default' => 'Current Job Openings'],

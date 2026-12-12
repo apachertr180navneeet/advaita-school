@@ -30,6 +30,7 @@ class CareerPageSeeder extends Seeder
 
             'careers_perk_3_icon' => 'fa-solid fa-envelope-open-text',
             'careers_perk_3_title' => 'Direct HR Contact',
+            'careers_hr_email' => 'principal.advaita2019@gmail.com',
             'careers_perk_3_desc' => '',
 
             'careers_openings_eyebrow' => 'OPEN POSITIONS',
