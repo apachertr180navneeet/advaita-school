@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\CareerApplication;
+use App\Models\CareerOpening;
 use App\Models\Setting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,15 +17,57 @@ class CareerController extends Controller
     public function index(): View
     {
         $seo = [
-            'title' => 'Careers & Join Our Team - Advaita School of Excellence, Parbhani',
-            'description' => 'Apply to join the teaching and academic faculty at Advaita School of Excellence, Parbhani. Submit your resume online.',
-            'keywords' => 'Advaita school careers, teaching jobs Parbhani, CBSE teacher recruitment, join our team',
+            'title' => Setting::get('seo_careers_title', 'Careers & Join Our Team - Advaita School of Excellence, Parbhani'),
+            'description' => Setting::get('seo_careers_description', 'Apply to join the teaching and academic faculty at Advaita School of Excellence, Parbhani. Explore open positions and submit your resume online.'),
+            'keywords' => Setting::get('seo_careers_keywords', 'Advaita school careers, teaching jobs Parbhani, CBSE teacher recruitment, join our team'),
         ];
 
         $schoolEmail = Setting::get('site_email_primary', 'admissions.advaita@gmail.com');
         $schoolPhone = Setting::get('site_phone_primary', '+91 9689898973');
 
-        return view('pages.careers', compact('seo', 'schoolEmail', 'schoolPhone'));
+        $content = [
+            'eyebrow' => Setting::get('careers_eyebrow', 'CAREERS AT ADVAITA'),
+            'breadcrumb_label' => Setting::get('careers_breadcrumb_label', 'Careers / Join Our Team'),
+            'title_prefix' => Setting::get('careers_title_prefix', 'Join Our'),
+            'title_highlight' => Setting::get('careers_title_highlight', 'Teaching Team'),
+            'lead' => Setting::get('careers_lead', 'At Advaita School of Excellence, Parbhani, we believe great educators shape great citizens. If you are passionate about CBSE academics, student mentorship, and holistic learning, we invite you to share your CV with us.'),
+
+            'perk_1_icon' => Setting::get('careers_perk_1_icon', 'fa-solid fa-chalkboard-user'),
+            'perk_1_title' => Setting::get('careers_perk_1_title', 'Supportive Academic Culture'),
+            'perk_1_desc' => Setting::get('careers_perk_1_desc', 'Collaborate with 80+ experienced educators across Pre-Primary, Primary, and Secondary wings.'),
+
+            'perk_2_icon' => Setting::get('careers_perk_2_icon', 'fa-solid fa-laptop-code'),
+            'perk_2_title' => Setting::get('careers_perk_2_title', 'Smart Classrooms & Modern Labs'),
+            'perk_2_desc' => Setting::get('careers_perk_2_desc', 'Teach with interactive panels, robotics kits, digital language tools, and well-resourced labs.'),
+
+            'perk_3_icon' => Setting::get('careers_perk_3_icon', 'fa-solid fa-envelope-open-text'),
+            'perk_3_title' => Setting::get('careers_perk_3_title', 'Direct HR Contact'),
+            'perk_3_desc' => Setting::get('careers_perk_3_desc') ?: "Queries? Reach our office at {$schoolPhone} or {$schoolEmail}.",
+
+            'openings_eyebrow' => Setting::get('careers_openings_eyebrow', 'OPEN POSITIONS'),
+            'openings_title' => Setting::get('careers_openings_title', 'Current Job Openings'),
+            'openings_subtitle' => Setting::get('careers_openings_subtitle', 'Explore our active teaching and non-teaching vacancies. Click Apply Now to pre-fill your role.'),
+            'openings_apply_btn' => Setting::get('careers_openings_apply_btn', 'Apply for this Role'),
+
+            'form_title' => Setting::get('careers_form_title', 'Submit Your Application'),
+            'form_subtitle' => Setting::get('careers_form_subtitle', 'Fill in your details and upload your latest CV / Resume.'),
+            'form_name_label' => Setting::get('careers_form_name_label', 'Full Name'),
+            'form_name_placeholder' => Setting::get('careers_form_name_placeholder', 'Enter your full name'),
+            'form_subject_label' => Setting::get('careers_form_subject_label', 'Subject / Role Applying For'),
+            'form_subject_placeholder' => Setting::get('careers_form_subject_placeholder', 'e.g., TGT Mathematics, PRT English, Pre-Primary Teacher'),
+            'form_phone_label' => Setting::get('careers_form_phone_label', 'Phone Number'),
+            'form_phone_placeholder' => Setting::get('careers_form_phone_placeholder', '10-digit mobile number'),
+            'form_resume_label' => Setting::get('careers_form_resume_label', 'Upload CV / Resume'),
+            'form_resume_hint' => Setting::get('careers_form_resume_hint', 'Accepted formats: PDF, DOC, DOCX (Max size: 5 MB)'),
+            'form_btn_text' => Setting::get('careers_form_btn_text', 'Submit Application'),
+        ];
+
+        $openings = CareerOpening::where('is_active', true)
+            ->orderBy('sort_order')
+            ->latest()
+            ->get();
+
+        return view('pages.careers', compact('seo', 'schoolEmail', 'schoolPhone', 'content', 'openings'));
     }
 
     /**
@@ -61,6 +104,6 @@ class CareerController extends Controller
             'status' => 'new',
         ]);
 
-        return redirect()->back()->with('success', 'Thank you, ' . $validated['name'] . '! Your CV has been submitted successfully. Our academic leadership team will review your profile and contact you.');
+        return redirect()->back()->with('success', 'Thank you, '.$validated['name'].'! Your CV has been submitted successfully. Our academic leadership team will review your profile and contact you.');
     }
 }

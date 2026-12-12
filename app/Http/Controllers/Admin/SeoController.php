@@ -144,6 +144,14 @@ class SeoController extends Controller
             'default_description' => 'Official CBSE mandatory disclosure details for Advaita School of Excellence (Affiliation No. 1130920), including certificates, society documents, and compliance records.',
             'default_keywords' => 'CBSE mandatory disclosure, Affiliation 1130920, school NOC, recognition certificate, SARAS compliance',
         ],
+        'careers' => [
+            'name' => 'Careers / Join Our Team',
+            'url' => '/careers',
+            'icon' => 'fa-solid fa-briefcase',
+            'default_title' => 'Careers & Join Our Team - Advaita School of Excellence, Parbhani',
+            'default_description' => 'Apply to join the teaching and academic faculty at Advaita School of Excellence, Parbhani. Explore open positions and submit your resume online.',
+            'default_keywords' => 'Advaita school careers, teaching jobs Parbhani, CBSE teacher recruitment, join our team',
+        ],
     ];
 
     /**

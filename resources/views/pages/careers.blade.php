@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Careers & Join Our Team - Advaita School of Excellence, Parbhani')
+@section('title', $seo['title'] ?? 'Careers & Join Our Team - Advaita School of Excellence, Parbhani')
+@section('meta_description', $seo['description'] ?? 'Apply to join the teaching and academic faculty at Advaita School of Excellence, Parbhani.')
+@section('meta_keywords', $seo['keywords'] ?? 'Advaita school careers, teaching jobs Parbhani, CBSE teacher recruitment')
 
 @section('styles')
 <style>
@@ -167,6 +169,108 @@
         grid-template-columns: 1fr;
     }
 }
+.careers-openings-section {
+    max-width: 1120px;
+    margin: 48px auto 0;
+}
+.careers-openings-head {
+    text-align: center;
+    margin-bottom: 26px;
+}
+.careers-openings-head h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 800;
+    color: #083B7A;
+    margin: 0 0 8px;
+}
+.careers-openings-head p {
+    color: #64748B;
+    font-size: 0.96rem;
+    max-width: 620px;
+    margin: 0 auto;
+}
+.careers-openings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 20px;
+}
+.careers-opening-card {
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 8px 24px rgba(8, 59, 122, 0.04);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.careers-opening-card:hover {
+    transform: translateY(-2px);
+    border-color: #BFDBFE;
+    box-shadow: 0 12px 28px rgba(8, 59, 122, 0.08);
+}
+.careers-opening-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.careers-badge-dept {
+    background: #EEF6FC;
+    color: #083B7A;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+.careers-badge-type {
+    background: #FFF3EB;
+    color: #EA580C;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+.careers-opening-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 0 0 6px;
+}
+.careers-opening-qual {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #083B7A;
+    margin: 0 0 8px;
+}
+.careers-opening-desc {
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.55;
+    margin: 0;
+}
+.careers-apply-role-btn {
+    width: 100%;
+    padding: 10px 16px;
+    border: 1.5px solid #083B7A;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #083B7A;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+.careers-apply-role-btn:hover {
+    background: #083B7A;
+    color: #FFFFFF;
+}
 </style>
 @endsection
 
@@ -202,75 +306,134 @@
                 <span><i class="fa-solid fa-chevron-right"></i></span>
                 <a href="{{ route('contact') }}">Contact Us</a>
                 <span><i class="fa-solid fa-chevron-right"></i></span>
-                <span>Careers / Join Our Team</span>
+                <span>{{ $content['breadcrumb_label'] }}</span>
             </nav>
 
-            <span class="careers-eyebrow">CAREERS AT ADVAITA</span>
-            <h1 class="careers-title">Join Our <span>Teaching Team</span></h1>
+            <span class="careers-eyebrow">{{ $content['eyebrow'] }}</span>
+            <h1 class="careers-title">{{ $content['title_prefix'] }} <span>{{ $content['title_highlight'] }}</span></h1>
             <p class="careers-lead">
-                At Advaita School of Excellence, Parbhani, we believe great educators shape great citizens. If you are passionate about CBSE academics, student mentorship, and holistic learning, we invite you to share your CV with us.
+                {{ $content['lead'] }}
             </p>
 
             <div class="careers-perks">
                 <div class="careers-perk-card">
-                    <div class="careers-perk-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <div class="careers-perk-icon"><i class="{{ $content['perk_1_icon'] }}"></i></div>
                     <div>
-                        <h3>Supportive Academic Culture</h3>
-                        <p>Collaborate with 80+ experienced educators across Pre-Primary, Primary, and Secondary wings.</p>
+                        <h3>{{ $content['perk_1_title'] }}</h3>
+                        <p>{{ $content['perk_1_desc'] }}</p>
                     </div>
                 </div>
                 <div class="careers-perk-card">
-                    <div class="careers-perk-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="careers-perk-icon"><i class="{{ $content['perk_2_icon'] }}"></i></div>
                     <div>
-                        <h3>Smart Classrooms &amp; Modern Labs</h3>
-                        <p>Teach with interactive panels, robotics kits, digital language tools, and well-resourced labs.</p>
+                        <h3>{{ $content['perk_2_title'] }}</h3>
+                        <p>{{ $content['perk_2_desc'] }}</p>
                     </div>
                 </div>
                 <div class="careers-perk-card">
-                    <div class="careers-perk-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <div class="careers-perk-icon"><i class="{{ $content['perk_3_icon'] }}"></i></div>
                     <div>
-                        <h3>Direct HR Contact</h3>
-                        <p>Queries? Reach our office at {{ $schoolPhone ?? '+91 9689898973' }} or {{ $schoolEmail ?? 'admissions.advaita@gmail.com' }}.</p>
+                        <h3>{{ $content['perk_3_title'] }}</h3>
+                        <p>{{ $content['perk_3_desc'] }}</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="careers-form-card">
-            <h2>Submit Your Application</h2>
-            <p class="sub">Fill in your details and upload your latest CV / Resume.</p>
+        <div class="careers-form-card" id="careerApplicationForm">
+            <h2>{{ $content['form_title'] }}</h2>
+            <p class="sub">{{ $content['form_subtitle'] }}</p>
 
             <form action="{{ route('careers.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <input type="text" name="website" value="" style="display:none;" tabindex="-1" autocomplete="off">
 
                 <div class="careers-field">
-                    <label for="career_name">Full Name <span style="color:#DC2626;">*</span></label>
-                    <input type="text" id="career_name" name="name" value="{{ old('name') }}" placeholder="Enter your full name" required>
+                    <label for="career_name">{{ $content['form_name_label'] }} <span style="color:#DC2626;">*</span></label>
+                    <input type="text" id="career_name" name="name" value="{{ old('name') }}" placeholder="{{ $content['form_name_placeholder'] }}" required>
                 </div>
 
                 <div class="careers-field">
-                    <label for="career_subject">Subject / Role Applying For <span style="color:#DC2626;">*</span></label>
-                    <input type="text" id="career_subject" name="subject" value="{{ old('subject') }}" placeholder="e.g., TGT Mathematics, PRT English, Pre-Primary Teacher" required>
+                    <label for="career_subject">{{ $content['form_subject_label'] }} <span style="color:#DC2626;">*</span></label>
+                    <input type="text" id="career_subject" name="subject" value="{{ old('subject', request('role')) }}" placeholder="{{ $content['form_subject_placeholder'] }}" required>
                 </div>
 
                 <div class="careers-field">
-                    <label for="career_phone">Phone Number <span style="color:#DC2626;">*</span></label>
-                    <input type="tel" id="career_phone" name="phone" value="{{ old('phone') }}" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10" required>
+                    <label for="career_phone">{{ $content['form_phone_label'] }} <span style="color:#DC2626;">*</span></label>
+                    <input type="tel" id="career_phone" name="phone" value="{{ old('phone') }}" placeholder="{{ $content['form_phone_placeholder'] }}" pattern="[6-9][0-9]{9}" maxlength="10" required>
                 </div>
 
                 <div class="careers-field">
-                    <label for="career_resume">Upload CV / Resume <span style="color:#DC2626;">*</span></label>
+                    <label for="career_resume">{{ $content['form_resume_label'] }} <span style="color:#DC2626;">*</span></label>
                     <input type="file" id="career_resume" name="resume" accept=".pdf,.doc,.docx" required>
-                    <span class="careers-file-hint">Accepted formats: PDF, DOC, DOCX (Max size: 5 MB)</span>
+                    <span class="careers-file-hint">{{ $content['form_resume_hint'] }}</span>
                 </div>
 
                 <button type="submit" class="careers-submit-btn">
-                    <span>Submit Application</span>
+                    <span>{{ $content['form_btn_text'] }}</span>
                     <i class="fa-solid fa-paper-plane"></i>
                 </button>
             </form>
         </div>
     </div>
+
+    @if(isset($openings) && $openings->isNotEmpty())
+        <section class="careers-openings-section" aria-label="Current Job Openings">
+            <div class="careers-openings-head">
+                <span class="careers-eyebrow">{{ $content['openings_eyebrow'] }}</span>
+                <h2>{{ $content['openings_title'] }}</h2>
+                <p>{{ $content['openings_subtitle'] }}</p>
+            </div>
+
+            <div class="careers-openings-grid">
+                @foreach($openings as $opening)
+                    <article class="careers-opening-card">
+                        <div>
+                            <div class="careers-opening-meta">
+                                @if($opening->department)
+                                    <span class="careers-badge-dept">{{ $opening->department }}</span>
+                                @endif
+                                <span class="careers-badge-type">{{ $opening->employment_type }}</span>
+                            </div>
+                            <h3 class="careers-opening-title">{{ $opening->title }}</h3>
+                            @if($opening->qualification)
+                                <p class="careers-opening-qual"><i class="fa-solid fa-graduation-cap me-1"></i> {{ $opening->qualification }}</p>
+                            @endif
+                            @if($opening->description)
+                                <p class="careers-opening-desc">{{ $opening->description }}</p>
+                            @endif
+                        </div>
+
+                        <button type="button"
+                                class="careers-apply-role-btn"
+                                onclick="applyForCareerRole(@js($opening->title))">
+                            <span>{{ $content['openings_apply_btn'] }}</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </article>
+                @endforeach
+            </div>
+        </section>
+    @endif
 </main>
+@endsection
+
+@section('scripts')
+<script>
+function applyForCareerRole(roleTitle) {
+    const subjectInput = document.getElementById('career_subject');
+    const nameInput = document.getElementById('career_name');
+    const formCard = document.getElementById('careerApplicationForm');
+
+    if (subjectInput) {
+        subjectInput.value = roleTitle;
+    }
+    if (formCard) {
+        formCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (nameInput) {
+        setTimeout(() => nameInput.focus(), 350);
+    }
+}
+</script>
 @endsection

@@ -3,9 +3,9 @@
 use App\Http\Controllers\Admin\AcademicProgrammeController as AdminAcademicProgrammeController;
 use App\Http\Controllers\Admin\AcademicResultController as AdminAcademicResultController;
 use App\Http\Controllers\Admin\AdmissionEnquiryController as AdminAdmissionEnquiryController;
-use App\Http\Controllers\Admin\CareerController as AdminCareerController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\CampusVisitController as AdminCampusVisitController;
+use App\Http\Controllers\Admin\CareerController as AdminCareerController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\FeeStructureController as AdminFeeStructureController;
@@ -28,6 +28,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\RegistrationController;
 use App\Models\StaffMember;
+use Database\Seeders\CareerPageSeeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
@@ -145,11 +146,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/pages-content/{section}/edit', [AdminPageContentController::class, 'edit'])->name('pages.edit');
         Route::patch('/pages-content/{section?}', [AdminPageContentController::class, 'update'])->name('pages.update');
 
-        // Careers Applications Management
+        // Careers Applications & Openings Management
         Route::get('/careers', [AdminCareerController::class, 'index'])->name('careers.index');
         Route::get('/careers/{id}/download', [AdminCareerController::class, 'downloadResume'])->name('careers.download');
         Route::patch('/careers/{id}/status', [AdminCareerController::class, 'updateStatus'])->name('careers.status');
         Route::delete('/careers/{id}', [AdminCareerController::class, 'destroy'])->name('careers.destroy');
+        Route::post('/careers/openings', [AdminCareerController::class, 'storeOpening'])->name('careers.openings.store');
+        Route::put('/careers/openings/{opening}', [AdminCareerController::class, 'updateOpening'])->name('careers.openings.update');
+        Route::patch('/careers/openings/{opening}/toggle', [AdminCareerController::class, 'toggleOpening'])->name('careers.openings.toggle');
+        Route::delete('/careers/openings/{opening}', [AdminCareerController::class, 'destroyOpening'])->name('careers.openings.destroy');
 
         // Global Site & Contact Settings Management
         Route::get('/site-settings', [AdminSiteSettingController::class, 'index'])->name('site-settings.index');
@@ -405,6 +410,72 @@ Route::get('/run-migrations', function () {
 
 Route::get('/migrate', fn () => redirect()->route('migrations.run'));
 Route::get('/run-migration', fn () => redirect()->route('migrations.run'));
+
+// Server route: Run CareerPageSeeder via browser
+Route::get('/run-careers-seeder', function () {
+    $exitCode = null;
+    $artisanOutput = '';
+    $errorMessage = null;
+
+    try {
+        $exitCode = Artisan::call('db:seed', [
+            '--class' => CareerPageSeeder::class,
+            '--force' => true,
+        ]);
+        $artisanOutput = trim(Artisan::output());
+    } catch (Throwable $e) {
+        $errorMessage = $e->getMessage();
+    }
+
+    $isSuccess = $errorMessage === null && $exitCode === 0;
+    $statusClass = $isSuccess ? 'success' : 'error';
+    $statusTitle = $isSuccess ? 'Careers Seeder Completed Successfully' : 'Careers Seeder Failed';
+    $statusDesc = $isSuccess
+        ? 'Default Careers page content, SEO metadata, and sample job openings have been seeded into the database.'
+        : 'An error occurred while running CareerPageSeeder: '.e((string) $errorMessage);
+
+    $logOutput = e($artisanOutput ?: ($errorMessage ?: 'No output returned.'));
+    $careersUrl = route('careers');
+    $adminCareersUrl = route('admin.careers.index');
+    $adminEditUrl = route('admin.pages.edit', 'careers');
+
+    return response("<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Careers Page Seeder - Advaita School</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0A192F; color: #E2E8F0; margin: 0; padding: 40px 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; box-sizing: border-box; }
+        .card { background: #112240; border-radius: 18px; border: 1px solid #233554; padding: 36px 32px; max-width: 680px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+        .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+        .badge.success { background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .badge.error { background: rgba(239, 68, 68, 0.15); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+        h1 { margin: 0 0 10px 0; font-size: 24px; color: #FFFFFF; font-weight: 800; }
+        p { color: #94A3B8; font-size: 14.5px; line-height: 1.6; margin: 0 0 20px 0; }
+        .log-box { background: #0B1329; border: 1px solid #1E293B; border-radius: 12px; padding: 18px 20px; margin-bottom: 24px; }
+        pre { margin: 0; color: #38BDF8; font-size: 13px; line-height: 1.5; white-space: pre-wrap; word-break: break-all; }
+        .btn-group { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; }
+        .btn-primary { background: #F37021; color: #FFFFFF; }
+        .btn-secondary { background: #1E293B; color: #E2E8F0; border: 1px solid #334155; }
+    </style>
+</head>
+<body>
+    <div class='card'>
+        <div class='badge {$statusClass}'>● {$statusTitle}</div>
+        <h1>Careers Page Content Seeder</h1>
+        <p>{$statusDesc}</p>
+        <div class='log-box'><pre>{$logOutput}</pre></div>
+        <div class='btn-group'>
+            <a href='{$careersUrl}' class='btn btn-primary' target='_blank'>View Careers Page &rarr;</a>
+            <a href='{$adminEditUrl}' class='btn btn-secondary'>Edit Careers Content</a>
+            <a href='{$adminCareersUrl}' class='btn btn-secondary'>Manage Job Openings</a>
+        </div>
+    </div>
+</body>
+</html>");
+})->name('careers.seed');
 
 // Server route: Run StaffMemberSeeder via browser
 Route::get('/run-staff-seeder', function () {

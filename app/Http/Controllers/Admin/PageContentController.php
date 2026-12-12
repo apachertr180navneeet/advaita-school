@@ -747,6 +747,49 @@ class PageContentController extends Controller
                 'contact_cta_image' => ['label' => 'Bottom CTA Student Cutout Image', 'type' => 'image', 'default' => 'assets/images/contact-student-pointing-transparent.png'],
             ],
         ],
+        'careers' => [
+            'name' => 'Careers / Join Our Team',
+            'url' => '/careers',
+            'seo_key' => 'careers',
+            'icon' => 'fa-solid fa-briefcase',
+            'category' => 'Campus & Media',
+            'fields' => [
+                'careers_eyebrow' => ['label' => 'Hero Eyebrow Badge', 'type' => 'text', 'default' => 'CAREERS AT ADVAITA'],
+                'careers_breadcrumb_label' => ['label' => 'Breadcrumb Current Page Label', 'type' => 'text', 'default' => 'Careers / Join Our Team'],
+                'careers_title_prefix' => ['label' => 'Hero Title Prefix', 'type' => 'text', 'default' => 'Join Our'],
+                'careers_title_highlight' => ['label' => 'Hero Title Highlight (Orange)', 'type' => 'text', 'default' => 'Teaching Team'],
+                'careers_lead' => ['label' => 'Hero Description Paragraph', 'type' => 'textarea', 'default' => 'At Advaita School of Excellence, Parbhani, we believe great educators shape great citizens. If you are passionate about CBSE academics, student mentorship, and holistic learning, we invite you to share your CV with us.'],
+
+                'careers_perk_1_icon' => ['label' => 'Highlight Card 1 Icon Class (FontAwesome)', 'type' => 'text', 'default' => 'fa-solid fa-chalkboard-user'],
+                'careers_perk_1_title' => ['label' => 'Highlight Card 1 Title', 'type' => 'text', 'default' => 'Supportive Academic Culture'],
+                'careers_perk_1_desc' => ['label' => 'Highlight Card 1 Description', 'type' => 'textarea', 'default' => 'Collaborate with 80+ experienced educators across Pre-Primary, Primary, and Secondary wings.'],
+
+                'careers_perk_2_icon' => ['label' => 'Highlight Card 2 Icon Class (FontAwesome)', 'type' => 'text', 'default' => 'fa-solid fa-laptop-code'],
+                'careers_perk_2_title' => ['label' => 'Highlight Card 2 Title', 'type' => 'text', 'default' => 'Smart Classrooms & Modern Labs'],
+                'careers_perk_2_desc' => ['label' => 'Highlight Card 2 Description', 'type' => 'textarea', 'default' => 'Teach with interactive panels, robotics kits, digital language tools, and well-resourced labs.'],
+
+                'careers_perk_3_icon' => ['label' => 'Highlight Card 3 Icon Class (FontAwesome)', 'type' => 'text', 'default' => 'fa-solid fa-envelope-open-text'],
+                'careers_perk_3_title' => ['label' => 'Highlight Card 3 Title', 'type' => 'text', 'default' => 'Direct HR Contact'],
+                'careers_perk_3_desc' => ['label' => 'Highlight Card 3 Description (leave blank to auto-use Site Phone & Email)', 'type' => 'textarea', 'default' => ''],
+
+                'careers_openings_eyebrow' => ['label' => 'Openings Section Eyebrow', 'type' => 'text', 'default' => 'OPEN POSITIONS'],
+                'careers_openings_title' => ['label' => 'Openings Section Heading', 'type' => 'text', 'default' => 'Current Job Openings'],
+                'careers_openings_subtitle' => ['label' => 'Openings Section Subtitle', 'type' => 'textarea', 'default' => 'Explore our active teaching and non-teaching vacancies. Click Apply Now to pre-fill your role.'],
+                'careers_openings_apply_btn' => ['label' => 'Opening Card Apply Button Text', 'type' => 'text', 'default' => 'Apply for this Role'],
+
+                'careers_form_title' => ['label' => 'Application Form Heading', 'type' => 'text', 'default' => 'Submit Your Application'],
+                'careers_form_subtitle' => ['label' => 'Application Form Subheading', 'type' => 'text', 'default' => 'Fill in your details and upload your latest CV / Resume.'],
+                'careers_form_name_label' => ['label' => 'Name Field Label', 'type' => 'text', 'default' => 'Full Name'],
+                'careers_form_name_placeholder' => ['label' => 'Name Field Placeholder', 'type' => 'text', 'default' => 'Enter your full name'],
+                'careers_form_subject_label' => ['label' => 'Role/Subject Field Label', 'type' => 'text', 'default' => 'Subject / Role Applying For'],
+                'careers_form_subject_placeholder' => ['label' => 'Role/Subject Field Placeholder', 'type' => 'text', 'default' => 'e.g., TGT Mathematics, PRT English, Pre-Primary Teacher'],
+                'careers_form_phone_label' => ['label' => 'Phone Field Label', 'type' => 'text', 'default' => 'Phone Number'],
+                'careers_form_phone_placeholder' => ['label' => 'Phone Field Placeholder', 'type' => 'text', 'default' => '10-digit mobile number'],
+                'careers_form_resume_label' => ['label' => 'Resume Upload Label', 'type' => 'text', 'default' => 'Upload CV / Resume'],
+                'careers_form_resume_hint' => ['label' => 'Resume Upload Helper Text', 'type' => 'text', 'default' => 'Accepted formats: PDF, DOC, DOCX (Max size: 5 MB)'],
+                'careers_form_btn_text' => ['label' => 'Application Submit Button Text', 'type' => 'text', 'default' => 'Submit Application'],
+            ],
+        ],
     ];
 
     /**
@@ -862,6 +905,7 @@ class PageContentController extends Controller
                     }
                     Setting::set($fieldKey, '');
                 }
+
                 continue;
             }
             if ($request->hasFile($fileInputKey)) {
