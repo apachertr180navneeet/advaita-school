@@ -137,7 +137,7 @@ require_once __DIR__.'/includes/header.php';
                                     <tr>
                                         <td class="td-sr">6</td>
                                         <td class="td-info">SCHOOL EMAIL ID</td>
-                                        <td class="td-details"><a href="mailto:admissions.advaita@gmail.com" class="disclosure-inline-link">admissions.advaita@gmail.com</a></td>
+                                        <td class="td-details"><a href="mailto:principal.advaita2019@gmail.com" class="disclosure-inline-link">principal.advaita2019@gmail.com</a></td>
                                     </tr>
                                     <tr>
                                         <td class="td-sr">7</td>

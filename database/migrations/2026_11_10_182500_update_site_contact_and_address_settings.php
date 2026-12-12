@@ -13,10 +13,10 @@ return new class extends Migration
         $contactSettings = [
             'site_address' => '394, Madhav Nagar, Gangakhed Rd, Brahmangaon, Tq. Dist. Parbhani (MS)',
             'school_official_address' => '394, Madhav Nagar, Gangakhed Rd, Brahmangaon, Tq. Dist. Parbhani (MS)',
-            'site_email_primary' => 'admissions.advaita@gmail.com',
-            'site_email_admissions' => 'admissions.advaita@gmail.com',
+            'site_email_primary' => 'principal.advaita2019@gmail.com',
+            'site_email_admissions' => 'principal.advaita2019@gmail.com',
             'site_email_principal' => 'principal.advaita2019@gmail.com',
-            'contact_email' => 'admissions.advaita@gmail.com',
+            'contact_email' => 'principal.advaita2019@gmail.com',
             'site_phone_primary' => '+91 9689898973',
             'site_phone_secondary' => '+91 9689898973',
             'site_whatsapp_number' => '919689898973',
@@ -41,4 +41,3 @@ return new class extends Migration
         // Reversible if needed
     }
 };
-

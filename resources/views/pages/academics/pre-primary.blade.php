@@ -636,7 +636,7 @@
                 <div class="pre-helpline-meta-list">
                     <div class="pre-meta-row">
                         <i class="fa-solid fa-envelope"></i>
-                        <span>Admissions Desk: <a href="mailto:admissions.advaita@gmail.com" class="text-white text-decoration-none"><strong>admissions.advaita@gmail.com</strong></a></span>
+                        <span>Admissions Desk: <a href="mailto:principal.advaita2019@gmail.com" class="text-white text-decoration-none"><strong>principal.advaita2019@gmail.com</strong></a></span>
                     </div>
                     <div class="pre-meta-row">
                         <i class="fa-solid fa-phone"></i>

@@ -99,6 +99,11 @@ class CareerPageTest extends TestCase
         $this->assertSame('PRT English & Literature', $opening->fresh()->title);
 
         $this->actingAs($this->admin)
+            ->get(route('admin.careers.index'))
+            ->assertOk()
+            ->assertSee('PRT English & Literature');
+
+        $this->actingAs($this->admin)
             ->get(route('admin.pages.edit', 'careers'))
             ->assertOk()
             ->assertSee('Careers / Join Our Team');

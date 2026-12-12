@@ -21,7 +21,7 @@
     $thumb3 = $resolveAsset($content['showcase_img3'] ?? 'assets/images/staff-thumb-3.jpg');
 
     $ctaBtn1Url = !empty($content['cta_btn1_url']) ? $content['cta_btn1_url'] : route('home') . '#contact';
-    $rawBtn2 = $content['cta_btn2_email'] ?? 'admissions.advaita@gmail.com';
+    $rawBtn2 = $content['cta_btn2_email'] ?? 'principal.advaita2019@gmail.com';
     $ctaBtn2Url = (str_starts_with($rawBtn2, 'http://') || str_starts_with($rawBtn2, 'https://') || str_starts_with($rawBtn2, 'mailto:'))
         ? $rawBtn2
         : 'mailto:' . $rawBtn2;

@@ -112,7 +112,7 @@
                             </div>
                             <div class="adv-footer-touch-content">
                                 <span class="touch-label">Email</span>
-                                <a href="mailto:admissions.advaita@gmail.com" class="touch-link">admissions.advaita@gmail.com</a>
+                                <a href="mailto:principal.advaita2019@gmail.com" class="touch-link">principal.advaita2019@gmail.com</a>
                                 <a href="mailto:principal.advaita2019@gmail.com" class="touch-link" style="margin-top: 3px; display: block;">principal.advaita2019@gmail.com</a>
                             </div>
                         </div>

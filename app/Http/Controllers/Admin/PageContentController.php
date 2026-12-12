@@ -198,7 +198,7 @@ class PageContentController extends Controller
                 'staff_cta_btn1_text' => ['label' => 'CTA Primary Button Text', 'type' => 'text', 'default' => 'See Open Roles'],
                 'staff_cta_btn1_url' => ['label' => 'CTA Primary Button URL (Optional)', 'type' => 'text', 'default' => ''],
                 'staff_cta_btn2_text' => ['label' => 'CTA Secondary Button Text', 'type' => 'text', 'default' => 'Send Your CV'],
-                'staff_cta_btn2_email' => ['label' => 'CTA Secondary Button Email / URL', 'type' => 'text', 'default' => 'admissions.advaita@gmail.com'],
+                'staff_cta_btn2_email' => ['label' => 'CTA Secondary Button Email / URL', 'type' => 'text', 'default' => 'principal.advaita2019@gmail.com'],
                 'staff_cta_image' => ['label' => 'CTA Students Image', 'type' => 'image', 'default' => 'assets/images/about-cta-students-trio.png'],
 
                 // Campus Showcase Strip

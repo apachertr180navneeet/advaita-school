@@ -477,7 +477,7 @@ foreach ($staffMembers as $staff) {
                         <span>See Open Roles</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
-                    <a href="mailto:admissions.advaita@gmail.com" class="staff-btn-outline">
+                    <a href="mailto:principal.advaita2019@gmail.com" class="staff-btn-outline">
                         <i class="fa-regular fa-envelope"></i>
                         <span>Send Your CV</span>
                     </a>

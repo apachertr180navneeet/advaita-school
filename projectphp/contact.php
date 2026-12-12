@@ -128,11 +128,11 @@ require_once __DIR__.'/includes/header.php';
                         </div>
                         <div class="quick-card-info">
                             <span class="quick-card-label">Email Us</span>
-                            <a href="mailto:admissions.advaita@gmail.com" class="quick-card-value" style="font-size: 0.95rem;">admissions.advaita@gmail.com</a>
+                            <a href="mailto:principal.advaita2019@gmail.com" class="quick-card-value" style="font-size: 0.95rem;">principal.advaita2019@gmail.com</a>
                             <span class="quick-card-meta">Admissions &amp; General Enquiries</span>
                         </div>
                     </div>
-                    <a href="mailto:admissions.advaita@gmail.com" class="quick-card-btn btn-purple" aria-label="Send an email to admissions.advaita@gmail.com">
+                    <a href="mailto:principal.advaita2019@gmail.com" class="quick-card-btn btn-purple" aria-label="Send an email to principal.advaita2019@gmail.com">
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
@@ -214,7 +214,7 @@ require_once __DIR__.'/includes/header.php';
                             </div>
                             <div class="channel-content">
                                 <span class="channel-title">Email Us</span>
-                                <a href="mailto:admissions.advaita@gmail.com" class="channel-highlight-email">admissions.advaita@gmail.com</a>
+                                <a href="mailto:principal.advaita2019@gmail.com" class="channel-highlight-email">principal.advaita2019@gmail.com</a>
                                 <a href="mailto:principal.advaita2019@gmail.com" class="channel-highlight-email" style="margin-top: 4px; display: block;">principal.advaita2019@gmail.com</a>
                                 <span class="channel-time-sub">For admissions, academics or official correspondence</span>
                             </div>

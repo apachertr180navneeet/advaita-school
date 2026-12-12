@@ -1245,7 +1245,7 @@
                     </div>
                     <div class="reg-assist-content">
                         <span class="reg-assist-label">Email Us</span>
-                        <a href="mailto:{{ $contactEmail ?? 'admissions.advaita@gmail.com' }}" class="reg-assist-val">{{ $contactEmail ?? 'admissions.advaita@gmail.com' }}</a>
+                        <a href="mailto:{{ $contactEmail ?? 'principal.advaita2019@gmail.com' }}" class="reg-assist-val">{{ $contactEmail ?? 'principal.advaita2019@gmail.com' }}</a>
                         <span class="reg-assist-sub">We usually respond within 24 hours</span>
                     </div>
                 </div>

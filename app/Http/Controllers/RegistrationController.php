@@ -17,7 +17,7 @@ class RegistrationController extends Controller
         ];
 
         $contactPhone = Setting::get('admission_counsellor_phone', Setting::get('site_phone_primary', '+91 9689898973'));
-        $contactEmail = Setting::get('contact_email', 'admissions.advaita@gmail.com');
+        $contactEmail = Setting::get('contact_email', 'principal.advaita2019@gmail.com');
         $schoolHours = Setting::get('site_school_hours', 'Mon – Sat | 8:00 AM – 3:00 PM');
 
         $content = [

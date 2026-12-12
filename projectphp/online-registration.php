@@ -1215,7 +1215,7 @@ require_once __DIR__.'/includes/header.php';
                     </div>
                     <div class="reg-assist-content">
                         <span class="reg-assist-label">Email Us</span>
-                        <a href="mailto:admissions.advaita@gmail.com" class="reg-assist-val">admissions.advaita@gmail.com</a>
+                        <a href="mailto:principal.advaita2019@gmail.com" class="reg-assist-val">principal.advaita2019@gmail.com</a>
                         <span class="reg-assist-sub">We usually respond within 24 hours</span>
                     </div>
                 </div>

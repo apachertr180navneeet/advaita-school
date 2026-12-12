@@ -56,8 +56,8 @@ class PageController extends Controller
             'phone_primary' => Setting::get('site_phone_primary', '094130 62851'),
             'phone_secondary' => Setting::get('site_phone_secondary', '9146066216'),
             'landline' => Setting::get('site_landline', '02452-224455'),
-            'email_primary' => Setting::get('site_email_primary', 'admissions.advaita@gmail.com'),
-            'email_admissions' => Setting::get('site_email_admissions', 'admissions.advaita@gmail.com'),
+            'email_primary' => Setting::get('site_email_primary', 'principal.advaita2019@gmail.com'),
+            'email_admissions' => Setting::get('site_email_admissions', 'principal.advaita2019@gmail.com'),
             'address' => Setting::get('site_address', 'Near Sanmati Campus, Jintur Road, Parbhani, Maharashtra - 431401'),
             'school_hours' => Setting::get('site_school_hours', 'Mon – Sat | 8:00 AM – 3:00 PM'),
             'whatsapp_number' => Setting::get('site_whatsapp_number', '919413062851'),
@@ -371,7 +371,7 @@ class PageController extends Controller
             'cta_btn1_text' => Setting::get('staff_cta_btn1_text', 'See Open Roles'),
             'cta_btn1_url' => Setting::get('staff_cta_btn1_url', ''),
             'cta_btn2_text' => Setting::get('staff_cta_btn2_text', 'Send Your CV'),
-            'cta_btn2_email' => Setting::get('staff_cta_btn2_email', 'admissions.advaita@gmail.com'),
+            'cta_btn2_email' => Setting::get('staff_cta_btn2_email', 'principal.advaita2019@gmail.com'),
             'cta_image' => Setting::get('staff_cta_image', 'assets/images/about-cta-students-trio.png'),
 
             'showcase_title_line1' => Setting::get('staff_showcase_title_line1', 'Take a closer look'),
@@ -1510,7 +1510,7 @@ class PageController extends Controller
                 'title' => Setting::get('facilities_f12_title', 'Mathematics & Abacus Lab'),
                 'desc' => Setting::get('facilities_f12_desc', 'Dedicated math activity space featuring Abacus apparatus, tactile geometric kits, 3D solids, and mental math tools making arithmetic intuitive and engaging for all age groups.'),
                 'btn' => Setting::get('facilities_f12_btn', 'Explore Abacus Track'),
-                'url' => route('academics.primary') . '#abacus-section',
+                'url' => route('academics.primary').'#abacus-section',
             ],
             [
                 'image' => Setting::get('facilities_card1_image', 'assets/images/fac-smart-class.jpg'),
@@ -1534,7 +1534,7 @@ class PageController extends Controller
                 'title' => Setting::get('facilities_f14_title', 'GPS-Enabled School Transport'),
                 'desc' => Setting::get('facilities_f14_desc', 'Dedicated school transport provided via a verified third party, managed by Transport Head Shakir Bhai (+91 99237 47775) with GPS tracking, speed governors, and female attendants.'),
                 'btn' => Setting::get('facilities_f14_btn', 'View Bus Routes'),
-                'url' => route('admission-info') . '#fee-structure',
+                'url' => route('admission-info').'#fee-structure',
             ],
             [
                 'image' => Setting::get('facilities_card8_image', 'assets/images/fac-security.jpg'),
@@ -1549,8 +1549,6 @@ class PageController extends Controller
                 'url' => route('mandatory-disclosure'),
             ],
         ];
-
-
 
         $defaultSecondaryImages = [
             1 => ['assets/images/gallery/academic-learning.png', 'assets/images/gallery/gallery-classroom-learning.jpg'],

@@ -634,9 +634,9 @@
                         <i class="fa-solid fa-phone"></i>
                         <span>{{ \App\Models\Setting::get('site_phone_primary', '+91 9689898973') }}</span>
                     </a>
-                    <a href="mailto:{{ \App\Models\Setting::get('site_email_primary', 'admissions.advaita@gmail.com') }}" class="sec-contact-chip">
+                    <a href="mailto:{{ \App\Models\Setting::get('site_email_primary', 'principal.advaita2019@gmail.com') }}" class="sec-contact-chip">
                         <i class="fa-solid fa-envelope"></i>
-                        <span>{{ \App\Models\Setting::get('site_email_primary', 'admissions.advaita@gmail.com') }}</span>
+                        <span>{{ \App\Models\Setting::get('site_email_primary', 'principal.advaita2019@gmail.com') }}</span>
                     </a>
                     <span class="sec-contact-chip">
                         <i class="fa-regular fa-clock"></i>

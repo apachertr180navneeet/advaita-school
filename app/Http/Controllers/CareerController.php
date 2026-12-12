@@ -22,7 +22,7 @@ class CareerController extends Controller
             'keywords' => Setting::get('seo_careers_keywords', 'Advaita school careers, teaching jobs Parbhani, CBSE teacher recruitment, join our team'),
         ];
 
-        $schoolEmail = Setting::get('site_email_primary', 'admissions.advaita@gmail.com');
+        $schoolEmail = Setting::get('site_email_primary', 'principal.advaita2019@gmail.com');
         $schoolPhone = Setting::get('site_phone_primary', '+91 9689898973');
 
         $content = [
