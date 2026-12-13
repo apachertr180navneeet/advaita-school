@@ -116,9 +116,7 @@
             </nav>
         </div>
 
-        <!-- =========================================================================
-             2. HIGHLIGHT BANNER: UPCOMING NEW SCHOOL BUILDING (PRIORITY FEATURE)
-             ========================================================================= -->
+        {{-- Hidden per request: UPCOMING NEW SCHOOL BUILDING (PRIORITY FEATURE)
         <section class="pre-building-spotlight" id="new-building">
             <div class="pre-building-card">
                 <div class="pre-building-grid">
@@ -183,6 +181,7 @@
                 </div>
             </div>
         </section>
+        --}}
 
         <!-- =========================================================================
              3. PANCHAKOSHA VIKAS & NEP 2020 / NCF-FS HOLISTIC FRAMEWORK
