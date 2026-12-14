@@ -6,35 +6,41 @@
 @section('styles')
 <style>
 .pre-primary-hero {
-    background: #FFFFFF !important;
+    background: #082347 !important;
     padding: 0 !important;
 }
 .pre-primary-hero .admission-hero-canvas {
+    position: relative !important;
     display: flex !important;
-    flex-direction: column !important;
-    min-height: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 460px !important;
     height: auto !important;
-    background: #FFFFFF !important;
-    overflow: visible !important;
+    background: #082347 !important;
+    overflow: hidden !important;
 }
 .pre-primary-hero .admission-hero-bg-visual {
-    position: relative !important;
-    top: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-    left: auto !important;
+    position: absolute !important;
+    inset: 0 !important;
     width: 100% !important;
-    height: auto !important;
+    height: 100% !important;
     opacity: 1 !important;
     display: block !important;
-    overflow: hidden !important;
+    z-index: 1 !important;
+}
+.pre-primary-hero .admission-hero-bg-visual::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(180deg, rgba(6, 26, 56, 0.62) 0%, rgba(6, 26, 56, 0.58) 50%, rgba(6, 26, 56, 0.72) 100%) !important;
+    z-index: 2 !important;
 }
 .pre-primary-hero .admission-hero-bg-img {
     width: 100% !important;
-    height: auto !important;
+    height: 100% !important;
     max-width: 100% !important;
     display: block !important;
-    object-fit: contain !important;
+    object-fit: cover !important;
     object-position: center center !important;
 }
 .pre-primary-hero .admission-hero-wave-overlay,
@@ -43,25 +49,57 @@
 }
 .pre-primary-hero .admission-hero-left-panel {
     position: relative !important;
+    z-index: 3 !important;
     width: 100% !important;
-    max-width: 1120px !important;
+    max-width: 960px !important;
     margin: 0 auto !important;
-    padding: 28px 20px 24px !important;
+    padding: 56px 20px !important;
     text-align: center !important;
-    background: #FFFFFF !important;
+    background: transparent !important;
 }
 .pre-primary-hero .admission-hero-content-inner {
     max-width: 820px !important;
     margin: 0 auto !important;
 }
 .pre-primary-hero .admission-breadcrumb,
-.pre-primary-hero .hero-action-buttons {
+.pre-primary-hero .admission-breadcrumb a,
+.pre-primary-hero .admission-breadcrumb .sep {
+    color: rgba(255, 255, 255, 0.9) !important;
     justify-content: center !important;
-    max-width: 100% !important;
+}
+.pre-primary-hero .admission-breadcrumb .active {
+    color: #FFB37B !important;
 }
 .pre-primary-hero .admission-eyebrow {
     margin-left: auto !important;
     margin-right: auto !important;
+    color: #FFFFFF !important;
+    background: rgba(243, 112, 33, 0.85) !important;
+    padding: 5px 14px !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+.pre-primary-hero .admission-eyebrow i {
+    color: #FFFFFF !important;
+}
+.pre-primary-hero .admission-hero-title {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35) !important;
+}
+.pre-primary-hero .highlight-serif {
+    color: #FF9F5A !important;
+}
+.pre-primary-hero .admission-hero-desc {
+    color: rgba(255, 255, 255, 0.95) !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35) !important;
+}
+.pre-primary-hero .hero-action-buttons {
+    justify-content: center !important;
+    max-width: 100% !important;
+}
+.pre-primary-hero .admission-btn-visit {
+    background: rgba(255, 255, 255, 0.94) !important;
 }
 </style>
 @endsection
@@ -82,51 +120,11 @@
             <!-- Hero Content Panel -->
             <div class="admission-hero-left-panel">
                 <div class="admission-hero-content-inner">
-                    <!-- Breadcrumbs -->
-                    <nav class="admission-breadcrumb" aria-label="Breadcrumb">
-                        <a href="{{ route('home') }}">Home</a>
-                        <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <a href="{{ route('academics') }}">Academics</a>
-                        <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <span class="active">Pre-Primary</span>
-                    </nav>
-
-                    <!-- Eyebrow -->
-                    <div class="admission-eyebrow">
-                        <i class="fa-solid fa-shapes text-orange me-1"></i>
-                        {{ $content['hero_badge'] ?? 'FOUNDATIONAL STAGE · PRE-PRIMARY WING (PLAY GROUP · NURSERY · LKG · UKG)' }}
-                    </div>
-
                     <!-- Main Headline with Fraunces Serif Highlight -->
                     <h1 class="admission-hero-title">
                         {{ $content['hero_title'] ?? 'Nurturing Curiosity in their' }}
                         <span class="highlight-serif">Wonder-Filled Years.</span>
                     </h1>
-
-                    <!-- Description with NEP 2020 & NCF-FS line -->
-                    <p class="admission-hero-desc">
-                        <strong>Aligned with NEP 2020 &amp; NCF-FS for Holistic Development</strong> — Focusing on Panchakosha Vikas for children 3–6 years through joyful sensory exploration, child safety, and loving care.
-                    </p>
-
-                    <!-- Quick Action Buttons -->
-                    <div class="d-flex align-items-center gap-10 mt-20 flex-wrap hero-action-buttons">
-                        <a href="{{ route('online-registration') }}" class="admission-btn-primary" title="Apply for Pre-Primary Admissions">
-                            <i class="fa-solid fa-file-pen"></i>
-                            <span>Enquire for Pre-Primary</span>
-                        </a>
-                        <a href="#panchakosha-framework" class="admission-btn-visit btn-nep-pill" title="Panchakosha Vikas & NEP 2020">
-                            <i class="fa-solid fa-certificate"></i>
-                            <span>NEP &amp; Panchakosha</span>
-                        </a>
-                        <a href="#preprimary-experiences" class="admission-btn-visit" title="Early Years Image Showcase">
-                            <i class="fa-solid fa-palette"></i>
-                            <span>Early Years Showcase</span>
-                        </a>
-                        <a href="#new-building" class="admission-btn-visit btn-building-pill" title="Upcoming New Building">
-                            <i class="fa-solid fa-building-flag"></i>
-                            <span>New School Building</span>
-                        </a>
-                    </div>
                 </div>
             </div>
         </div>
