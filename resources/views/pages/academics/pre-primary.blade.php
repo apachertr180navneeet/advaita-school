@@ -3,36 +3,83 @@
 @section('title', "Pre-Primary Wing (Play Group, Nursery, LKG, UKG) - Advaita School of Excellence, Parbhani")
 @section('meta_description', "Explore Advaita's Pre-Primary Wing featuring play-based learning, creative teaching methods, child-safe infrastructure, and our upcoming new state-of-the-art school building.")
 
+@section('styles')
+<style>
+.pre-primary-hero {
+    background: #FFFFFF !important;
+    padding: 0 !important;
+}
+.pre-primary-hero .admission-hero-canvas {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: auto !important;
+    background: #FFFFFF !important;
+    overflow: visible !important;
+}
+.pre-primary-hero .admission-hero-bg-visual {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    opacity: 1 !important;
+    display: block !important;
+    overflow: hidden !important;
+}
+.pre-primary-hero .admission-hero-bg-img {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    display: block !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+}
+.pre-primary-hero .admission-hero-wave-overlay,
+.pre-primary-hero .admission-hero-script-tag {
+    display: none !important;
+}
+.pre-primary-hero .admission-hero-left-panel {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+    padding: 28px 20px 24px !important;
+    text-align: center !important;
+    background: #FFFFFF !important;
+}
+.pre-primary-hero .admission-hero-content-inner {
+    max-width: 820px !important;
+    margin: 0 auto !important;
+}
+.pre-primary-hero .admission-breadcrumb,
+.pre-primary-hero .hero-action-buttons {
+    justify-content: center !important;
+    max-width: 100% !important;
+}
+.pre-primary-hero .admission-eyebrow {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+</style>
+@endsection
+
 @section('content')
 <main id="main" class="main-content-wrapper acad-page-wrapper pre-primary-page">
 
     <!-- =========================================================================
-         1. HERO SECTION: Playful & Engaging Early Childhood Theme
+         1. HERO SECTION: Full Uncropped Static Collage + Clean Content Below
          ========================================================================= -->
     <section class="admission-hero-section pre-primary-hero">
         <div class="admission-hero-canvas">
-            <!-- Hero Early Years Visual (Static Background Image) -->
+            <!-- Full Hero Collage Image (No wave overlay / no cropping) -->
             <div class="admission-hero-bg-visual" aria-hidden="true">
                 <img src="{{ asset('assets/images/gallery/pre-primary-hero-collage.jpg') }}" alt="Pre-Primary Kids at Advaita School of Excellence" class="admission-hero-bg-img" width="1024" height="512">
             </div>
 
-            <!-- SVG Wave Overlay for Smooth Translucent Backdrop -->
-            <div class="admission-hero-wave-overlay" aria-hidden="true">
-                <svg viewBox="0 0 1200 440" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0 0H560C600 130 530 280 640 440H0V0Z" fill="#EEF6FC" fill-opacity="0.98"/>
-                    <path d="M540 0C580 140 510 280 620 440H590C490 280 550 140 510 0H540Z" fill="#F37021" fill-opacity="0.18"/>
-                </svg>
-            </div>
-
-            <!-- Floating Handwritten Script Tag at Top Right -->
-            <div class="admission-hero-script-tag" aria-hidden="true">
-                <span class="script-title">Joyful Early<br>Discovery</span>
-                <svg class="script-underline" viewBox="0 0 120 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 12C38 3 84 4 116 14" stroke="#F37021" stroke-width="3" stroke-linecap="round"/>
-                </svg>
-            </div>
-
-            <!-- Left Content Panel -->
+            <!-- Hero Content Panel -->
             <div class="admission-hero-left-panel">
                 <div class="admission-hero-content-inner">
                     <!-- Breadcrumbs -->
