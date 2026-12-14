@@ -13,7 +13,13 @@
         <div class="admission-hero-canvas">
             <!-- Hero Early Years Visual -->
             <div class="admission-hero-bg-visual" aria-hidden="true">
-                <img src="{{ asset($content['hero_image'] ?? 'assets/images/gallery/gallery-painted-hands-girl.jpg') }}" alt="Pre-Primary Kids at Advaita School of Excellence" class="admission-hero-bg-img" width="1024" height="682">
+                @php
+                    $preHeroImg = $content['hero_image'] ?? '';
+                    if ($preHeroImg === '' || str_contains($preHeroImg, 'gallery-painted-hands-girl.jpg')) {
+                        $preHeroImg = 'assets/images/gallery/pre-primary-hero-collage.jpg';
+                    }
+                @endphp
+                <img src="{{ asset($preHeroImg) }}" alt="Pre-Primary Kids at Advaita School of Excellence" class="admission-hero-bg-img" width="1024" height="512">
             </div>
 
             <!-- SVG Wave Overlay for Smooth Translucent Backdrop -->

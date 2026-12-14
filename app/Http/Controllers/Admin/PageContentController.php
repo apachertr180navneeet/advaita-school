@@ -256,7 +256,7 @@ class PageContentController extends Controller
                 'pre_cta_subtext' => ['label' => 'Admission CTA Subtext', 'type' => 'textarea', 'default' => 'Admissions are now open for Play Group, Nursery, LKG, and UKG for the upcoming session.'],
 
                 // Imagery
-                'pre_hero_image' => ['label' => 'Hero Early Childhood Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-painted-hands-girl.jpg'],
+                'pre_hero_image' => ['label' => 'Hero Early Childhood Image', 'type' => 'image', 'default' => 'assets/images/gallery/pre-primary-hero-collage.jpg'],
                 'pre_building_image' => ['label' => 'Upcoming Building Showcase Image', 'type' => 'image', 'default' => 'assets/images/gallery/campus-building.png'],
                 'pre_play_image' => ['label' => 'Play Area & Splash Pool Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-splash-pool-kids-play.jpg'],
                 'pre_classroom_image' => ['label' => 'Thematic Classroom Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-art-circle-kids.jpg'],

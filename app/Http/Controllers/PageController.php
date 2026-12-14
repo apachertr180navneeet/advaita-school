@@ -449,7 +449,7 @@ class PageController extends Controller
             'cta_subtext' => Setting::get('pre_cta_subtext', 'Admissions are now open for Play Group, Nursery, LKG, and UKG for the upcoming session.'),
 
             // Imagery
-            'hero_image' => Setting::get('pre_hero_image', 'assets/images/gallery/gallery-painted-hands-girl.jpg'),
+            'hero_image' => Setting::get('pre_hero_image', 'assets/images/gallery/pre-primary-hero-collage.jpg'),
             'building_image' => Setting::get('pre_building_image', 'assets/images/gallery/campus-building.png'),
             'play_image' => Setting::get('pre_play_image', 'assets/images/gallery/gallery-splash-pool-kids-play.jpg'),
             'classroom_image' => Setting::get('pre_classroom_image', 'assets/images/gallery/gallery-art-circle-kids.jpg'),
