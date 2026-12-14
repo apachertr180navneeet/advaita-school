@@ -67,6 +67,17 @@
 .registration-page-wrapper .highlight-serif {
     color: #FF9F5A !important;
 }
+.registration-page-wrapper .reg-hero-year {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 22px;
+    border-radius: 999px;
+    color: #FFFFFF;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
 </style>
 @endsection
 
@@ -93,6 +104,7 @@
                     <h1 class="admission-hero-title">
                         {{ $content['hero_title'] ?? 'Online' }} <span class="highlight-serif">{{ $content['hero_highlight'] ?? 'Registration' }}</span>
                     </h1>
+                    <div class="reg-hero-year">Admission open 2027 - 28</div>
                 </div>
             </div>
         </div>
