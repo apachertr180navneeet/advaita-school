@@ -267,9 +267,9 @@
          ========================================================================= -->
     <section class="admission-hero-section pre-primary-hero">
         <div class="admission-hero-canvas">
-            <!-- Full Hero Collage Image (No wave overlay / no cropping) -->
+            <!-- Full Hero Collage Image -->
             <div class="admission-hero-bg-visual" aria-hidden="true">
-                <img src="{{ asset('assets/images/gallery/pre-primary-hero-collage.jpg') }}" alt="Pre-Primary Kids at Advaita School of Excellence" class="admission-hero-bg-img" width="1024" height="512">
+                <img src="{{ asset($content['hero_image'] ?? 'assets/images/gallery/pre-primary-hero-collage.jpg') }}" alt="Pre-Primary Kids at Advaita School of Excellence" class="admission-hero-bg-img" width="1024" height="512">
             </div>
 
             <!-- Hero Content Panel -->
@@ -278,7 +278,7 @@
                     <!-- Main Headline with Fraunces Serif Highlight -->
                     <h1 class="admission-hero-title">
                         {{ $content['hero_title'] ?? 'Nurturing Curiosity in their' }}
-                        <span class="highlight-serif">Wonder-Filled Years.</span>
+                        <span class="highlight-serif">{{ $content['hero_highlight'] ?? 'Wonder-Filled Years.' }}</span>
                     </h1>
                 </div>
             </div>
@@ -391,14 +391,14 @@
                 <div class="panchakosha-kicker">
                     <span class="panchakosha-badge">
                         <i class="fa-solid fa-certificate"></i>
-                        NEP 2020 &amp; NCF-FS COMPLIANT · AGES 3–6 YEARS
+                        {{ $content['panchakosha_badge'] }}
                     </span>
                 </div>
 
                 <!-- REQUIRED MAIN LINE -->
                 <h2 class="panchakosha-main-title">
-                    Aligned with NEP 2020 &amp; NCF-FS for Holistic Development
-                    <span class="panchakosha-highlight">— Focusing on Panchakosha Vikas for children 3–6 years.</span>
+                    {{ $content['panchakosha_title'] }}
+                    <span class="panchakosha-highlight">{{ $content['panchakosha_highlight'] }}</span>
                 </h2>
 
                 <div class="panchakosha-subtext-wrap">
@@ -406,77 +406,77 @@
                         <path d="M28 18L10 10M27 24L8 24M29 30L14 36" stroke="#F37021" stroke-width="3.2" stroke-linecap="round"/>
                     </svg>
                     <p class="panchakosha-subtext">
-                        Rooted in the National Curriculum Framework for Foundational Stage (NCF-FS), our joyful early-years pedagogy nurtures all five layers of human potential through experiential play, loving care, and active sensory immersion.
+                        {{ $content['panchakosha_desc'] }}
                     </p>
                     <svg class="panchakosha-burst" viewBox="0 0 40 40" fill="none" aria-hidden="true">
                         <path d="M12 18L30 10M13 24L32 24M11 30L26 36" stroke="#F37021" stroke-width="3.2" stroke-linecap="round"/>
                     </svg>
                 </div>
 
-                <!-- 5 Koshas Illustrated Photo Cards (Static Design) -->
+                <!-- 5 Koshas Illustrated Photo Cards (Dynamic) -->
                 <div class="panchakosha-cards-grid">
                     <article class="kosha-photo-card kosha-theme-red">
                         <div class="kosha-photo-wrap">
-                            <img src="{{ asset('assets/images/panchakosha/annamaya.png') }}" alt="Annamaya Kosha - Physical Health & Nutrition" loading="lazy">
+                            <img src="{{ asset($content['kosha_1_image']) }}" alt="{{ $content['kosha_1_title'] }} - {{ $content['kosha_1_desc'] }}" loading="lazy">
                         </div>
                         <div class="kosha-card-body">
                             <div class="kosha-icon-badge" aria-hidden="true">
                                 <i class="fa-solid fa-apple-whole"></i>
                             </div>
-                            <h3 class="kosha-card-title">Annamaya Kosha</h3>
-                            <p class="kosha-card-desc">Physical Health &amp; Nutrition</p>
+                            <h3 class="kosha-card-title">{{ $content['kosha_1_title'] }}</h3>
+                            <p class="kosha-card-desc">{{ $content['kosha_1_desc'] }}</p>
                         </div>
                     </article>
 
                     <article class="kosha-photo-card kosha-theme-orange">
                         <div class="kosha-photo-wrap">
-                            <img src="{{ asset('assets/images/panchakosha/pranamaya.png') }}" alt="Pranamaya Kosha - Breath, Vitality & Gross Motor" loading="lazy">
+                            <img src="{{ asset($content['kosha_2_image']) }}" alt="{{ $content['kosha_2_title'] }} - {{ $content['kosha_2_desc'] }}" loading="lazy">
                         </div>
                         <div class="kosha-card-body">
                             <div class="kosha-icon-badge" aria-hidden="true">
                                 <i class="fa-solid fa-person-running"></i>
                             </div>
-                            <h3 class="kosha-card-title">Pranamaya Kosha</h3>
-                            <p class="kosha-card-desc">Breath, Vitality &amp; Gross Motor</p>
+                            <h3 class="kosha-card-title">{{ $content['kosha_2_title'] }}</h3>
+                            <p class="kosha-card-desc">{{ $content['kosha_2_desc'] }}</p>
                         </div>
                     </article>
 
                     <article class="kosha-photo-card kosha-theme-gold">
                         <div class="kosha-photo-wrap">
-                            <img src="{{ asset('assets/images/panchakosha/manomaya.png') }}" alt="Manomaya Kosha - Emotional Warmth & Peer Care" loading="lazy">
+                            <img src="{{ asset($content['kosha_3_image']) }}" alt="{{ $content['kosha_3_title'] }} - {{ $content['kosha_3_desc'] }}" loading="lazy">
                         </div>
                         <div class="kosha-card-body">
                             <div class="kosha-icon-badge" aria-hidden="true">
                                 <i class="fa-solid fa-hand-holding-heart"></i>
                             </div>
-                            <h3 class="kosha-card-title">Manomaya Kosha</h3>
-                            <p class="kosha-card-desc">Emotional Warmth &amp; Peer Care</p>
+                            <h3 class="kosha-card-title">{{ $content['kosha_3_title'] }}</h3>
+                            <p class="kosha-card-desc">{{ $content['kosha_3_desc'] }}</p>
                         </div>
                     </article>
 
                     <article class="kosha-photo-card kosha-theme-green">
                         <div class="kosha-photo-wrap">
-                            <img src="{{ asset('assets/images/panchakosha/vijnanamaya.png') }}" alt="Vijnanamaya Kosha - Curiosity, Phonics & FLN Logic" loading="lazy">
+                            <img src="{{ asset($content['kosha_4_image']) }}" alt="{{ $content['kosha_4_title'] }} - {{ $content['kosha_4_desc'] }}" loading="lazy">
                         </div>
                         <div class="kosha-card-body">
                             <div class="kosha-icon-badge" aria-hidden="true">
                                 <i class="fa-solid fa-book-open"></i>
                             </div>
-                            <h3 class="kosha-card-title">Vijnanamaya Kosha</h3>
-                            <p class="kosha-card-desc">Curiosity, Phonics &amp; FLN Logic</p>
+                            <h3 class="kosha-card-title">{{ $content['kosha_4_title'] }}</h3>
+                            <p class="kosha-card-desc">{{ $content['kosha_4_desc'] }}</p>
                         </div>
                     </article>
 
                     <article class="kosha-photo-card kosha-theme-purple">
                         <div class="kosha-photo-wrap">
-                            <img src="{{ asset('assets/images/panchakosha/anandamaya.png') }}" alt="Anandamaya Kosha - Pure Joy, Wonder & Creativity" loading="lazy">
+                            <img src="{{ asset($content['kosha_5_image']) }}" alt="{{ $content['kosha_5_title'] }} - {{ $content['kosha_5_desc'] }}" loading="lazy">
                         </div>
                         <div class="kosha-card-body">
                             <div class="kosha-icon-badge" aria-hidden="true">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i>
                             </div>
-                            <h3 class="kosha-card-title">Anandamaya Kosha</h3>
-                            <p class="kosha-card-desc">Pure Joy, Wonder &amp; Creativity</p>
+                            <h3 class="kosha-card-title">{{ $content['kosha_5_title'] }}</h3>
+                            <p class="kosha-card-desc">{{ $content['kosha_5_desc'] }}</p>
                         </div>
                     </article>
                 </div>
@@ -487,9 +487,9 @@
                 <!-- Pillar 1: Safety First -->
                 <div class="pre-pillar-card">
                     <div class="pillar-img-box">
-                        <img src="{{ asset('assets/images/fac-transport.jpg') }}" alt="Safety First at Advaita Pre-Primary" loading="lazy">
+                        <img src="{{ asset($content['pillar_1_image']) }}" alt="{{ $content['pillar_1_title'] }} at Advaita Pre-Primary" loading="lazy">
                         <span class="pillar-badge-overlay orange">
-                            <i class="fa-solid fa-shield-heart"></i> Safety First
+                            <i class="fa-solid fa-shield-heart"></i> {{ $content['pillar_1_title'] }}
                         </span>
                     </div>
                     <div class="pillar-body">
@@ -497,7 +497,7 @@
                             <div class="pillar-icon-circle orange" aria-hidden="true">
                                 <i class="fa-solid fa-shield-halved"></i>
                             </div>
-                            <h3 class="pillar-card-title">Safety First</h3>
+                            <h3 class="pillar-card-title">{{ $content['pillar_1_title'] }}</h3>
                         </div>
                         <ul class="pillar-checklist">
                             <li>
@@ -519,9 +519,9 @@
                 <!-- Pillar 2: Health & Hygiene -->
                 <div class="pre-pillar-card">
                     <div class="pillar-img-box">
-                        <img src="{{ asset('assets/images/gallery/gallery-splash-pool-fun.jpg') }}" alt="Health and Hygiene at Advaita Pre-Primary" loading="lazy">
+                        <img src="{{ asset($content['pillar_2_image']) }}" alt="{{ $content['pillar_2_title'] }} at Advaita Pre-Primary" loading="lazy">
                         <span class="pillar-badge-overlay teal">
-                            <i class="fa-solid fa-heart-pulse"></i> Health &amp; Hygiene
+                            <i class="fa-solid fa-heart-pulse"></i> {{ $content['pillar_2_title'] }}
                         </span>
                     </div>
                     <div class="pillar-body">
@@ -551,7 +551,7 @@
                 <!-- Pillar 3: CBSE & NEP 2020 Ready -->
                 <div class="pre-pillar-card">
                     <div class="pillar-img-box">
-                        <img src="{{ asset('assets/images/gallery/gallery-foundation-achievers.jpg') }}" alt="CBSE and NEP 2020 Ready at Advaita" loading="lazy">
+                        <img src="{{ asset($content['pillar_3_image']) }}" alt="{{ $content['pillar_3_title'] }} at Advaita" loading="lazy">
                         <span class="pillar-badge-overlay blue">
                             <i class="fa-solid fa-award"></i> CBSE &amp; NEP Ready
                         </span>
@@ -588,232 +588,41 @@
         <section class="acad-section pre-activities-gallery-section" id="preprimary-experiences">
             <div class="section-header-pill text-center mx-auto">
                 <span class="pill-badge rainbow-badge">
-                    <i class="fa-solid fa-palette"></i> Colorful Early Childhood Journeys
+                    <i class="fa-solid fa-palette"></i> {{ $content['exp_badge'] }}
                 </span>
                 <h2 class="pill-title">
-                    Every Day A <span class="pill-title-highlight rainbow-text">Joyful Adventure</span>
+                    {{ $content['exp_title'] }} <span class="pill-title-highlight rainbow-text">{{ $content['exp_highlight'] }}</span>
                 </h2>
                 <p class="pill-subtitle mx-auto">
-                    Live moments from our classrooms, labs, lawns, and play zones — each capturing child-centered, screen-balanced experiential joy.
+                    {{ $content['exp_subtitle'] }}
                 </p>
             </div>
 
             <div class="pre-exp-gallery-grid">
-                <!-- Card 1: Mini Pet Corner & Organic Gardening Patch -->
-                <div class="pre-exp-card theme-green">
-                    <div class="pre-exp-thumb" onclick="openPreModal('{{ asset('assets/images/gallery/gallery-parachute-lawn-building.jpg') }}', 'Mini Pet Corner & Organic Gardening Patch')">
-                        <img src="{{ asset('assets/images/gallery/gallery-parachute-lawn-building.jpg') }}" alt="Mini Pet Corner & Organic Gardening Patch - Advaita" loading="lazy">
-                        <span class="pre-exp-badge">
-                            <i class="fa-solid fa-seedling"></i> Nature &amp; Empathy
-                        </span>
-                        <button type="button" class="pre-exp-zoom-btn" aria-label="Zoom Photo">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                        </button>
-                    </div>
-                    <div class="pre-exp-body">
-                        <h3 class="pre-exp-title">Mini Pet Corner &amp; Organic Gardening Patch</h3>
-                        <p class="pre-exp-desc">
-                            Designed for empathy and nature connect. Toddlers nurture potted botanicals, water micro-greens, interact with gentle mini-pets, and form an early love for Mother Earth.
-                        </p>
-                        <div class="pre-exp-tags">
-                            <span class="exp-tag-pill">Empathy Connect</span>
-                            <span class="exp-tag-pill">Green Patch</span>
-                            <span class="exp-tag-pill">Nature Loving</span>
+                @foreach($experienceCards as $card)
+                    <div class="pre-exp-card {{ $card['theme'] }}">
+                        <div class="pre-exp-thumb" onclick="openPreModal('{{ asset($card['image']) }}', @js($card['title']))">
+                            <img src="{{ asset($card['image']) }}" alt="{{ $card['title'] }} - Advaita" loading="lazy">
+                            <span class="pre-exp-badge">
+                                <i class="{{ $card['icon'] }}"></i> {{ $card['badge'] }}
+                            </span>
+                            <button type="button" class="pre-exp-zoom-btn" aria-label="Zoom Photo">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </button>
+                        </div>
+                        <div class="pre-exp-body">
+                            <h3 class="pre-exp-title">{{ $card['title'] }}</h3>
+                            <p class="pre-exp-desc">{{ $card['desc'] }}</p>
+                            @if(!empty($card['tags']))
+                                <div class="pre-exp-tags">
+                                    @foreach($card['tags'] as $tag)
+                                        <span class="exp-tag-pill">{{ $tag }}</span>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
                     </div>
-                </div>
-
-                <!-- Card 2: Phonics & Language Lab / Reading Nook -->
-                <div class="pre-exp-card theme-blue">
-                    <div class="pre-exp-thumb" onclick="openPreModal('{{ asset('assets/images/gallery/gallery-classroom-learning.jpg') }}', 'Phonics & Language Lab / Reading Nook')">
-                        <img src="{{ asset('assets/images/gallery/gallery-classroom-learning.jpg') }}" alt="Phonics & Language Lab / Reading Nook - Advaita" loading="lazy">
-                        <span class="pre-exp-badge">
-                            <i class="fa-solid fa-book-open-reader"></i> Phonics &amp; Reading
-                        </span>
-                        <button type="button" class="pre-exp-zoom-btn" aria-label="Zoom Photo">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                        </button>
-                    </div>
-                    <div class="pre-exp-body">
-                        <h3 class="pre-exp-title">Phonics &amp; Language Lab / Reading Nook</h3>
-                        <p class="pre-exp-desc">
-                            Jolly Phonics based early reading programme. Multi-sensory sound blending, large picture books, tactile letter tracing, and cozy storytelling floor nests.
-                        </p>
-                        <div class="pre-exp-tags">
-                            <span class="exp-tag-pill">Jolly Phonics</span>
-                            <span class="exp-tag-pill">Reading Nook</span>
-                            <span class="exp-tag-pill">Sound Blending</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 3: Sensory Sand Pit & Water Play Zone -->
-                <div class="pre-exp-card theme-aqua">
-                    <div class="pre-exp-thumb" onclick="openPreModal('{{ asset('assets/images/gallery/gallery-splash-pool-kids-play.jpg') }}', 'Sensory Sand Pit & Water Play Zone')">
-                        <img src="{{ asset('assets/images/gallery/gallery-splash-pool-kids-play.jpg') }}" alt="Sensory Sand Pit & Water Play Zone - Advaita Pre-Primary" loading="lazy">
-                        <span class="pre-exp-badge">
-                            <i class="fa-solid fa-water"></i> Water &amp; Sand Zone
-                        </span>
-                        <button type="button" class="pre-exp-zoom-btn" aria-label="Zoom Photo">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                        </button>
-                    </div>
-                    <div class="pre-exp-body">
-                        <h3 class="pre-exp-title">Sensory Sand Pit &amp; Water Play Zone</h3>
-                        <p class="pre-exp-desc">
-                            Safe, shallow splash pool for summer water drills, kinetic sand pits, and pouring channels that build tactile brain pathways under certified lady supervision.
-                        </p>
-                        <div class="pre-exp-tags">
-                            <span class="exp-tag-pill">Splash Pool</span>
-                            <span class="exp-tag-pill">Sand Sculpting</span>
-                            <span class="exp-tag-pill">Sensory Touch</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 4: Sensory & Hands-On Play -->
-                <div class="pre-exp-card theme-orange">
-                    <div class="pre-exp-thumb" onclick="openPreModal('{{ asset('assets/images/gallery/gallery-painted-hands-girl.jpg') }}', 'Sensory & Hands-On Play')">
-                        <img src="{{ asset('assets/images/gallery/gallery-painted-hands-girl.jpg') }}" alt="Sensory & Hands-On Play - Advaita Pre-Primary" loading="lazy">
-                        <span class="pre-exp-badge">
-                            <i class="fa-solid fa-shapes"></i> Sensory &amp; Hands-On
-                        </span>
-                        <button type="button" class="pre-exp-zoom-btn" aria-label="Zoom Photo">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                        </button>
-                    </div>
-                    <div class="pre-exp-body">
-                        <h3 class="pre-exp-title">Sensory &amp; Hands-On Play</h3>
-                        <p class="pre-exp-desc">
-                            Montessori sensorial cylinders, textured fabrics, safe non-toxic finger colors, and therapeutic clay sculpting that build fine-motor agility and neural connections.
-                        </p>
-                        <div class="pre-exp-tags">
-                            <span class="exp-tag-pill">Montessori Blocks</span>
-                            <span class="exp-tag-pill">Clay Modeling</span>
-                            <span class="exp-tag-pill">Tactile Art</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 5: Early STEAM & Puzzle Play -->
-                <div class="pre-exp-card theme-purple">
-                    <div class="pre-exp-thumb" onclick="openPreModal('{{ asset('assets/images/gallery/gallery-math-science-lab.jpg') }}', 'Early STEAM & Puzzle Play')">
-                        <img src="{{ asset('assets/images/gallery/gallery-math-science-lab.jpg') }}" alt="Early STEAM & Puzzle Play - Advaita" loading="lazy">
-                        <span class="pre-exp-badge">
-                            <i class="fa-solid fa-puzzle-piece"></i> Early STEAM
-                        </span>
-                        <button type="button" class="pre-exp-zoom-btn" aria-label="Zoom Photo">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                        </button>
-                    </div>
-                    <div class="pre-exp-body">
-                        <h3 class="pre-exp-title">Early STEAM &amp; Puzzle Play</h3>
-                        <p class="pre-exp-desc">
-                            Age-appropriate STEM kits, giant building blocks, gear sets, spatial geometry sorting, and cognitive brain puzzles that spark early logic and mathematical curiosity.
-                        </p>
-                        <div class="pre-exp-tags">
-                            <span class="exp-tag-pill">STEM Kits</span>
-                            <span class="exp-tag-pill">Brain Puzzles</span>
-                            <span class="exp-tag-pill">Spatial Logic</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 6: Language & Story Magic -->
-                <div class="pre-exp-card theme-pink">
-                    <div class="pre-exp-thumb" onclick="openPreModal('{{ asset('assets/images/gallery/gallery-art-circle-kids.jpg') }}', 'Language & Story Magic')">
-                        <img src="{{ asset('assets/images/gallery/gallery-art-circle-kids.jpg') }}" alt="Language & Story Magic - Advaita" loading="lazy">
-                        <span class="pre-exp-badge">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> Story Magic
-                        </span>
-                        <button type="button" class="pre-exp-zoom-btn" aria-label="Zoom Photo">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                        </button>
-                    </div>
-                    <div class="pre-exp-body">
-                        <h3 class="pre-exp-title">Language &amp; Story Magic</h3>
-                        <p class="pre-exp-desc">
-                            Jolly Phonics, Picture Talk circles, storytelling hand puppets, rhyme theatrette, and confidence-building Show-and-Tell sessions where every little voice is celebrated.
-                        </p>
-                        <div class="pre-exp-tags">
-                            <span class="exp-tag-pill">Picture Talk</span>
-                            <span class="exp-tag-pill">Show &amp; Tell</span>
-                            <span class="exp-tag-pill">Puppet Stories</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 7: Music, Dance & Movement -->
-                <div class="pre-exp-card theme-coral">
-                    <div class="pre-exp-thumb" onclick="openPreModal('{{ asset('assets/images/gallery/dance.jpg') }}', 'Music, Dance & Movement')">
-                        <img src="{{ asset('assets/images/gallery/dance.jpg') }}" alt="Music, Dance & Movement - Advaita" loading="lazy">
-                        <span class="pre-exp-badge">
-                            <i class="fa-solid fa-music"></i> Dance &amp; Movement
-                        </span>
-                        <button type="button" class="pre-exp-zoom-btn" aria-label="Zoom Photo">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                        </button>
-                    </div>
-                    <div class="pre-exp-body">
-                        <h3 class="pre-exp-title">Music, Dance &amp; Movement</h3>
-                        <p class="pre-exp-desc">
-                            For rhythm and gross motor skills. Free rhythmic dancing, Orff percussion instruments, action songs, and guided physical agility games that build body coordination.
-                        </p>
-                        <div class="pre-exp-tags">
-                            <span class="exp-tag-pill">Gross Motor</span>
-                            <span class="exp-tag-pill">Rhythm Play</span>
-                            <span class="exp-tag-pill">Creative Dance</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 8: Value & Life Skills -->
-                <div class="pre-exp-card theme-gold">
-                    <div class="pre-exp-thumb" onclick="openPreModal('{{ asset('assets/images/gallery/gallery-parachute-activity.jpg') }}', 'Value & Life Skills')">
-                        <img src="{{ asset('assets/images/gallery/gallery-parachute-activity.jpg') }}" alt="Value & Life Skills - Advaita Pre-Primary" loading="lazy">
-                        <span class="pre-exp-badge">
-                            <i class="fa-solid fa-heart"></i> Values &amp; Life Skills
-                        </span>
-                        <button type="button" class="pre-exp-zoom-btn" aria-label="Zoom Photo">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                        </button>
-                    </div>
-                    <div class="pre-exp-body">
-                        <h3 class="pre-exp-title">Value &amp; Life Skills</h3>
-                        <p class="pre-exp-desc">
-                            Sharing, Gratitude, and Good Manners. Guided daily peer circles where children practice shoe rack tidying, snack time gratitude, gentle words, and caring friendships.
-                        </p>
-                        <div class="pre-exp-tags">
-                            <span class="exp-tag-pill">Sharing &amp; Care</span>
-                            <span class="exp-tag-pill">Gratitude</span>
-                            <span class="exp-tag-pill">Good Manners</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 9: Screen-Free Smart Learning -->
-                <div class="pre-exp-card theme-indigo">
-                    <div class="pre-exp-thumb" onclick="openPreModal('{{ asset('assets/images/fac-smart-class.jpg') }}', 'Screen-Free Smart Learning')">
-                        <img src="{{ asset('assets/images/fac-smart-class.jpg') }}" alt="Screen-Free Smart Learning - Advaita" loading="lazy">
-                        <span class="pre-exp-badge">
-                            <i class="fa-solid fa-tv"></i> Guided Smart Tech
-                        </span>
-                        <button type="button" class="pre-exp-zoom-btn" aria-label="Zoom Photo">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                        </button>
-                    </div>
-                    <div class="pre-exp-body">
-                        <h3 class="pre-exp-title">Screen-Free Smart Learning</h3>
-                        <p class="pre-exp-desc">
-                            Interactive smart panels with limited, teacher-guided use. We preserve healthy eyes with short audio-visual phonics sessions while prioritizing physical, touch-based instruments.
-                        </p>
-                        <div class="pre-exp-tags">
-                            <span class="exp-tag-pill">Interactive Panels</span>
-                            <span class="exp-tag-pill">Guided Sessions</span>
-                            <span class="exp-tag-pill">Eye Safe</span>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </section>
 
@@ -822,18 +631,18 @@
              ========================================================================= -->
         <section class="acad-section" id="facilities-gallery">
             <div class="section-header-pill text-center mx-auto">
-                <span class="pill-badge"><i class="fa-solid fa-camera"></i> Infrastructure Highlights</span>
-                <h2 class="pill-title">Classrooms, Play Lawns &amp; <span class="pill-title-highlight">Activity Spaces</span></h2>
+                <span class="pill-badge"><i class="fa-solid fa-camera"></i> {{ $content['facilities_badge'] }}</span>
+                <h2 class="pill-title">{{ $content['facilities_title'] }} <span class="pill-title-highlight">{{ $content['facilities_highlight'] }}</span></h2>
                 <p class="pill-subtitle mx-auto">
-                    Every square foot is thoughtfully child-proofed, colorfully curated, and equipped with safe learning instruments to inspire creativity.
+                    {{ $content['facilities_desc'] }}
                 </p>
             </div>
 
             <div class="pre-gallery-grid">
                 <!-- Item 1: Crawl Tunnels & Soft Gym -->
                 <div class="pre-gallery-card">
-                    <div class="pre-gallery-thumb" onclick="openPreModal('{{ asset('assets/images/gallery/gallery-crawl-tunnel-kids.jpg') }}', 'Indoor Crawl Tunnels & Soft Play')">
-                        <img src="{{ asset('assets/images/gallery/gallery-crawl-tunnel-kids.jpg') }}" alt="Indoor Crawl Tunnels and Soft Play" loading="lazy">
+                    <div class="pre-gallery-thumb" onclick="openPreModal('{{ asset($content['fac_img_1']) }}', 'Indoor Crawl Tunnels & Soft Play')">
+                        <img src="{{ asset($content['fac_img_1']) }}" alt="Indoor Crawl Tunnels and Soft Play" loading="lazy">
                         <div class="pre-gallery-overlay">
                             <span class="pre-tag">Motor Skills</span>
                             <h4>Crawl Tunnels &amp; Soft Gym</h4>
@@ -845,8 +654,8 @@
 
                 <!-- Item 2: Creative Art & Origami Studio -->
                 <div class="pre-gallery-card">
-                    <div class="pre-gallery-thumb" onclick="openPreModal('{{ asset('assets/images/gallery/gallery-art-studio-origami-planes.jpg') }}', 'Creative Expression & Origami Studio')">
-                        <img src="{{ asset('assets/images/gallery/gallery-art-studio-origami-planes.jpg') }}" alt="Creative Art and Origami Studio at Advaita" loading="lazy">
+                    <div class="pre-gallery-thumb" onclick="openPreModal('{{ asset($content['fac_img_2']) }}', 'Creative Expression & Origami Studio')">
+                        <img src="{{ asset($content['fac_img_2']) }}" alt="Creative Art and Origami Studio at Advaita" loading="lazy">
                         <div class="pre-gallery-overlay">
                             <span class="pre-tag">Creativity</span>
                             <h4>Origami &amp; Art Studio</h4>
@@ -858,8 +667,8 @@
 
                 <!-- Item 3: Hula Hoop & Gymnastics -->
                 <div class="pre-gallery-card">
-                    <div class="pre-gallery-thumb" onclick="openPreModal('{{ asset('assets/images/gallery/gallery-hula-hoop-kid.jpg') }}', 'Gymnastics & Balance Play')">
-                        <img src="{{ asset('assets/images/gallery/gallery-hula-hoop-kid.jpg') }}" alt="Toddler Gymnastics and Balance Play" loading="lazy">
+                    <div class="pre-gallery-thumb" onclick="openPreModal('{{ asset($content['fac_img_3']) }}', 'Gymnastics & Balance Play')">
+                        <img src="{{ asset($content['fac_img_3']) }}" alt="Toddler Gymnastics and Balance Play" loading="lazy">
                         <div class="pre-gallery-overlay">
                             <span class="pre-tag">Agility</span>
                             <h4>Hula Hoop &amp; Gymnastics</h4>
@@ -874,28 +683,34 @@
         <!-- =========================================================================
              7. ADMISSION ENQUIRY CTA HELPLINE BANNER
              ========================================================================= -->
+        @php
+            $preEmail = $site['email_primary'] ?? 'admissions.advaita@gmail.com';
+            $prePhone = $site['phone_primary'] ?? '+91 9689898973';
+            $prePhoneTel = preg_replace('/[^0-9+]/', '', $prePhone);
+            $preWa = preg_replace('/[^0-9]/', '', $site['whatsapp_number'] ?? '919689898973');
+        @endphp
         <div class="pre-helpline-card">
             <div class="pre-helpline-left">
-                <span class="pre-helpline-eyebrow">ADMISSIONS OPEN FOR SESSION 2027–28</span>
+                <span class="pre-helpline-eyebrow">{{ $content['cta_eyebrow'] }}</span>
                 <h2 class="pre-helpline-title">
-                    Give Your Child the <span class="highlight-orange">Best Start in Life.</span>
+                    {{ $content['cta_headline'] }} <span class="highlight-orange">{{ $content['cta_highlight'] }}</span>
                 </h2>
                 <p class="pre-helpline-desc">
-                    Admissions are now open for Play Group, Nursery, LKG, and UKG for the upcoming academic session. Limited seats per batch to preserve our 1:35 educator ratio.
+                    {{ $content['cta_subtext'] }}
                 </p>
 
                 <div class="pre-helpline-meta-list">
                     <div class="pre-meta-row">
                         <i class="fa-solid fa-envelope"></i>
-                        <span>Admissions Desk: <a href="mailto:principal.advaita2019@gmail.com" class="text-white text-decoration-none"><strong>principal.advaita2019@gmail.com</strong></a></span>
+                        <span>Admissions Desk: <a href="mailto:{{ $preEmail }}" class="text-white text-decoration-none"><strong>{{ $preEmail }}</strong></a></span>
                     </div>
                     <div class="pre-meta-row">
                         <i class="fa-solid fa-phone"></i>
-                        <span>Campus Helpline: <a href="tel:+919689898973" class="text-white text-decoration-none"><strong>+91 9689898973</strong></a></span>
+                        <span>Campus Helpline: <a href="tel:{{ $prePhoneTel }}" class="text-white text-decoration-none"><strong>{{ $prePhone }}</strong></a></span>
                     </div>
                     <div class="pre-meta-row">
                         <i class="fa-solid fa-clock"></i>
-                        <span>Campus Visiting Hours: <strong>Monday – Saturday (8:00 AM – 3:00 PM)</strong></span>
+                        <span>Campus Visiting Hours: <strong>{{ $content['cta_hours'] }}</strong></span>
                     </div>
                 </div>
             </div>
@@ -905,13 +720,13 @@
                     <i class="fa-solid fa-file-pen"></i>
                     <span>Register Online Now</span>
                 </a>
-                <a href="https://wa.me/919689898973?text=Hello%20Advaita%20School,%20I%20am%20inquiring%20about%20Pre-Primary%20Admissions." target="_blank" rel="noopener noreferrer" class="btn-pre-cta-wa" title="WhatsApp Enquiry">
+                <a href="https://wa.me/{{ $preWa }}?text=Hello%20Advaita%20School,%20I%20am%20inquiring%20about%20Pre-Primary%20Admissions." target="_blank" rel="noopener noreferrer" class="btn-pre-cta-wa" title="WhatsApp Enquiry">
                     <i class="fa-brands fa-whatsapp"></i>
                     <span>Chat on WhatsApp</span>
                 </a>
-                <a href="tel:+919689898973" class="btn-pre-cta-call" title="Call the School">
+                <a href="tel:{{ $prePhoneTel }}" class="btn-pre-cta-call" title="Call the School">
                     <i class="fa-solid fa-phone"></i>
-                    <span>Call: +91 9689898973</span>
+                    <span>Call: {{ $prePhone }}</span>
                 </a>
             </div>
         </div>

@@ -244,19 +244,127 @@ class PageContentController extends Controller
             'fields' => [
                 'pre_hero_badge' => ['label' => 'Hero Eyebrow Badge', 'type' => 'text', 'default' => 'PRE-PRIMARY WING (PLAY GROUP · NURSERY · LKG · UKG)'],
                 'pre_hero_title' => ['label' => 'Hero Heading Line 1', 'type' => 'text', 'default' => 'Nurturing Curiosity in their'],
-                'pre_hero_highlight' => ['label' => 'Hero Highlight Line 2', 'type' => 'text', 'default' => 'Most Wonder-Filled Years.'],
+                'pre_hero_highlight' => ['label' => 'Hero Highlight Line 2', 'type' => 'text', 'default' => 'Wonder-Filled Years.'],
                 'pre_hero_subtitle' => ['label' => 'Hero Subtitle Paragraph', 'type' => 'textarea', 'default' => 'A joyful, play-based early childhood environment blending Montessori methods, sensory learning, and creative discovery.'],
+                'pre_hero_image' => ['label' => 'Hero Background Collage Image', 'type' => 'image', 'default' => 'assets/images/gallery/pre-primary-hero-collage.jpg'],
+
+                // Panchakosha Vikas Section
+                'pre_panchakosha_badge' => ['label' => 'Panchakosha Badge Text', 'type' => 'text', 'default' => 'NEP 2020 & NCF-FS COMPLIANT · AGES 3–6 YEARS'],
+                'pre_panchakosha_title' => ['label' => 'Panchakosha Main Heading', 'type' => 'text', 'default' => 'Aligned with NEP 2020 & NCF-FS for Holistic Development'],
+                'pre_panchakosha_highlight' => ['label' => 'Panchakosha Highlight Line', 'type' => 'text', 'default' => '— Focusing on Panchakosha Vikas for children 3–6 years.'],
+                'pre_panchakosha_desc' => ['label' => 'Panchakosha Description', 'type' => 'textarea', 'default' => 'Rooted in the National Curriculum Framework for Foundational Stage (NCF-FS), our joyful early-years pedagogy nurtures all five layers of human potential through experiential play, loving care, and active sensory immersion.'],
+
+                'pre_kosha_1_title' => ['label' => 'Kosha 1 Title', 'type' => 'text', 'default' => 'Annamaya Kosha'],
+                'pre_kosha_1_desc' => ['label' => 'Kosha 1 Subtitle', 'type' => 'text', 'default' => 'Physical Health & Nutrition'],
+                'pre_kosha_1_image' => ['label' => 'Kosha 1 Image', 'type' => 'image', 'default' => 'assets/images/panchakosha/annamaya.png'],
+
+                'pre_kosha_2_title' => ['label' => 'Kosha 2 Title', 'type' => 'text', 'default' => 'Pranamaya Kosha'],
+                'pre_kosha_2_desc' => ['label' => 'Kosha 2 Subtitle', 'type' => 'text', 'default' => 'Breath, Vitality & Gross Motor'],
+                'pre_kosha_2_image' => ['label' => 'Kosha 2 Image', 'type' => 'image', 'default' => 'assets/images/panchakosha/pranamaya.png'],
+
+                'pre_kosha_3_title' => ['label' => 'Kosha 3 Title', 'type' => 'text', 'default' => 'Manomaya Kosha'],
+                'pre_kosha_3_desc' => ['label' => 'Kosha 3 Subtitle', 'type' => 'text', 'default' => 'Emotional Warmth & Peer Care'],
+                'pre_kosha_3_image' => ['label' => 'Kosha 3 Image', 'type' => 'image', 'default' => 'assets/images/panchakosha/manomaya.png'],
+
+                'pre_kosha_4_title' => ['label' => 'Kosha 4 Title', 'type' => 'text', 'default' => 'Vijnanamaya Kosha'],
+                'pre_kosha_4_desc' => ['label' => 'Kosha 4 Subtitle', 'type' => 'text', 'default' => 'Curiosity, Phonics & FLN Logic'],
+                'pre_kosha_4_image' => ['label' => 'Kosha 4 Image', 'type' => 'image', 'default' => 'assets/images/panchakosha/vijnanamaya.png'],
+
+                'pre_kosha_5_title' => ['label' => 'Kosha 5 Title', 'type' => 'text', 'default' => 'Anandamaya Kosha'],
+                'pre_kosha_5_desc' => ['label' => 'Kosha 5 Subtitle', 'type' => 'text', 'default' => 'Pure Joy, Wonder & Creativity'],
+                'pre_kosha_5_image' => ['label' => 'Kosha 5 Image', 'type' => 'image', 'default' => 'assets/images/panchakosha/anandamaya.png'],
+
+                // 3 Institutional Pillars
+                'pre_pillar_1_title' => ['label' => 'Pillar 1 Title', 'type' => 'text', 'default' => 'Safety First'],
+                'pre_pillar_1_image' => ['label' => 'Pillar 1 Image', 'type' => 'image', 'default' => 'assets/images/fac-transport.jpg'],
+                'pre_pillar_2_title' => ['label' => 'Pillar 2 Title', 'type' => 'text', 'default' => 'Health & Hygiene'],
+                'pre_pillar_2_image' => ['label' => 'Pillar 2 Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-splash-pool-fun.jpg'],
+                'pre_pillar_3_title' => ['label' => 'Pillar 3 Title', 'type' => 'text', 'default' => 'CBSE & NEP 2020 Ready'],
+                'pre_pillar_3_image' => ['label' => 'Pillar 3 Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-foundation-achievers.jpg'],
+
+                // Facilities Gallery Section
+                'pre_facilities_badge' => ['label' => 'Facilities Section Badge', 'type' => 'text', 'default' => 'Infrastructure Highlights'],
+                'pre_facilities_title' => ['label' => 'Facilities Heading Prefix', 'type' => 'text', 'default' => 'Classrooms, Play Lawns &'],
+                'pre_facilities_highlight' => ['label' => 'Facilities Heading Highlight', 'type' => 'text', 'default' => 'Activity Spaces'],
+                'pre_facilities_desc' => ['label' => 'Facilities Description', 'type' => 'textarea', 'default' => 'Every square foot is thoughtfully child-proofed, colorfully curated, and equipped with safe learning instruments to inspire creativity.'],
+                'pre_fac_img_1' => ['label' => 'Facility Card 1 Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-crawl-tunnel-kids.jpg'],
+                'pre_fac_img_2' => ['label' => 'Facility Card 2 Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-art-studio-origami-planes.jpg'],
+                'pre_fac_img_3' => ['label' => 'Facility Card 3 Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-hula-hoop-kid.jpg'],
+
+                // Early Childhood Journeys / Experiences Section (9 Cards)
+                'pre_exp_badge' => ['label' => 'Journeys Section Badge', 'type' => 'text', 'default' => 'Colorful Early Childhood Journeys'],
+                'pre_exp_title' => ['label' => 'Journeys Heading Prefix', 'type' => 'text', 'default' => 'Every Day A'],
+                'pre_exp_highlight' => ['label' => 'Journeys Heading Highlight', 'type' => 'text', 'default' => 'Joyful Adventure'],
+                'pre_exp_subtitle' => ['label' => 'Journeys Subtitle', 'type' => 'textarea', 'default' => 'Live moments from our classrooms, labs, lawns, and play zones — each capturing child-centered, screen-balanced experiential joy.'],
+
+                'pre_exp_1_image' => ['label' => 'Journey Card 1 Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-parachute-lawn-building.jpg'],
+                'pre_exp_1_badge' => ['label' => 'Journey Card 1 Badge', 'type' => 'text', 'default' => 'Nature & Empathy'],
+                'pre_exp_1_title' => ['label' => 'Journey Card 1 Title', 'type' => 'text', 'default' => 'Mini Pet Corner & Organic Gardening Patch'],
+                'pre_exp_1_desc' => ['label' => 'Journey Card 1 Description', 'type' => 'textarea', 'default' => 'Designed for empathy and nature connect. Toddlers nurture potted botanicals, water micro-greens, interact with gentle mini-pets, and form an early love for Mother Earth.'],
+                'pre_exp_1_tags' => ['label' => 'Journey Card 1 Tags (comma-separated)', 'type' => 'text', 'default' => 'Empathy Connect, Green Patch, Nature Loving'],
+
+                'pre_exp_2_image' => ['label' => 'Journey Card 2 Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-classroom-learning.jpg'],
+                'pre_exp_2_badge' => ['label' => 'Journey Card 2 Badge', 'type' => 'text', 'default' => 'Phonics & Reading'],
+                'pre_exp_2_title' => ['label' => 'Journey Card 2 Title', 'type' => 'text', 'default' => 'Phonics & Language Lab / Reading Nook'],
+                'pre_exp_2_desc' => ['label' => 'Journey Card 2 Description', 'type' => 'textarea', 'default' => 'Jolly Phonics based early reading programme. Multi-sensory sound blending, large picture books, tactile letter tracing, and cozy storytelling floor nests.'],
+                'pre_exp_2_tags' => ['label' => 'Journey Card 2 Tags (comma-separated)', 'type' => 'text', 'default' => 'Jolly Phonics, Reading Nook, Sound Blending'],
+
+                'pre_exp_3_image' => ['label' => 'Journey Card 3 Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-splash-pool-kids-play.jpg'],
+                'pre_exp_3_badge' => ['label' => 'Journey Card 3 Badge', 'type' => 'text', 'default' => 'Water & Sand Zone'],
+                'pre_exp_3_title' => ['label' => 'Journey Card 3 Title', 'type' => 'text', 'default' => 'Sensory Sand Pit & Water Play Zone'],
+                'pre_exp_3_desc' => ['label' => 'Journey Card 3 Description', 'type' => 'textarea', 'default' => 'Safe, shallow splash pool for summer water drills, kinetic sand pits, and pouring channels that build tactile brain pathways under certified lady supervision.'],
+                'pre_exp_3_tags' => ['label' => 'Journey Card 3 Tags (comma-separated)', 'type' => 'text', 'default' => 'Splash Pool, Sand Sculpting, Sensory Touch'],
+
+                'pre_exp_4_image' => ['label' => 'Journey Card 4 Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-painted-hands-girl.jpg'],
+                'pre_exp_4_badge' => ['label' => 'Journey Card 4 Badge', 'type' => 'text', 'default' => 'Sensory & Hands-On'],
+                'pre_exp_4_title' => ['label' => 'Journey Card 4 Title', 'type' => 'text', 'default' => 'Sensory & Hands-On Play'],
+                'pre_exp_4_desc' => ['label' => 'Journey Card 4 Description', 'type' => 'textarea', 'default' => 'Montessori sensorial cylinders, textured fabrics, safe non-toxic finger colors, and therapeutic clay sculpting that build fine-motor agility and neural connections.'],
+                'pre_exp_4_tags' => ['label' => 'Journey Card 4 Tags (comma-separated)', 'type' => 'text', 'default' => 'Montessori Blocks, Clay Modeling, Tactile Art'],
+
+                'pre_exp_5_image' => ['label' => 'Journey Card 5 Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-math-science-lab.jpg'],
+                'pre_exp_5_badge' => ['label' => 'Journey Card 5 Badge', 'type' => 'text', 'default' => 'Early STEAM'],
+                'pre_exp_5_title' => ['label' => 'Journey Card 5 Title', 'type' => 'text', 'default' => 'Early STEAM & Puzzle Play'],
+                'pre_exp_5_desc' => ['label' => 'Journey Card 5 Description', 'type' => 'textarea', 'default' => 'Age-appropriate STEM kits, giant building blocks, gear sets, spatial geometry sorting, and cognitive brain puzzles that spark early logic and mathematical curiosity.'],
+                'pre_exp_5_tags' => ['label' => 'Journey Card 5 Tags (comma-separated)', 'type' => 'text', 'default' => 'STEM Kits, Brain Puzzles, Spatial Logic'],
+
+                'pre_exp_6_image' => ['label' => 'Journey Card 6 Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-art-circle-kids.jpg'],
+                'pre_exp_6_badge' => ['label' => 'Journey Card 6 Badge', 'type' => 'text', 'default' => 'Story Magic'],
+                'pre_exp_6_title' => ['label' => 'Journey Card 6 Title', 'type' => 'text', 'default' => 'Language & Story Magic'],
+                'pre_exp_6_desc' => ['label' => 'Journey Card 6 Description', 'type' => 'textarea', 'default' => 'Jolly Phonics, Picture Talk circles, storytelling hand puppets, rhyme theatrette, and confidence-building Show-and-Tell sessions where every little voice is celebrated.'],
+                'pre_exp_6_tags' => ['label' => 'Journey Card 6 Tags (comma-separated)', 'type' => 'text', 'default' => 'Picture Talk, Show & Tell, Puppet Stories'],
+
+                'pre_exp_7_image' => ['label' => 'Journey Card 7 Image', 'type' => 'image', 'default' => 'assets/images/gallery/dance.jpg'],
+                'pre_exp_7_badge' => ['label' => 'Journey Card 7 Badge', 'type' => 'text', 'default' => 'Dance & Movement'],
+                'pre_exp_7_title' => ['label' => 'Journey Card 7 Title', 'type' => 'text', 'default' => 'Music, Dance & Movement'],
+                'pre_exp_7_desc' => ['label' => 'Journey Card 7 Description', 'type' => 'textarea', 'default' => 'For rhythm and gross motor skills. Free rhythmic dancing, Orff percussion instruments, action songs, and guided physical agility games that build body coordination.'],
+                'pre_exp_7_tags' => ['label' => 'Journey Card 7 Tags (comma-separated)', 'type' => 'text', 'default' => 'Gross Motor, Rhythm Play, Creative Dance'],
+
+                'pre_exp_8_image' => ['label' => 'Journey Card 8 Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-parachute-activity.jpg'],
+                'pre_exp_8_badge' => ['label' => 'Journey Card 8 Badge', 'type' => 'text', 'default' => 'Values & Life Skills'],
+                'pre_exp_8_title' => ['label' => 'Journey Card 8 Title', 'type' => 'text', 'default' => 'Value & Life Skills'],
+                'pre_exp_8_desc' => ['label' => 'Journey Card 8 Description', 'type' => 'textarea', 'default' => 'Sharing, Gratitude, and Good Manners. Guided daily peer circles where children practice shoe rack tidying, snack time gratitude, gentle words, and caring friendships.'],
+                'pre_exp_8_tags' => ['label' => 'Journey Card 8 Tags (comma-separated)', 'type' => 'text', 'default' => 'Sharing & Care, Gratitude, Good Manners'],
+
+                'pre_exp_9_image' => ['label' => 'Journey Card 9 Image', 'type' => 'image', 'default' => 'assets/images/fac-smart-class.jpg'],
+                'pre_exp_9_badge' => ['label' => 'Journey Card 9 Badge', 'type' => 'text', 'default' => 'Guided Smart Tech'],
+                'pre_exp_9_title' => ['label' => 'Journey Card 9 Title', 'type' => 'text', 'default' => 'Screen-Free Smart Learning'],
+                'pre_exp_9_desc' => ['label' => 'Journey Card 9 Description', 'type' => 'textarea', 'default' => 'Interactive smart panels with limited, teacher-guided use. We preserve healthy eyes with short audio-visual phonics sessions while prioritizing physical, touch-based instruments.'],
+                'pre_exp_9_tags' => ['label' => 'Journey Card 9 Tags (comma-separated)', 'type' => 'text', 'default' => 'Interactive Panels, Guided Sessions, Eye Safe'],
+
+                // Bottom Helpline CTA
+                'pre_cta_eyebrow' => ['label' => 'CTA Eyebrow Badge', 'type' => 'text', 'default' => 'ADMISSIONS OPEN FOR SESSION 2027–28'],
+                'pre_cta_headline' => ['label' => 'CTA Headline Prefix', 'type' => 'text', 'default' => 'Give Your Child the'],
+                'pre_cta_highlight' => ['label' => 'CTA Headline Highlight', 'type' => 'text', 'default' => 'Best Start in Life.'],
+                'pre_cta_subtext' => ['label' => 'CTA Subtext', 'type' => 'textarea', 'default' => 'Admissions are now open for Play Group, Nursery, LKG, and UKG for the upcoming academic session. Limited seats per batch to preserve our 1:35 educator ratio.'],
+                'pre_cta_hours' => ['label' => 'Campus Visiting Hours', 'type' => 'text', 'default' => 'Monday – Saturday (8:00 AM – 3:00 PM)'],
+
+                // Legacy / Hidden New Building Fields
                 'pre_new_building_badge' => ['label' => 'Upcoming Building Badge', 'type' => 'text', 'default' => 'COMING SOON · SESSION 2026'],
                 'pre_new_building_title' => ['label' => 'Upcoming Building Title', 'type' => 'text', 'default' => 'Our State-of-the-Art New Pre-Primary Wing'],
                 'pre_new_building_desc' => ['label' => 'Upcoming Building Details', 'type' => 'textarea', 'default' => 'Designed specifically for early learners with air-conditioned thematic classrooms, splash pool, indoor sensory play stations, and child-safe infrastructure.'],
                 'pre_new_building_status' => ['label' => 'New Building Construction Status', 'type' => 'text', 'default' => 'Under Construction · Opening for Next Academic Session'],
                 'pre_play_facilities_desc' => ['label' => 'Indoor & Outdoor Play Description', 'type' => 'textarea', 'default' => 'Spacious outdoor lawn playgrounds, splash pool, ball pool, crawl tunnels, and soft play areas engineered for safe motor skill development.'],
                 'pre_safety_hygiene_desc' => ['label' => 'Child Safety & Hygiene Statement', 'type' => 'textarea', 'default' => 'Round-the-clock CCTV surveillance, child-safe rounded furniture, sanitized play equipment, and dedicated female caretakers for compassionate supervision.'],
-                'pre_cta_headline' => ['label' => 'Admission CTA Headline', 'type' => 'text', 'default' => 'Give Your Child the Best Start in Life.'],
-                'pre_cta_subtext' => ['label' => 'Admission CTA Subtext', 'type' => 'textarea', 'default' => 'Admissions are now open for Play Group, Nursery, LKG, and UKG for the upcoming session.'],
-
-                // Imagery
-                'pre_hero_image' => ['label' => 'Hero Early Childhood Image', 'type' => 'image', 'default' => 'assets/images/gallery/pre-primary-hero-collage.jpg'],
                 'pre_building_image' => ['label' => 'Upcoming Building Showcase Image', 'type' => 'image', 'default' => 'assets/images/gallery/campus-building.png'],
                 'pre_play_image' => ['label' => 'Play Area & Splash Pool Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-splash-pool-kids-play.jpg'],
                 'pre_classroom_image' => ['label' => 'Thematic Classroom Image', 'type' => 'image', 'default' => 'assets/images/gallery/gallery-art-circle-kids.jpg'],

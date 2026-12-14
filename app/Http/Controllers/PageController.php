@@ -435,29 +435,108 @@ class PageController extends Controller
         $content = [
             'hero_badge' => Setting::get('pre_hero_badge', 'FOUNDATIONAL STAGE · PRE-PRIMARY WING (PLAY GROUP · NURSERY · LKG · UKG)'),
             'hero_title' => Setting::get('pre_hero_title', 'Nurturing Curiosity in their'),
-            'hero_highlight' => Setting::get('pre_hero_highlight', 'Most Wonder-Filled Years.'),
+            'hero_highlight' => Setting::get('pre_hero_highlight', 'Wonder-Filled Years.'),
             'hero_subtitle' => Setting::get('pre_hero_subtitle', 'A joyful, play-based early childhood environment blending Montessori methods, sensory learning, and creative discovery.'),
+            'hero_image' => Setting::get('pre_hero_image', 'assets/images/gallery/pre-primary-hero-collage.jpg'),
 
-            // Upcoming New Building & Facilities
+            // Panchakosha Vikas Section
+            'panchakosha_badge' => Setting::get('pre_panchakosha_badge', 'NEP 2020 & NCF-FS COMPLIANT · AGES 3–6 YEARS'),
+            'panchakosha_title' => Setting::get('pre_panchakosha_title', 'Aligned with NEP 2020 & NCF-FS for Holistic Development'),
+            'panchakosha_highlight' => Setting::get('pre_panchakosha_highlight', '— Focusing on Panchakosha Vikas for children 3–6 years.'),
+            'panchakosha_desc' => Setting::get('pre_panchakosha_desc', 'Rooted in the National Curriculum Framework for Foundational Stage (NCF-FS), our joyful early-years pedagogy nurtures all five layers of human potential through experiential play, loving care, and active sensory immersion.'),
+
+            'kosha_1_title' => Setting::get('pre_kosha_1_title', 'Annamaya Kosha'),
+            'kosha_1_desc' => Setting::get('pre_kosha_1_desc', 'Physical Health & Nutrition'),
+            'kosha_1_image' => Setting::get('pre_kosha_1_image', 'assets/images/panchakosha/annamaya.png'),
+
+            'kosha_2_title' => Setting::get('pre_kosha_2_title', 'Pranamaya Kosha'),
+            'kosha_2_desc' => Setting::get('pre_kosha_2_desc', 'Breath, Vitality & Gross Motor'),
+            'kosha_2_image' => Setting::get('pre_kosha_2_image', 'assets/images/panchakosha/pranamaya.png'),
+
+            'kosha_3_title' => Setting::get('pre_kosha_3_title', 'Manomaya Kosha'),
+            'kosha_3_desc' => Setting::get('pre_kosha_3_desc', 'Emotional Warmth & Peer Care'),
+            'kosha_3_image' => Setting::get('pre_kosha_3_image', 'assets/images/panchakosha/manomaya.png'),
+
+            'kosha_4_title' => Setting::get('pre_kosha_4_title', 'Vijnanamaya Kosha'),
+            'kosha_4_desc' => Setting::get('pre_kosha_4_desc', 'Curiosity, Phonics & FLN Logic'),
+            'kosha_4_image' => Setting::get('pre_kosha_4_image', 'assets/images/panchakosha/vijnanamaya.png'),
+
+            'kosha_5_title' => Setting::get('pre_kosha_5_title', 'Anandamaya Kosha'),
+            'kosha_5_desc' => Setting::get('pre_kosha_5_desc', 'Pure Joy, Wonder & Creativity'),
+            'kosha_5_image' => Setting::get('pre_kosha_5_image', 'assets/images/panchakosha/anandamaya.png'),
+
+            // 3 Institutional Pillars
+            'pillar_1_title' => Setting::get('pre_pillar_1_title', 'Safety First'),
+            'pillar_1_image' => Setting::get('pre_pillar_1_image', 'assets/images/fac-transport.jpg'),
+            'pillar_2_title' => Setting::get('pre_pillar_2_title', 'Health & Hygiene'),
+            'pillar_2_image' => Setting::get('pre_pillar_2_image', 'assets/images/gallery/gallery-splash-pool-fun.jpg'),
+            'pillar_3_title' => Setting::get('pre_pillar_3_title', 'CBSE & NEP 2020 Ready'),
+            'pillar_3_image' => Setting::get('pre_pillar_3_image', 'assets/images/gallery/gallery-foundation-achievers.jpg'),
+
+            // Facilities Gallery
+            'facilities_badge' => Setting::get('pre_facilities_badge', 'Infrastructure Highlights'),
+            'facilities_title' => Setting::get('pre_facilities_title', 'Classrooms, Play Lawns &'),
+            'facilities_highlight' => Setting::get('pre_facilities_highlight', 'Activity Spaces'),
+            'facilities_desc' => Setting::get('pre_facilities_desc', 'Every square foot is thoughtfully child-proofed, colorfully curated, and equipped with safe learning instruments to inspire creativity.'),
+            'fac_img_1' => Setting::get('pre_fac_img_1', 'assets/images/gallery/gallery-crawl-tunnel-kids.jpg'),
+            'fac_img_2' => Setting::get('pre_fac_img_2', 'assets/images/gallery/gallery-art-studio-origami-planes.jpg'),
+            'fac_img_3' => Setting::get('pre_fac_img_3', 'assets/images/gallery/gallery-hula-hoop-kid.jpg'),
+
+            // Early Childhood Journeys / Experiences Section Header
+            'exp_badge' => Setting::get('pre_exp_badge', 'Colorful Early Childhood Journeys'),
+            'exp_title' => Setting::get('pre_exp_title', 'Every Day A'),
+            'exp_highlight' => Setting::get('pre_exp_highlight', 'Joyful Adventure'),
+            'exp_subtitle' => Setting::get('pre_exp_subtitle', 'Live moments from our classrooms, labs, lawns, and play zones — each capturing child-centered, screen-balanced experiential joy.'),
+
+            // CTA Helpline
+            'cta_eyebrow' => Setting::get('pre_cta_eyebrow', 'ADMISSIONS OPEN FOR SESSION 2027–28'),
+            'cta_headline' => Setting::get('pre_cta_headline', 'Give Your Child the'),
+            'cta_highlight' => Setting::get('pre_cta_highlight', 'Best Start in Life.'),
+            'cta_subtext' => Setting::get('pre_cta_subtext', 'Admissions are now open for Play Group, Nursery, LKG, and UKG for the upcoming academic session. Limited seats per batch to preserve our 1:35 educator ratio.'),
+            'cta_hours' => Setting::get('pre_cta_hours', 'Monday – Saturday (8:00 AM – 3:00 PM)'),
+
+            // Upcoming New Building & Facilities (legacy / hidden)
             'new_building_badge' => Setting::get('pre_new_building_badge', 'COMING SOON · SESSION 2026'),
             'new_building_title' => Setting::get('pre_new_building_title', 'Our State-of-the-Art New Pre-Primary Wing'),
             'new_building_desc' => Setting::get('pre_new_building_desc', 'Designed specifically for early learners with air-conditioned thematic classrooms, splash pool, indoor sensory play stations, and child-safe infrastructure.'),
             'new_building_status' => Setting::get('pre_new_building_status', 'Under Construction · Opening for Next Academic Session'),
             'play_facilities_desc' => Setting::get('pre_play_facilities_desc', 'Spacious outdoor lawn playgrounds, splash pool, ball pool, crawl tunnels, and soft play areas engineered for safe motor skill development.'),
             'safety_hygiene_desc' => Setting::get('pre_safety_hygiene_desc', 'Round-the-clock CCTV surveillance, child-safe rounded furniture, sanitized play equipment, and dedicated female caretakers for compassionate supervision.'),
-            'cta_headline' => Setting::get('pre_cta_headline', 'Give Your Child the Best Start in Life.'),
-            'cta_subtext' => Setting::get('pre_cta_subtext', 'Admissions are now open for Play Group, Nursery, LKG, and UKG for the upcoming session.'),
-
-            // Imagery
-            'hero_image' => Setting::get('pre_hero_image', 'assets/images/gallery/pre-primary-hero-collage.jpg'),
             'building_image' => Setting::get('pre_building_image', 'assets/images/gallery/campus-building.png'),
             'play_image' => Setting::get('pre_play_image', 'assets/images/gallery/gallery-splash-pool-kids-play.jpg'),
             'classroom_image' => Setting::get('pre_classroom_image', 'assets/images/gallery/gallery-art-circle-kids.jpg'),
         ];
 
+        $experienceDefaults = [
+            1 => ['theme' => 'theme-green', 'icon' => 'fa-solid fa-seedling', 'image' => 'assets/images/gallery/gallery-parachute-lawn-building.jpg', 'badge' => 'Nature & Empathy', 'title' => 'Mini Pet Corner & Organic Gardening Patch', 'desc' => 'Designed for empathy and nature connect. Toddlers nurture potted botanicals, water micro-greens, interact with gentle mini-pets, and form an early love for Mother Earth.', 'tags' => 'Empathy Connect, Green Patch, Nature Loving'],
+            2 => ['theme' => 'theme-blue', 'icon' => 'fa-solid fa-book-open-reader', 'image' => 'assets/images/gallery/gallery-classroom-learning.jpg', 'badge' => 'Phonics & Reading', 'title' => 'Phonics & Language Lab / Reading Nook', 'desc' => 'Jolly Phonics based early reading programme. Multi-sensory sound blending, large picture books, tactile letter tracing, and cozy storytelling floor nests.', 'tags' => 'Jolly Phonics, Reading Nook, Sound Blending'],
+            3 => ['theme' => 'theme-aqua', 'icon' => 'fa-solid fa-water', 'image' => 'assets/images/gallery/gallery-splash-pool-kids-play.jpg', 'badge' => 'Water & Sand Zone', 'title' => 'Sensory Sand Pit & Water Play Zone', 'desc' => 'Safe, shallow splash pool for summer water drills, kinetic sand pits, and pouring channels that build tactile brain pathways under certified lady supervision.', 'tags' => 'Splash Pool, Sand Sculpting, Sensory Touch'],
+            4 => ['theme' => 'theme-orange', 'icon' => 'fa-solid fa-shapes', 'image' => 'assets/images/gallery/gallery-painted-hands-girl.jpg', 'badge' => 'Sensory & Hands-On', 'title' => 'Sensory & Hands-On Play', 'desc' => 'Montessori sensorial cylinders, textured fabrics, safe non-toxic finger colors, and therapeutic clay sculpting that build fine-motor agility and neural connections.', 'tags' => 'Montessori Blocks, Clay Modeling, Tactile Art'],
+            5 => ['theme' => 'theme-purple', 'icon' => 'fa-solid fa-puzzle-piece', 'image' => 'assets/images/gallery/gallery-math-science-lab.jpg', 'badge' => 'Early STEAM', 'title' => 'Early STEAM & Puzzle Play', 'desc' => 'Age-appropriate STEM kits, giant building blocks, gear sets, spatial geometry sorting, and cognitive brain puzzles that spark early logic and mathematical curiosity.', 'tags' => 'STEM Kits, Brain Puzzles, Spatial Logic'],
+            6 => ['theme' => 'theme-pink', 'icon' => 'fa-solid fa-wand-magic-sparkles', 'image' => 'assets/images/gallery/gallery-art-circle-kids.jpg', 'badge' => 'Story Magic', 'title' => 'Language & Story Magic', 'desc' => 'Jolly Phonics, Picture Talk circles, storytelling hand puppets, rhyme theatrette, and confidence-building Show-and-Tell sessions where every little voice is celebrated.', 'tags' => 'Picture Talk, Show & Tell, Puppet Stories'],
+            7 => ['theme' => 'theme-coral', 'icon' => 'fa-solid fa-music', 'image' => 'assets/images/gallery/dance.jpg', 'badge' => 'Dance & Movement', 'title' => 'Music, Dance & Movement', 'desc' => 'For rhythm and gross motor skills. Free rhythmic dancing, Orff percussion instruments, action songs, and guided physical agility games that build body coordination.', 'tags' => 'Gross Motor, Rhythm Play, Creative Dance'],
+            8 => ['theme' => 'theme-gold', 'icon' => 'fa-solid fa-heart', 'image' => 'assets/images/gallery/gallery-parachute-activity.jpg', 'badge' => 'Values & Life Skills', 'title' => 'Value & Life Skills', 'desc' => 'Sharing, Gratitude, and Good Manners. Guided daily peer circles where children practice shoe rack tidying, snack time gratitude, gentle words, and caring friendships.', 'tags' => 'Sharing & Care, Gratitude, Good Manners'],
+            9 => ['theme' => 'theme-indigo', 'icon' => 'fa-solid fa-tv', 'image' => 'assets/images/fac-smart-class.jpg', 'badge' => 'Guided Smart Tech', 'title' => 'Screen-Free Smart Learning', 'desc' => 'Interactive smart panels with limited, teacher-guided use. We preserve healthy eyes with short audio-visual phonics sessions while prioritizing physical, touch-based instruments.', 'tags' => 'Interactive Panels, Guided Sessions, Eye Safe'],
+        ];
+
+        $experienceCards = [];
+        foreach ($experienceDefaults as $idx => $def) {
+            $rawTags = (string) Setting::get("pre_exp_{$idx}_tags", $def['tags']);
+            $experienceCards[] = [
+                'theme' => $def['theme'],
+                'icon' => $def['icon'],
+                'image' => Setting::get("pre_exp_{$idx}_image", $def['image']),
+                'badge' => Setting::get("pre_exp_{$idx}_badge", $def['badge']),
+                'title' => Setting::get("pre_exp_{$idx}_title", $def['title']),
+                'desc' => Setting::get("pre_exp_{$idx}_desc", $def['desc']),
+                'tags' => array_values(array_filter(array_map('trim', explode(',', $rawTags)))),
+            ];
+        }
+
+        $site = Setting::siteSummary();
         $programmes = AcademicProgramme::active()->byStage('pre_primary')->get();
 
-        return view('pages.academics.pre-primary', compact('seo', 'content', 'programmes'));
+        return view('pages.academics.pre-primary', compact('seo', 'content', 'experienceCards', 'programmes', 'site'));
     }
 
     public function primary(): View
