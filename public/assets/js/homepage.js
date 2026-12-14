@@ -50,62 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --------------------------------------------------------------------------
-    // 2. Simple Image Lightbox Modal for Gallery & Campus Cards
+    // 2. Simple Image Lightbox Modal disabled globally (enabled only on Gallery page)
     // --------------------------------------------------------------------------
-    const galleryItems = document.querySelectorAll('.parshv-gallery-item, .parshv-fac-card');
-    
-    // Create modal container dynamically
-    const modal = document.createElement('div');
-    modal.className = 'parshv-lightbox-modal';
-    modal.innerHTML = `
-        <div class="parshv-lightbox-overlay"></div>
-        <div class="parshv-lightbox-content">
-            <button type="button" class="parshv-lightbox-close" aria-label="Close lightbox">&times;</button>
-            <img src="" alt="Enlarged Campus View" class="parshv-lightbox-img">
-            <div class="parshv-lightbox-caption"></div>
-        </div>
-    `;
-    document.body.appendChild(modal);
-
-    const lightboxImg = modal.querySelector('.parshv-lightbox-img');
-    const lightboxCaption = modal.querySelector('.parshv-lightbox-caption');
-    const lightboxClose = modal.querySelector('.parshv-lightbox-close');
-    const lightboxOverlay = modal.querySelector('.parshv-lightbox-overlay');
-
-    function openLightbox(src, title) {
-        lightboxImg.src = src;
-        lightboxCaption.innerText = title || 'Advaita School of Excellence';
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-        setTimeout(() => {
-            lightboxImg.src = '';
-        }, 300);
-    }
-
-    galleryItems.forEach(item => {
-        item.addEventListener('click', () => {
-            const img = item.querySelector('img');
-            const titleEl = item.querySelector('.parshv-gallery-caption-title, .parshv-fac-title');
-            if (img) {
-                const title = titleEl ? titleEl.innerText : img.alt;
-                openLightbox(img.src, title);
-            }
-        });
-    });
-
-    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-    if (lightboxOverlay) lightboxOverlay.addEventListener('click', closeLightbox);
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            closeLightbox();
-        }
-    });
 
     // --------------------------------------------------------------------------
     // 3. Advaita FAQ Accordion Interactive Toggle

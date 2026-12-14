@@ -42,14 +42,6 @@
                 </svg>
             </div>
 
-            <!-- Floating Script Tag at Top Right -->
-            <div class="admission-hero-script-tag" aria-hidden="true">
-                <span class="script-title">{{ $content['hero_script'] ?? 'More Than A School' }}</span>
-                <svg class="script-underline" viewBox="0 0 120 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 12C38 3 84 4 116 14" stroke="#083B7A" stroke-width="3" stroke-linecap="round"/>
-                </svg>
-            </div>
-
             <!-- Left Content Panel -->
             <div class="admission-hero-left-panel">
                 <div class="admission-hero-content-inner">

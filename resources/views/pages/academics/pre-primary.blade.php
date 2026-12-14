@@ -601,14 +601,11 @@
             <div class="pre-exp-gallery-grid">
                 @foreach($experienceCards as $card)
                     <div class="pre-exp-card {{ $card['theme'] }}">
-                        <div class="pre-exp-thumb" onclick="openPreModal('{{ asset($card['image']) }}', @js($card['title']))">
+                        <div class="pre-exp-thumb">
                             <img src="{{ asset($card['image']) }}" alt="{{ $card['title'] }} - Advaita" loading="lazy">
                             <span class="pre-exp-badge">
                                 <i class="{{ $card['icon'] }}"></i> {{ $card['badge'] }}
                             </span>
-                            <button type="button" class="pre-exp-zoom-btn" aria-label="Zoom Photo">
-                                <i class="fa-solid fa-magnifying-glass-plus"></i>
-                            </button>
                         </div>
                         <div class="pre-exp-body">
                             <h3 class="pre-exp-title">{{ $card['title'] }}</h3>
@@ -641,39 +638,36 @@
             <div class="pre-gallery-grid">
                 <!-- Item 1: Crawl Tunnels & Soft Gym -->
                 <div class="pre-gallery-card">
-                    <div class="pre-gallery-thumb" onclick="openPreModal('{{ asset($content['fac_img_1']) }}', 'Indoor Crawl Tunnels & Soft Play')">
+                    <div class="pre-gallery-thumb">
                         <img src="{{ asset($content['fac_img_1']) }}" alt="Indoor Crawl Tunnels and Soft Play" loading="lazy">
                         <div class="pre-gallery-overlay">
                             <span class="pre-tag">Motor Skills</span>
                             <h4>Crawl Tunnels &amp; Soft Gym</h4>
                             <p>Padded obstacles and colorful crawl tunnels for coordination and agility.</p>
-                            <i class="fa-solid fa-magnifying-glass-plus zoom-icon" aria-hidden="true"></i>
                         </div>
                     </div>
                 </div>
 
                 <!-- Item 2: Creative Art & Origami Studio -->
                 <div class="pre-gallery-card">
-                    <div class="pre-gallery-thumb" onclick="openPreModal('{{ asset($content['fac_img_2']) }}', 'Creative Expression & Origami Studio')">
+                    <div class="pre-gallery-thumb">
                         <img src="{{ asset($content['fac_img_2']) }}" alt="Creative Art and Origami Studio at Advaita" loading="lazy">
                         <div class="pre-gallery-overlay">
                             <span class="pre-tag">Creativity</span>
                             <h4>Origami &amp; Art Studio</h4>
                             <p>Paper crafts, colorful folding planes, and collage activities to unleash imagination.</p>
-                            <i class="fa-solid fa-magnifying-glass-plus zoom-icon" aria-hidden="true"></i>
                         </div>
                     </div>
                 </div>
 
                 <!-- Item 3: Hula Hoop & Gymnastics -->
                 <div class="pre-gallery-card">
-                    <div class="pre-gallery-thumb" onclick="openPreModal('{{ asset($content['fac_img_3']) }}', 'Gymnastics & Balance Play')">
+                    <div class="pre-gallery-thumb">
                         <img src="{{ asset($content['fac_img_3']) }}" alt="Toddler Gymnastics and Balance Play" loading="lazy">
                         <div class="pre-gallery-overlay">
                             <span class="pre-tag">Agility</span>
                             <h4>Hula Hoop &amp; Gymnastics</h4>
                             <p>Guided movement drills to develop body balance, rhythm, and confidence.</p>
-                            <i class="fa-solid fa-magnifying-glass-plus zoom-icon" aria-hidden="true"></i>
                         </div>
                     </div>
                 </div>
@@ -734,37 +728,4 @@
     </div><!-- /.acad-container -->
 
 </main>
-
-<!-- Lightbox Modal for Gallery Image Preview -->
-<div class="results-modal-backdrop" id="preModal" onclick="closePreModal(event)">
-    <div class="results-modal-content">
-        <button type="button" class="results-modal-close" onclick="closePreModal(event)" aria-label="Close Preview">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-        <img src="{{ asset('assets/images/gallery/gallery-splash-pool-kids-play.jpg') }}" alt="Pre-Primary Facility Preview" class="results-modal-img" id="modalPreImg">
-    </div>
-</div>
-
-<script>
-function openPreModal(imgSrc, title) {
-    var modal = document.getElementById('preModal');
-    var modalImg = document.getElementById('modalPreImg');
-    if (modal && modalImg) {
-        modalImg.src = imgSrc;
-        if (title) modalImg.alt = title;
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-    }
-}
-
-function closePreModal(e) {
-    if (e.target.classList.contains('results-modal-backdrop') || e.target.closest('.results-modal-close')) {
-        var modal = document.getElementById('preModal');
-        if (modal) {
-            modal.classList.remove('open');
-            document.body.style.overflow = '';
-        }
-    }
-}
-</script>
 @endsection

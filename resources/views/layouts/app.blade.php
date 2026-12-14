@@ -153,7 +153,7 @@
     <!-- Scripts -->
     <script src="{{ asset('assets/js/header.js') }}"></script>
     <script src="{{ asset('assets/js/slider.js') }}"></script>
-    <script src="{{ asset('assets/js/homepage.js') }}"></script>
+    <script src="{{ asset('assets/js/homepage.js') }}?v={{ file_exists(public_path('assets/js/homepage.js')) ? filemtime(public_path('assets/js/homepage.js')) : '1.0' }}"></script>
     <script src="{{ asset('assets/js/footer.js') }}?v={{ file_exists(public_path('assets/js/footer.js')) ? filemtime(public_path('assets/js/footer.js')) : '1.0' }}"></script>
     <script>
         setTimeout(function() {

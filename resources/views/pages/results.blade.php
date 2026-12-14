@@ -262,7 +262,7 @@
                         <div class="result-student-row">
                             <div class="result-avatar-box">
                                 @if($res->photo)
-                                    <img src="{{ $res->photo_url }}" alt="{{ $res->student_name }}" class="result-avatar-img" onclick="openResultsModal('{{ $res->photo_url }}', '{{ $res->student_name }} - {{ $res->title }}')">
+                                    <img src="{{ $res->photo_url }}" alt="{{ $res->student_name }}" class="result-avatar-img">
                                 @else
                                     <div class="result-avatar-placeholder">
                                         <i class="fa-solid fa-user-graduate"></i>
@@ -399,7 +399,7 @@
                 <div class="results-posters-container">
                     <div class="results-posters-pair" id="postersGrid">
                         <!-- Left Poster: Toppers Om Dhoot 98.40% -->
-                        <div class="results-poster-frame" onclick="openResultsModal('{{ asset($content['poster_toppers'] ?? 'assets/images/results-poster-toppers.jpg') }}', 'CBSE Class 10th District Toppers 2025-26 - Om Dhoot 98.40%')">
+                        <div class="results-poster-frame">
                             <img src="{{ asset($content['poster_toppers'] ?? 'assets/images/results-poster-toppers.jpg') }}" alt="Advaita School CBSE Results 2025-26 - District Toppers Om Dhoot 98.40%">
                             <div class="poster-overlay-hint">
                                 <i class="fa-solid fa-magnifying-glass-plus"></i>
@@ -408,7 +408,7 @@
                         </div>
 
                         <!-- Right Poster: Class 10th Board Result Above 90% -->
-                        <div class="results-poster-frame" onclick="openResultsModal('{{ asset($content['poster_achievers'] ?? 'assets/images/results-poster-achievers.jpg') }}', 'CBSE Class 10th Board Result Above 90% Achievers')">
+                        <div class="results-poster-frame">
                             <img src="{{ asset($content['poster_achievers'] ?? 'assets/images/results-poster-achievers.jpg') }}" alt="Advaita School CBSE Results 2025-26 - Class 10th Board Result Above 90%">
                             <div class="poster-overlay-hint">
                                 <i class="fa-solid fa-magnifying-glass-plus"></i>
@@ -494,26 +494,9 @@
 var activeCategory = '{{ $selectedCategory ?? "all" }}';
 var activeYear = '{{ $selectedYear ?? "all" }}';
 
-function openResultsModal(imgSrc, title) {
-    var modal = document.getElementById('resultsModal');
-    var modalImg = document.getElementById('modalResultImg');
-    if (modal && modalImg) {
-        modalImg.src = imgSrc || 'assets/images/results-posters-full.jpg';
-        if (title) modalImg.alt = title;
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-    }
-}
+function openResultsModal() {}
 
-function closeResultsModal(e) {
-    if (e.target.classList.contains('results-modal-backdrop') || e.target.closest('.results-modal-close')) {
-        var modal = document.getElementById('resultsModal');
-        if (modal) {
-            modal.classList.remove('open');
-            document.body.style.overflow = '';
-        }
-    }
-}
+function closeResultsModal() {}
 
 function filterCategory(cat) {
     activeCategory = cat;
