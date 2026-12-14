@@ -101,6 +101,161 @@
 .pre-primary-hero .admission-btn-visit {
     background: rgba(255, 255, 255, 0.94) !important;
 }
+
+/* Redesigned Panchakosha Vikas Cards (Static Illustrated Layout) */
+.pre-panchakosha-banner {
+    position: relative;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF7 100%) !important;
+    border: 1.5px solid #FED7AA !important;
+    border-radius: 26px !important;
+    padding: 40px 30px 36px !important;
+    overflow: hidden;
+    box-shadow: 0 14px 40px rgba(8, 59, 122, 0.06) !important;
+}
+.panchakosha-subtext-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 820px;
+    margin: 0 auto 28px;
+}
+.panchakosha-burst {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    color: #F37021;
+}
+.panchakosha-subtext-wrap .panchakosha-subtext {
+    margin: 0 !important;
+}
+.panchakosha-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+}
+.kosha-photo-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 2px solid var(--kosha-border, #E2E8F0);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.kosha-photo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+}
+.kosha-photo-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: #F1F5F9;
+}
+.kosha-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    transition: transform 0.3s ease;
+}
+.kosha-photo-card:hover .kosha-photo-wrap img {
+    transform: scale(1.05);
+}
+.kosha-icon-badge {
+    position: relative;
+    z-index: 2;
+    width: 50px;
+    height: 50px;
+    margin: -25px auto 8px;
+    border-radius: 50%;
+    background: var(--kosha-accent, #F37021);
+    color: #FFFFFF;
+    border: 4px solid #FFFFFF;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+.kosha-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 10px 18px;
+    background: var(--kosha-bg, #FFFFFF);
+}
+.kosha-card-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--kosha-accent, #083B7A);
+    margin: 0 0 4px;
+    line-height: 1.25;
+}
+.kosha-card-desc {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #334155;
+    margin: 0;
+    line-height: 1.35;
+}
+.kosha-theme-red {
+    --kosha-border: #FDA4AF;
+    --kosha-accent: #E11D48;
+    --kosha-bg: linear-gradient(180deg, #FFFFFF 0%, #FFF1F2 100%);
+}
+.kosha-theme-orange {
+    --kosha-border: #FDBA74;
+    --kosha-accent: #F37021;
+    --kosha-bg: linear-gradient(180deg, #FFFFFF 0%, #FFF7ED 100%);
+}
+.kosha-theme-gold {
+    --kosha-border: #FDE047;
+    --kosha-accent: #D97706;
+    --kosha-bg: linear-gradient(180deg, #FFFFFF 0%, #FEFCE8 100%);
+}
+.kosha-theme-green {
+    --kosha-border: #86EFAC;
+    --kosha-accent: #16A34A;
+    --kosha-bg: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
+}
+.kosha-theme-purple {
+    --kosha-border: #D8B4FE;
+    --kosha-accent: #9333EA;
+    --kosha-bg: linear-gradient(180deg, #FFFFFF 0%, #FAF5FF 100%);
+}
+@media (max-width: 1100px) {
+    .panchakosha-cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 640px) {
+    .pre-panchakosha-banner {
+        padding: 28px 16px 24px !important;
+    }
+    .panchakosha-burst {
+        display: none;
+    }
+    .panchakosha-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .kosha-photo-card:last-child {
+        grid-column: 1 / -1;
+        max-width: 240px;
+        margin: 0 auto;
+        width: 100%;
+    }
+}
 </style>
 @endsection
 
@@ -246,32 +401,84 @@
                     <span class="panchakosha-highlight">— Focusing on Panchakosha Vikas for children 3–6 years.</span>
                 </h2>
 
-                <p class="panchakosha-subtext">
-                    Rooted in the National Curriculum Framework for Foundational Stage (NCF-FS), our joyful early-years pedagogy nurtures all five layers of human potential through experiential play, loving care, and active sensory immersion.
-                </p>
+                <div class="panchakosha-subtext-wrap">
+                    <svg class="panchakosha-burst" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                        <path d="M28 18L10 10M27 24L8 24M29 30L14 36" stroke="#F37021" stroke-width="3.2" stroke-linecap="round"/>
+                    </svg>
+                    <p class="panchakosha-subtext">
+                        Rooted in the National Curriculum Framework for Foundational Stage (NCF-FS), our joyful early-years pedagogy nurtures all five layers of human potential through experiential play, loving care, and active sensory immersion.
+                    </p>
+                    <svg class="panchakosha-burst" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                        <path d="M12 18L30 10M13 24L32 24M11 30L26 36" stroke="#F37021" stroke-width="3.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
 
-                <!-- 5 Koshas Colorful Interactive Ribbon -->
-                <div class="panchakosha-ribbon-grid">
-                    <div class="kosha-pill kosha-red">
-                        <span class="kosha-name">Annamaya Kosha</span>
-                        <span class="kosha-desc">Physical Health &amp; Nutrition</span>
-                    </div>
-                    <div class="kosha-pill kosha-orange">
-                        <span class="kosha-name">Pranamaya Kosha</span>
-                        <span class="kosha-desc">Breath, Vitality &amp; Gross Motor</span>
-                    </div>
-                    <div class="kosha-pill kosha-gold">
-                        <span class="kosha-name">Manomaya Kosha</span>
-                        <span class="kosha-desc">Emotional Warmth &amp; Peer Care</span>
-                    </div>
-                    <div class="kosha-pill kosha-green">
-                        <span class="kosha-name">Vijnanamaya Kosha</span>
-                        <span class="kosha-desc">Curiosity, Phonics &amp; FLN Logic</span>
-                    </div>
-                    <div class="kosha-pill kosha-purple">
-                        <span class="kosha-name">Anandamaya Kosha</span>
-                        <span class="kosha-desc">Pure Joy, Wonder &amp; Creativity</span>
-                    </div>
+                <!-- 5 Koshas Illustrated Photo Cards (Static Design) -->
+                <div class="panchakosha-cards-grid">
+                    <article class="kosha-photo-card kosha-theme-red">
+                        <div class="kosha-photo-wrap">
+                            <img src="{{ asset('assets/images/panchakosha/annamaya.png') }}" alt="Annamaya Kosha - Physical Health & Nutrition" loading="lazy">
+                        </div>
+                        <div class="kosha-card-body">
+                            <div class="kosha-icon-badge" aria-hidden="true">
+                                <i class="fa-solid fa-apple-whole"></i>
+                            </div>
+                            <h3 class="kosha-card-title">Annamaya Kosha</h3>
+                            <p class="kosha-card-desc">Physical Health &amp; Nutrition</p>
+                        </div>
+                    </article>
+
+                    <article class="kosha-photo-card kosha-theme-orange">
+                        <div class="kosha-photo-wrap">
+                            <img src="{{ asset('assets/images/panchakosha/pranamaya.png') }}" alt="Pranamaya Kosha - Breath, Vitality & Gross Motor" loading="lazy">
+                        </div>
+                        <div class="kosha-card-body">
+                            <div class="kosha-icon-badge" aria-hidden="true">
+                                <i class="fa-solid fa-person-running"></i>
+                            </div>
+                            <h3 class="kosha-card-title">Pranamaya Kosha</h3>
+                            <p class="kosha-card-desc">Breath, Vitality &amp; Gross Motor</p>
+                        </div>
+                    </article>
+
+                    <article class="kosha-photo-card kosha-theme-gold">
+                        <div class="kosha-photo-wrap">
+                            <img src="{{ asset('assets/images/panchakosha/manomaya.png') }}" alt="Manomaya Kosha - Emotional Warmth & Peer Care" loading="lazy">
+                        </div>
+                        <div class="kosha-card-body">
+                            <div class="kosha-icon-badge" aria-hidden="true">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+                            <h3 class="kosha-card-title">Manomaya Kosha</h3>
+                            <p class="kosha-card-desc">Emotional Warmth &amp; Peer Care</p>
+                        </div>
+                    </article>
+
+                    <article class="kosha-photo-card kosha-theme-green">
+                        <div class="kosha-photo-wrap">
+                            <img src="{{ asset('assets/images/panchakosha/vijnanamaya.png') }}" alt="Vijnanamaya Kosha - Curiosity, Phonics & FLN Logic" loading="lazy">
+                        </div>
+                        <div class="kosha-card-body">
+                            <div class="kosha-icon-badge" aria-hidden="true">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <h3 class="kosha-card-title">Vijnanamaya Kosha</h3>
+                            <p class="kosha-card-desc">Curiosity, Phonics &amp; FLN Logic</p>
+                        </div>
+                    </article>
+
+                    <article class="kosha-photo-card kosha-theme-purple">
+                        <div class="kosha-photo-wrap">
+                            <img src="{{ asset('assets/images/panchakosha/anandamaya.png') }}" alt="Anandamaya Kosha - Pure Joy, Wonder & Creativity" loading="lazy">
+                        </div>
+                        <div class="kosha-card-body">
+                            <div class="kosha-icon-badge" aria-hidden="true">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <h3 class="kosha-card-title">Anandamaya Kosha</h3>
+                            <p class="kosha-card-desc">Pure Joy, Wonder &amp; Creativity</p>
+                        </div>
+                    </article>
                 </div>
             </div>
 
