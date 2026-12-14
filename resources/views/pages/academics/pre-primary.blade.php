@@ -11,15 +11,9 @@
          ========================================================================= -->
     <section class="admission-hero-section pre-primary-hero">
         <div class="admission-hero-canvas">
-            <!-- Hero Early Years Visual -->
+            <!-- Hero Early Years Visual (Static Background Image) -->
             <div class="admission-hero-bg-visual" aria-hidden="true">
-                @php
-                    $preHeroImg = $content['hero_image'] ?? '';
-                    if ($preHeroImg === '' || str_contains($preHeroImg, 'gallery-painted-hands-girl.jpg')) {
-                        $preHeroImg = 'assets/images/gallery/pre-primary-hero-collage.jpg';
-                    }
-                @endphp
-                <img src="{{ asset($preHeroImg) }}" alt="Pre-Primary Kids at Advaita School of Excellence" class="admission-hero-bg-img" width="1024" height="512">
+                <img src="{{ asset('assets/images/gallery/pre-primary-hero-collage.jpg') }}" alt="Pre-Primary Kids at Advaita School of Excellence" class="admission-hero-bg-img" width="1024" height="512">
             </div>
 
             <!-- SVG Wave Overlay for Smooth Translucent Backdrop -->
