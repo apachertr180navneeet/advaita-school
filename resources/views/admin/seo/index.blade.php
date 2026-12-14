@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'SEO & Meta · ' . $currentPage['name'])
-@section('page_title', 'SEO Management')
+@section('page_title', 'SEO & Meta Management')
 
 @section('content')
 <style>
@@ -348,7 +348,7 @@
                 <div class="se-serp-avatar">A</div>
                 <div>
                     <div class="se-serp-name">Advaita School of Excellence</div>
-                    <div class="se-serp-url">{{ url($currentPage['url']) }}</div>
+                    <div class="se-serp-url" id="serpUrlPreview">{{ url($currentPage['url']) }}</div>
                 </div>
             </div>
             <h3 id="serpTitlePreview" class="se-serp-title">{{ $currentPage['title'] }}</h3>
@@ -367,6 +367,36 @@
             @csrf
             @method('PATCH')
             <input type="hidden" name="page_key" value="{{ $selectedKey }}">
+
+            <div class="se-field">
+                <div class="se-label-row">
+                    <label for="seoUrlInput" class="se-label">Page URL / Slug</label>
+                    @if($selectedKey === 'home')
+                        <span class="se-counter">Fixed</span>
+                    @endif
+                </div>
+                <div style="display: flex; align-items: stretch;">
+                    <span style="display: inline-flex; align-items: center; padding: 0 12px; background: #F1F5F9; border: 1px solid #CBD5E1; border-right: 0; border-radius: 9px 0 0 9px; font-size: 0.82rem; color: #475569; white-space: nowrap;">
+                        {{ rtrim(url('/'), '/') }}
+                    </span>
+                    <input type="text"
+                           name="url"
+                           id="seoUrlInput"
+                           value="{{ old('url', $currentPage['url']) }}"
+                           {{ $selectedKey === 'home' ? 'readonly' : '' }}
+                           maxlength="255"
+                           placeholder="/about-us"
+                           class="se-input"
+                           style="border-radius: 0 9px 9px 0; {{ $selectedKey === 'home' ? 'background: #F8FAFC; color: #64748B;' : '' }}"
+                           oninput="updateSerpPreview()">
+                </div>
+                <span class="se-hint">
+                    {{ $selectedKey === 'home' ? 'Homepage URL stays /.' : 'Use lowercase letters, numbers, hyphens (-), and slashes (/). Example: /our-story' }}
+                </span>
+                @error('url')
+                    <span class="se-error">{{ $message }}</span>
+                @enderror
+            </div>
 
             <div class="se-field">
                 <div class="se-label-row">
@@ -409,7 +439,7 @@
 
             <div class="se-field">
                 <div class="se-label-row">
-                    <label for="seoKeywordsInput" class="se-label">Keywords <span style="font-weight: 500; color: #64748B;">(comma separated)</span></label>
+                    <label for="seoKeywordsInput" class="se-label">Focus Keywords <span style="font-weight: 500; color: #64748B;">(comma separated)</span></label>
                 </div>
                 <textarea name="keywords"
                           id="seoKeywordsInput"
@@ -432,7 +462,7 @@
     </span>
     <button type="button"
             class="se-btn se-btn-ghost"
-            onclick="resetToDefault(@js($currentPage['default_title']), @js($currentPage['default_description']), @js($currentPage['default_keywords']))">
+            onclick="resetToDefault(@js($currentPage['default_title']), @js($currentPage['default_description']), @js($currentPage['default_keywords']), @js($currentPage['default_url'] ?? $currentPage['url']))">
         <i class="fa-solid fa-arrow-rotate-left"></i>
         <span>Restore Defaults</span>
     </button>
@@ -446,6 +476,7 @@
 function updateSerpPreview() {
     const titleInput = document.getElementById('seoTitleInput');
     const descInput = document.getElementById('seoDescInput');
+    const urlInput = document.getElementById('seoUrlInput');
     const titleLen = titleInput.value.length;
     const descLen = descInput.value.length;
 
@@ -459,17 +490,31 @@ function updateSerpPreview() {
 
     document.getElementById('serpTitlePreview').textContent = titleInput.value.trim() || 'No Title Provided';
     document.getElementById('serpDescPreview').textContent = descInput.value.trim() || 'No description provided for search engine snippets.';
+
+    const urlPreview = document.getElementById('serpUrlPreview');
+    if (urlPreview && urlInput) {
+        const base = @js(rtrim(url('/'), '/'));
+        let path = urlInput.value.trim() || '/';
+        if (!path.startsWith('/')) {
+            path = '/' + path;
+        }
+        urlPreview.textContent = base + path;
+    }
 }
 
-function resetToDefault(defTitle, defDesc, defKeywords) {
+function resetToDefault(defTitle, defDesc, defKeywords, defUrl) {
     AppSwal.confirm(
         'Restore Recommended SEO?',
-        'This will populate the recommended default meta title, description, and keywords for this page.',
+        'This will populate the recommended default URL, meta title, description, and keywords for this page.',
         'Yes, Restore Defaults',
         function() {
             document.getElementById('seoTitleInput').value = defTitle;
             document.getElementById('seoDescInput').value = defDesc;
             document.getElementById('seoKeywordsInput').value = defKeywords;
+            const urlInput = document.getElementById('seoUrlInput');
+            if (urlInput && !urlInput.readOnly && defUrl) {
+                urlInput.value = defUrl;
+            }
             updateSerpPreview();
             AppSwal.toast('success', 'Default SEO values restored!');
         },

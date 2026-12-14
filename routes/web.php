@@ -27,6 +27,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\RegistrationController;
+use App\Models\Setting;
 use App\Models\StaffMember;
 use Database\Seeders\CareerPageSeeder;
 use Illuminate\Support\Facades\Artisan;
@@ -753,4 +754,56 @@ Route::get('/projectphp/{page}', function (string $page) {
     }
 
     return redirect()->route('home', [], 301);
+});
+
+// Dynamic fallback route to resolve admin-customized page URLs from SEO Management
+Route::fallback(function () {
+    $requestedPath = '/'.trim(request()->path(), '/');
+    if ($requestedPath === '/') {
+        abort(404);
+    }
+
+    $handlers = [
+        'about_us' => [PageController::class, 'aboutUs'],
+        'vision_mission' => [PageController::class, 'visionMission'],
+        'chairmans_desk' => [PageController::class, 'chairmansDesk'],
+        'principals_desk' => [PageController::class, 'principalsDesk'],
+        'our_staff' => [PageController::class, 'ourStaff'],
+        'academics' => [PageController::class, 'academics'],
+        'pre_primary' => [PageController::class, 'prePrimary'],
+        'primary' => [PageController::class, 'primary'],
+        'secondary' => [PageController::class, 'secondary'],
+        'results' => [PageController::class, 'results'],
+        'fee_structure' => [PageController::class, 'feeStructure'],
+        'admission_info' => [PageController::class, 'admissionInfo'],
+        'admission_guidelines' => [PageController::class, 'admissionGuidelines'],
+        'online_registration' => [RegistrationController::class, 'create'],
+        'facilities' => [PageController::class, 'facilities'],
+        'gallery' => [PageController::class, 'gallery'],
+        'blog' => [PageController::class, 'blog'],
+        'contact' => [ContactController::class, 'index'],
+        'mandatory_disclosure' => [PageController::class, 'mandatoryDisclosure'],
+        'careers' => [CareerController::class, 'index'],
+    ];
+
+    try {
+        $customUrls = Setting::where('key', 'like', 'seo_%_url')
+            ->whereNotNull('value')
+            ->get(['key', 'value']);
+
+        foreach ($customUrls as $setting) {
+            if (strtolower(trim((string) $setting->value)) === strtolower($requestedPath)) {
+                $pageKey = preg_replace('/^seo_(.*)_url$/', '$1', (string) $setting->key);
+                if (isset($handlers[$pageKey])) {
+                    [$controller, $method] = $handlers[$pageKey];
+
+                    return app()->call([app($controller), $method]);
+                }
+            }
+        }
+    } catch (Throwable) {
+        // Fall through to 404 if DB is unavailable
+    }
+
+    abort(404);
 });

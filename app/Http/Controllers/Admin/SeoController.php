@@ -169,13 +169,17 @@ class SeoController extends Controller
             $customTitle = Setting::get("seo_{$key}_title");
             $customDesc = Setting::get("seo_{$key}_description");
             $customKeys = Setting::get("seo_{$key}_keywords");
+            $customUrl = $key === 'home' ? '/' : Setting::get("seo_{$key}_url");
+            $effectiveUrl = $customUrl ?: $info['url'];
 
             $pages[$key] = array_merge($info, [
                 'key' => $key,
+                'default_url' => $info['url'],
+                'url' => $effectiveUrl,
                 'title' => $customTitle ?: $info['default_title'],
                 'description' => $customDesc ?: $info['default_description'],
                 'keywords' => $customKeys ?: $info['default_keywords'],
-                'is_customized' => ! empty($customTitle) || ! empty($customDesc),
+                'is_customized' => ! empty($customTitle) || ! empty($customDesc) || (! empty($customUrl) && $customUrl !== $info['url']),
             ]);
         }
 
@@ -211,12 +215,36 @@ class SeoController extends Controller
 
         $validated = $request->validate([
             'page_key' => ['required', 'string'],
+            'url' => ['nullable', 'string', 'max:255'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string', 'max:1000'],
             'keywords' => ['nullable', 'string', 'max:1000'],
         ]);
 
         $key = $validated['page_key'];
+
+        if ($key !== 'home' && array_key_exists('url', $validated)) {
+            $defaultUrl = $this->pagesMap[$key]['url'] ?? '/';
+            $normalizedUrl = $this->normalizePageUrl((string) ($validated['url'] ?? ''), $defaultUrl);
+
+            foreach (['/admin', '/api', '/up', '/storage', '/seeder', '/run-', '/migrate'] as $reserved) {
+                if ($normalizedUrl === $reserved || str_starts_with($normalizedUrl, $reserved.'/')) {
+                    return redirect()
+                        ->back()
+                        ->withInput()
+                        ->withErrors(['url' => "The URL path '{$normalizedUrl}' is reserved and cannot be used."]);
+                }
+            }
+
+            if (! preg_match('#^/[a-z0-9\-/]*$#', $normalizedUrl)) {
+                return redirect()
+                    ->back()
+                    ->withInput()
+                    ->withErrors(['url' => 'URL can only contain lowercase letters, numbers, hyphens (-), and slashes (/).']);
+            }
+
+            Setting::set("seo_{$key}_url", $normalizedUrl === $defaultUrl ? null : $normalizedUrl);
+        }
 
         Setting::set("seo_{$key}_title", trim($validated['title']));
         Setting::set("seo_{$key}_description", trim($validated['description']));
@@ -234,5 +262,24 @@ class SeoController extends Controller
         return redirect()
             ->route('admin.seo.index', ['page' => $key])
             ->with('success', "SEO metadata for '{$pageName}' updated successfully!");
+    }
+
+    /**
+     * Normalize an admin-entered page URL path.
+     */
+    protected function normalizePageUrl(string $rawUrl, string $defaultUrl): string
+    {
+        $trimmed = trim($rawUrl);
+        if ($trimmed === '') {
+            return $defaultUrl;
+        }
+
+        $parsedPath = parse_url($trimmed, PHP_URL_PATH);
+        $path = is_string($parsedPath) ? $parsedPath : $trimmed;
+        $path = strtolower(trim($path));
+        $path = preg_replace('#/+#', '/', $path) ?? $path;
+        $path = '/'.trim($path, '/');
+
+        return $path === '/' ? $defaultUrl : $path;
     }
 }

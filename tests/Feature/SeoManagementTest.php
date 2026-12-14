@@ -31,6 +31,26 @@ class SeoManagementTest extends TestCase
         $response->assertRedirect(route('admin.login'));
     }
 
+    public function test_admin_can_customize_page_url_and_route_resolves(): void
+    {
+        $this->actingAs($this->admin)
+            ->patch(route('admin.seo.update'), [
+                'page_key' => 'about_us',
+                'url' => '/our-school-story',
+                'title' => 'Our School Story - Advaita',
+                'description' => 'Learn about Advaita School of Excellence.',
+                'keywords' => 'advaita story',
+            ])
+            ->assertRedirect(route('admin.seo.index', ['page' => 'about_us']));
+
+        $this->assertSame('/our-school-story', Setting::get('seo_about_us_url'));
+
+        $this->get('/our-school-story')
+            ->assertOk()
+            ->assertSee('http://localhost:8000/our-school-story', false)
+            ->assertSee('We Build Individuals');
+    }
+
     public function test_admin_can_view_seo_management_page(): void
     {
         $response = $this->actingAs($this->admin)->get(route('admin.seo.index'));
