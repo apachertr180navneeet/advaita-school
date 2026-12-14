@@ -2,11 +2,79 @@
 
 @section('title', "Online Registration 2027-28 - Advaita School of Excellence, Parbhani | Admission Form")
 
+@section('styles')
+<style>
+.registration-page-wrapper .admission-hero-section {
+    background: #082347 !important;
+    padding: 0 !important;
+}
+.registration-page-wrapper .admission-hero-canvas {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 440px !important;
+    height: auto !important;
+    background: #082347 !important;
+    overflow: hidden !important;
+}
+.registration-page-wrapper .admission-hero-bg-visual {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 1 !important;
+    display: block !important;
+    z-index: 1 !important;
+}
+.registration-page-wrapper .admission-hero-bg-visual::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(180deg, rgba(6, 26, 56, 0.62) 0%, rgba(6, 26, 56, 0.58) 50%, rgba(6, 26, 56, 0.72) 100%) !important;
+    z-index: 2 !important;
+}
+.registration-page-wrapper .admission-hero-bg-img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+}
+.registration-page-wrapper .admission-hero-wave-overlay,
+.registration-page-wrapper .admission-hero-script-tag {
+    display: none !important;
+}
+.registration-page-wrapper .admission-hero-left-panel {
+    position: relative !important;
+    z-index: 3 !important;
+    width: 100% !important;
+    max-width: 960px !important;
+    margin: 0 auto !important;
+    padding: 56px 20px !important;
+    text-align: center !important;
+    background: transparent !important;
+}
+.registration-page-wrapper .admission-hero-content-inner {
+    max-width: 820px !important;
+    margin: 0 auto !important;
+}
+.registration-page-wrapper .admission-hero-title {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35) !important;
+}
+.registration-page-wrapper .highlight-serif {
+    color: #FF9F5A !important;
+}
+</style>
+@endsection
+
 @section('content')
 <main id="main" class="main-content-wrapper registration-page-wrapper">
 
     <!-- =========================================================================
-         1. HERO SECTION: Breadcrumb + Title + Visual with 3 Students & Script Tag
+         1. HERO SECTION: Full-Bleed Visual with Centered Headline (Matches Pre-Primary)
          ========================================================================= -->
     <section class="admission-hero-section">
         <div class="admission-hero-canvas">
@@ -19,71 +87,12 @@
                 <img src="{{ $heroImgUrl }}" alt="Advaita Students" class="admission-hero-bg-img" width="1024" height="682">
             </div>
 
-            <!-- Full Width Wave Mask Overlay with ambient blue contour -->
-            <div class="admission-hero-wave-overlay" aria-hidden="true">
-                <svg viewBox="0 0 1440 480" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="regWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#0284C7"/>
-                            <stop offset="50%" stop-color="#38BDF8"/>
-                            <stop offset="100%" stop-color="#60A5FA"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Ambient soft blue aura at far left -->
-                    <path d="M0,60 C90,60 140,160 140,260 C140,360 85,430 0,450 Z" fill="#E8F4FE" opacity="0.85"/>
-                    <!-- Outer vibrant sky-blue contour wave -->
-                    <path d="M0,0 L615,0 C680,110 720,230 685,330 C655,410 590,455 535,480 L0,480 Z" fill="url(#regWaveGrad)" opacity="0.95"/>
-                    <!-- Mid soft blue contour wave -->
-                    <path d="M0,0 L600,0 C665,110 705,230 670,330 C640,410 575,455 520,480 L0,480 Z" fill="#BAE6FD"/>
-                    <!-- Main solid white wave panel covering left side completely -->
-                    <path d="M0,0 L585,0 C650,110 690,230 655,330 C625,410 560,455 505,480 L0,480 Z" fill="#FFFFFF"/>
-                </svg>
-            </div>
-
-            <!-- Floating Handwritten Script Tag at Top Right -->
-            <div class="admission-hero-script-tag" aria-hidden="true">
-                @php
-                    $rawScript = trim($content['hero_script_tag'] ?? "More\nThan A School");
-                    $scriptClean = preg_replace('/(?<!^)([A-Z][a-z])/', ' $1', $rawScript);
-                    if (str_contains($scriptClean, "\n")) {
-                        $scriptFormatted = nl2br(e($scriptClean));
-                    } elseif (str_contains($scriptClean, ' ')) {
-                        $parts = explode(' ', $scriptClean, 2);
-                        $scriptFormatted = e($parts[0]) . '<br>' . e($parts[1]);
-                    } else {
-                        $scriptFormatted = e($scriptClean);
-                    }
-                @endphp
-                <span class="script-title">{!! $scriptFormatted !!}</span>
-                <svg class="script-underline" viewBox="0 0 120 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 12C38 3 84 4 116 14" stroke="#083B7A" stroke-width="3" stroke-linecap="round"/>
-                </svg>
-            </div>
-
-            <!-- Left Content Panel -->
+            <!-- Centered Headline Panel -->
             <div class="admission-hero-left-panel">
                 <div class="admission-hero-content-inner">
-                    <!-- Breadcrumbs -->
-                    <nav class="admission-breadcrumb" aria-label="Breadcrumb">
-                        <a href="{{ route('home') }}">Home</a>
-                        <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <a href="{{ route('admission-info') }}">Admissions</a>
-                        <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
-                        <span class="active">Online Registration</span>
-                    </nav>
-
-                    <!-- Eyebrow -->
-                    <div class="admission-eyebrow">{{ $content['hero_badge'] ?? 'ADMISSIONS 2027–28' }}</div>
-
-                    <!-- Main Headline -->
                     <h1 class="admission-hero-title">
                         {{ $content['hero_title'] ?? 'Online' }} <span class="highlight-serif">{{ $content['hero_highlight'] ?? 'Registration' }}</span>
                     </h1>
-
-                    <!-- Description -->
-                    <p class="admission-hero-desc">
-                        {{ $content['hero_desc'] ?? 'Complete the form in a few simple steps — our admissions counselor will reach out to you within a working day.' }}
-                    </p>
                 </div>
             </div>
         </div>
