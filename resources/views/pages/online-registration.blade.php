@@ -68,15 +68,18 @@
     color: #FF9F5A !important;
 }
 .registration-page-wrapper .reg-hero-year {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 6px 22px;
-    border-radius: 999px;
+    display: block;
+    margin-top: 8px;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
     color: #FFFFFF;
-    font-size: 1.05rem;
+    font-family: inherit;
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
     font-weight: 800;
-    letter-spacing: 0.08em;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
 </style>
 @endsection
