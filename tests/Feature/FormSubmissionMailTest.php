@@ -20,6 +20,7 @@ class FormSubmissionMailTest extends TestCase
         config(['mail.to_address' => 'admissions.advaita@gmail.com']);
 
         $response = $this->post(route('admission-enquiry.store'), [
+            'form_source' => 'Quick Admission Enquiry Modal',
             'parent_name' => 'Suresh Kulkarni',
             'ward_name' => 'Ananya Kulkarni',
             'mobile_number' => '9876543210',
@@ -33,6 +34,8 @@ class FormSubmissionMailTest extends TestCase
         Mail::assertSent(FormSubmissionMail::class, function (FormSubmissionMail $mail): bool {
             return $mail->hasTo('admissions.advaita@gmail.com')
                 && $mail->formTitle === 'New Admission Enquiry'
+                && $mail->formSource === 'Quick Admission Enquiry Modal'
+                && ($mail->fields['Form Source'] ?? null) === 'Quick Admission Enquiry Modal'
                 && ($mail->fields['Child / Ward Name'] ?? null) === 'Ananya Kulkarni'
                 && ($mail->fields['Mobile Number'] ?? null) === '9876543210';
         });

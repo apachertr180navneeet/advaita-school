@@ -66,8 +66,9 @@ class ContactController extends Controller
 
         (new FormSubmissionMail(
             formTitle: 'New Contact Inquiry',
-            emailSubject: $inquiry->subject ? "Contact Inquiry: {$inquiry->subject}" : "New Contact Inquiry from {$inquiry->name}",
+            emailSubject: $inquiry->subject ? "[Contact Us Form] {$inquiry->subject}" : "[Contact Us Form] Inquiry from {$inquiry->name}",
             fields: [
+                'Form Source' => 'Contact Us Form',
                 'Name' => $inquiry->name,
                 'Email' => $inquiry->email,
                 'Phone' => $inquiry->phone,
@@ -76,6 +77,7 @@ class ContactController extends Controller
             ],
             replyToEmail: $inquiry->email,
             replyToName: $inquiry->name,
+            formSource: 'Contact Us Form',
         ))->sendToAdmissions();
 
         if ($request->ajax() || $request->wantsJson()) {

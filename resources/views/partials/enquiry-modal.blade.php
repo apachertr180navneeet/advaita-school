@@ -26,6 +26,7 @@
                 </div>
 
                 <input type="hidden" name="academic_year" value="{{ $academicYear ?? '2027-28' }}">
+                <input type="hidden" name="form_source" value="Quick Admission Enquiry Modal">
 
                 <div class="mb-14">
                     <label class="form-label font-bold text-navy fs-13 mb-4" for="modal_parent_name">

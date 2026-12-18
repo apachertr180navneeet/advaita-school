@@ -116,8 +116,9 @@ class RegistrationController extends Controller
 
         (new FormSubmissionMail(
             formTitle: 'New Online Student Registration',
-            emailSubject: "New Online Registration ({$applicationNo}): {$studentName}",
+            emailSubject: "[Online Registration Form] ({$applicationNo}) {$studentName}",
             fields: [
+                'Form Source' => 'Online Student Registration Form',
                 'Application No' => $applicationNo,
                 'Student Name' => $studentName,
                 'Applying Class' => $registration->applying_class,
@@ -142,6 +143,7 @@ class RegistrationController extends Controller
             replyToEmail: $registration->email,
             replyToName: $studentName,
             attachmentPaths: $attachmentPaths,
+            formSource: 'Online Student Registration Form',
         ))->sendToAdmissions();
 
         if ($request->ajax() || $request->wantsJson()) {

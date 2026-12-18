@@ -70,10 +70,13 @@ class AdmissionEnquiryController extends Controller
 
         $enquiry = AdmissionEnquiry::create($validated);
 
+        $formSource = trim((string) $request->input('form_source', '')) ?: 'Admission Enquiry Form';
+
         (new FormSubmissionMail(
             formTitle: 'New Admission Enquiry',
-            emailSubject: "New Admission Enquiry: {$enquiry->ward_name}",
+            emailSubject: "[{$formSource}] {$enquiry->ward_name}",
             fields: [
+                'Form Source' => $formSource,
                 'Parent / Guardian Name' => $enquiry->parent_name,
                 'Child / Ward Name' => $enquiry->ward_name,
                 'Mobile Number' => $enquiry->mobile_number,
@@ -82,6 +85,7 @@ class AdmissionEnquiryController extends Controller
                 'Notes' => $enquiry->notes,
                 'IP Address' => $enquiry->ip_address,
             ],
+            formSource: $formSource,
         ))->sendToAdmissions();
 
         $successMessage = "Thank you {$validated['parent_name']}! Your admission enquiry for {$validated['ward_name']} has been submitted successfully. Our counselor will contact you on {$validated['mobile_number']} within 24 hours.";

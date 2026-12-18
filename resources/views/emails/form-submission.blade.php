@@ -22,7 +22,7 @@
                                 <tr>
                                     <td>
                                         <span style="display:inline-block;padding:4px 10px;background-color:#1e3a8a;border:1px solid #3b82f6;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#dbeafe;margin-bottom:10px;">
-                                            Website Form Notification
+                                            {{ $formSource ?? $formTitle }}
                                         </span>
                                         <h1 style="margin:0;font-size:22px;line-height:1.3;font-weight:700;color:#ffffff;">
                                             {{ $formTitle }}
@@ -42,6 +42,7 @@
                             <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                                 <tr>
                                     <td style="font-size:12px;color:#475569;">
+                                        <strong style="color:#0f172a;">Form:</strong> {{ $formSource ?? $formTitle }}<br>
                                         <strong style="color:#0f172a;">Received:</strong> {{ $submittedAt }}
                                     </td>
                                     <td align="right">

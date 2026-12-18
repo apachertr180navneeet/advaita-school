@@ -31,8 +31,10 @@ class FormSubmissionMail extends Mailable
         public ?string $replyToName = null,
         public array $attachmentPaths = [],
         public ?string $submittedAt = null,
+        public ?string $formSource = null,
     ) {
         $this->submittedAt ??= now()->format('d M Y, h:i A');
+        $this->formSource ??= $this->formTitle;
     }
 
     /**
@@ -60,6 +62,7 @@ class FormSubmissionMail extends Mailable
             view: 'emails.form-submission',
             with: [
                 'formTitle' => $this->formTitle,
+                'formSource' => $this->formSource,
                 'fields' => $this->fields,
                 'submittedAt' => $this->submittedAt,
                 'replyToEmail' => $this->replyToEmail,

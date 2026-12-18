@@ -107,13 +107,15 @@ class CareerController extends Controller
 
         (new FormSubmissionMail(
             formTitle: 'New Career Application',
-            emailSubject: "New Career Application: {$validated['name']} ({$validated['subject']})",
+            emailSubject: "[Careers Form] {$validated['name']} ({$validated['subject']})",
             fields: [
+                'Form Source' => 'Careers / Join Our Team Form',
                 'Applicant Name' => $validated['name'],
                 'Subject / Role' => $validated['subject'],
                 'Phone Number' => $validated['phone'],
             ],
             attachmentPaths: [$resumePath],
+            formSource: 'Careers / Join Our Team Form',
         ))->sendToAdmissions();
 
         return redirect()->back()->with('success', 'Thank you, '.$validated['name'].'! Your CV has been submitted successfully. Our academic leadership team will review your profile and contact you.');

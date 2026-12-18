@@ -376,6 +376,7 @@
                     @csrf
                     <input type="text" name="website" value="" style="display:none;" tabindex="-1" autocomplete="off">
                     <input type="hidden" name="academic_year" value="{{ $academicYear ?? '2027-28' }}">
+                    <input type="hidden" name="form_source" value="How to Apply - Quick Enquiry Form">
 
                     <div class="hta-quick-grid">
                         <div class="hta-field">
