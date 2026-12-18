@@ -172,4 +172,33 @@ class FormSubmissionMailTest extends TestCase
         $response->assertSessionHasNoErrors();
         $response->assertSessionHas('success');
     }
+
+    public function test_online_registration_with_uploaded_documents_saves_and_attaches_files(): void
+    {
+        Mail::fake();
+        Storage::fake('public');
+
+        $response = $this->post(route('online-registration.store'), [
+            'full_name' => 'Navneet Gehlot',
+            'email' => 'navneet@example.com',
+            'phone' => '9876543210',
+            'applying_class' => 'Class 1',
+            'doc_photo' => UploadedFile::fake()->create('photo.webp', 50, 'image/webp'),
+            'doc_marksheet' => UploadedFile::fake()->create('marksheet.webp', 50, 'image/webp'),
+            'doc_tc' => UploadedFile::fake()->create('tc.webp', 50, 'image/webp'),
+            'doc_eligibility' => UploadedFile::fake()->create('birth.webp', 50, 'image/webp'),
+        ]);
+
+        $response->assertSessionHasNoErrors();
+        $response->assertSessionHas('success');
+
+        $this->assertDatabaseHas('online_registrations', [
+            'full_name' => 'Navneet Gehlot',
+            'email' => 'navneet@example.com',
+        ]);
+
+        Mail::assertSent(FormSubmissionMail::class, function (FormSubmissionMail $mail): bool {
+            return count($mail->attachments()) === 4;
+        });
+    }
 }

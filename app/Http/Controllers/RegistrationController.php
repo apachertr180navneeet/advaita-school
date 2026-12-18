@@ -94,6 +94,13 @@ class RegistrationController extends Controller
             $validated['birth_certificate_path'] = $request->file('doc_eligibility')->store('registrations/eligibility', 'public');
         }
 
+        unset(
+            $validated['doc_photo'],
+            $validated['doc_marksheet'],
+            $validated['doc_tc'],
+            $validated['doc_eligibility'],
+        );
+
         // Generate application reference number
         $count = OnlineRegistration::count() + 1;
         $applicationNo = 'ADV-'.date('Y').'-'.str_pad($count, 4, '0', STR_PAD_LEFT);
