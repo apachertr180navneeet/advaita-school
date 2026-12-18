@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\FormSubmissionMail;
 use App\Models\ContactInquiry;
 use App\Models\Setting;
 use Illuminate\Http\Request;
@@ -62,6 +63,20 @@ class ContactController extends Controller
         ]);
 
         $inquiry = ContactInquiry::create($validated);
+
+        (new FormSubmissionMail(
+            formTitle: 'New Contact Inquiry',
+            emailSubject: $inquiry->subject ? "Contact Inquiry: {$inquiry->subject}" : "New Contact Inquiry from {$inquiry->name}",
+            fields: [
+                'Name' => $inquiry->name,
+                'Email' => $inquiry->email,
+                'Phone' => $inquiry->phone,
+                'Subject' => $inquiry->subject,
+                'Message' => $inquiry->message,
+            ],
+            replyToEmail: $inquiry->email,
+            replyToName: $inquiry->name,
+        ))->sendToAdmissions();
 
         if ($request->ajax() || $request->wantsJson()) {
             return response()->json([

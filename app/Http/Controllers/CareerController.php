@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\FormSubmissionMail;
 use App\Models\CareerApplication;
 use App\Models\CareerOpening;
 use App\Models\Setting;
@@ -103,6 +104,17 @@ class CareerController extends Controller
             'resume_path' => $resumePath,
             'status' => 'new',
         ]);
+
+        (new FormSubmissionMail(
+            formTitle: 'New Career Application',
+            emailSubject: "New Career Application: {$validated['name']} ({$validated['subject']})",
+            fields: [
+                'Applicant Name' => $validated['name'],
+                'Subject / Role' => $validated['subject'],
+                'Phone Number' => $validated['phone'],
+            ],
+            attachmentPaths: [$resumePath],
+        ))->sendToAdmissions();
 
         return redirect()->back()->with('success', 'Thank you, '.$validated['name'].'! Your CV has been submitted successfully. Our academic leadership team will review your profile and contact you.');
     }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\FormSubmissionMail;
 use App\Models\AdmissionEnquiry;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -68,6 +69,20 @@ class AdmissionEnquiryController extends Controller
         $validated['academic_year'] = $validated['academic_year'] ?? '2027-28';
 
         $enquiry = AdmissionEnquiry::create($validated);
+
+        (new FormSubmissionMail(
+            formTitle: 'New Admission Enquiry',
+            emailSubject: "New Admission Enquiry: {$enquiry->ward_name}",
+            fields: [
+                'Parent / Guardian Name' => $enquiry->parent_name,
+                'Child / Ward Name' => $enquiry->ward_name,
+                'Mobile Number' => $enquiry->mobile_number,
+                'Applying For Class' => $enquiry->applying_class,
+                'Academic Year' => $enquiry->academic_year,
+                'Notes' => $enquiry->notes,
+                'IP Address' => $enquiry->ip_address,
+            ],
+        ))->sendToAdmissions();
 
         $successMessage = "Thank you {$validated['parent_name']}! Your admission enquiry for {$validated['ward_name']} has been submitted successfully. Our counselor will contact you on {$validated['mobile_number']} within 24 hours.";
 

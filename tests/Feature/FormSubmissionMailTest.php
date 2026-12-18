@@ -1,0 +1,145 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Mail\FormSubmissionMail;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class FormSubmissionMailTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_admission_enquiry_form_sends_email_to_admissions_address(): void
+    {
+        Mail::fake();
+        config(['mail.to_address' => 'admissions.advaita@gmail.com']);
+
+        $response = $this->post(route('admission-enquiry.store'), [
+            'parent_name' => 'Suresh Kulkarni',
+            'ward_name' => 'Ananya Kulkarni',
+            'mobile_number' => '9876543210',
+            'applying_class' => 'Class 3',
+            'academic_year' => '2027-28',
+            'notes' => 'Looking for CBSE admission details.',
+        ]);
+
+        $response->assertSessionHas('success');
+
+        Mail::assertSent(FormSubmissionMail::class, function (FormSubmissionMail $mail): bool {
+            return $mail->hasTo('admissions.advaita@gmail.com')
+                && $mail->formTitle === 'New Admission Enquiry'
+                && ($mail->fields['Child / Ward Name'] ?? null) === 'Ananya Kulkarni'
+                && ($mail->fields['Mobile Number'] ?? null) === '9876543210';
+        });
+    }
+
+    public function test_contact_form_sends_email_to_admissions_address_with_reply_to(): void
+    {
+        Mail::fake();
+        config(['mail.to_address' => 'admissions.advaita@gmail.com']);
+
+        $response = $this->post(route('contact.store'), [
+            'name' => 'Meera Deshmukh',
+            'email' => 'meera@example.com',
+            'phone' => '9876501234',
+            'subject' => 'Campus Visit',
+            'message' => 'We would like to visit the campus this Saturday.',
+        ]);
+
+        $response->assertSessionHas('success');
+
+        Mail::assertSent(FormSubmissionMail::class, function (FormSubmissionMail $mail): bool {
+            return $mail->hasTo('admissions.advaita@gmail.com')
+                && $mail->hasReplyTo('meera@example.com')
+                && $mail->formTitle === 'New Contact Inquiry'
+                && ($mail->fields['Message'] ?? null) === 'We would like to visit the campus this Saturday.';
+        });
+    }
+
+    public function test_career_form_sends_email_to_admissions_address_with_resume_attachment(): void
+    {
+        Mail::fake();
+        Storage::fake('public');
+        config(['mail.to_address' => 'admissions.advaita@gmail.com']);
+
+        $resume = UploadedFile::fake()->create('cv.pdf', 120, 'application/pdf');
+
+        $response = $this->post(route('careers.store'), [
+            'name' => 'Priya Joshi',
+            'subject' => 'TGT Science',
+            'phone' => '9822011223',
+            'resume' => $resume,
+        ]);
+
+        $response->assertSessionHas('success');
+
+        Mail::assertSent(FormSubmissionMail::class, function (FormSubmissionMail $mail): bool {
+            return $mail->hasTo('admissions.advaita@gmail.com')
+                && $mail->formTitle === 'New Career Application'
+                && count($mail->attachments()) === 1;
+        });
+    }
+
+    public function test_online_registration_form_sends_email_to_admissions_address(): void
+    {
+        Mail::fake();
+        config(['mail.to_address' => 'admissions.advaita@gmail.com']);
+
+        $response = $this->post(route('online-registration.store'), [
+            'full_name' => 'Rohan Patil',
+            'email' => 'rohan.parent@example.com',
+            'phone' => '9890112233',
+            'applying_class' => 'Class 6',
+            'academic_year' => '2027-2028',
+            'father_name' => 'Vijay Patil',
+            'city' => 'Parbhani',
+        ]);
+
+        $response->assertSessionHas('success');
+
+        Mail::assertSent(FormSubmissionMail::class, function (FormSubmissionMail $mail): bool {
+            return $mail->hasTo('admissions.advaita@gmail.com')
+                && $mail->hasReplyTo('rohan.parent@example.com')
+                && $mail->formTitle === 'New Online Student Registration'
+                && ($mail->fields['Student Name'] ?? null) === 'Rohan Patil';
+        });
+    }
+
+    public function test_form_submission_still_succeeds_if_mail_transport_fails(): void
+    {
+        Mail::shouldReceive('to')->andThrow(new \RuntimeException('SMTP connection failed'));
+
+        $response = $this->post(route('contact.store'), [
+            'name' => 'Amit Verma',
+            'email' => 'amit@example.com',
+            'message' => 'Testing fallback when SMTP is unavailable.',
+        ]);
+
+        $response->assertSessionHas('success');
+        $this->assertDatabaseHas('contact_inquiries', [
+            'email' => 'amit@example.com',
+        ]);
+    }
+
+    public function test_form_submission_mail_renders_fields_in_html(): void
+    {
+        $mailable = new FormSubmissionMail(
+            formTitle: 'New Admission Enquiry',
+            emailSubject: 'New Admission Enquiry: Kabir',
+            fields: [
+                'Child / Ward Name' => 'Kabir',
+                'Mobile Number' => '9876543210',
+                'Empty Field' => '',
+            ],
+        );
+
+        $mailable->assertSeeInHtml('New Admission Enquiry');
+        $mailable->assertSeeInHtml('Kabir');
+        $mailable->assertSeeInHtml('9876543210');
+        $mailable->assertDontSeeInHtml('Empty Field');
+    }
+}

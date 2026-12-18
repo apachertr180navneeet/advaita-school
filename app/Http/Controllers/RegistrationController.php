@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\FormSubmissionMail;
 use App\Models\OnlineRegistration;
 use App\Models\Setting;
 use Illuminate\Http\Request;
@@ -101,6 +102,47 @@ class RegistrationController extends Controller
         $validated['status'] = 'submitted';
 
         $registration = OnlineRegistration::create($validated);
+
+        $studentName = $registration->full_name
+            ?: trim(implode(' ', array_filter([$registration->first_name, $registration->middle_name, $registration->last_name])))
+            ?: $applicationNo;
+
+        $attachmentPaths = array_values(array_filter([
+            $registration->student_photo_path,
+            $registration->prev_marksheet_path,
+            $registration->transfer_certificate_path,
+            $registration->birth_certificate_path,
+        ]));
+
+        (new FormSubmissionMail(
+            formTitle: 'New Online Student Registration',
+            emailSubject: "New Online Registration ({$applicationNo}): {$studentName}",
+            fields: [
+                'Application No' => $applicationNo,
+                'Student Name' => $studentName,
+                'Applying Class' => $registration->applying_class,
+                'Academic Year' => $registration->academic_year,
+                'Branch' => $registration->branch,
+                'Email' => $registration->email,
+                'Phone' => $registration->phone,
+                'Date of Birth' => $registration->dob,
+                'Gender' => $registration->gender,
+                'Father Name' => $registration->father_name,
+                'Father Phone' => $registration->father_phone,
+                'Mother Name' => $registration->mother_name,
+                'Mother Phone' => $registration->mother_phone,
+                'Previous School' => $registration->prev_school_name,
+                'Residential Address' => $registration->residential_address,
+                'City' => $registration->city,
+                'State' => $registration->state,
+                'Pincode' => $registration->pincode,
+                'Emergency Contact' => trim(implode(' - ', array_filter([$registration->emergency_contact_name, $registration->emergency_contact_phone]))),
+                'Transportation Required' => $registration->transportation_required,
+            ],
+            replyToEmail: $registration->email,
+            replyToName: $studentName,
+            attachmentPaths: $attachmentPaths,
+        ))->sendToAdmissions();
 
         if ($request->ajax() || $request->wantsJson()) {
             return response()->json([
