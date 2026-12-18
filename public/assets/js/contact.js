@@ -44,7 +44,6 @@ document.addEventListener('DOMContentLoaded', function () {
             error: document.getElementById('messageError'),
             validate: function (val) {
                 if (!val.trim()) return 'Please enter your message.';
-                if (val.trim().length < 10) return 'Message must be at least 10 characters long.';
                 return '';
             }
         }

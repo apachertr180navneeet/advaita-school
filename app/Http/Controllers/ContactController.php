@@ -59,7 +59,7 @@ class ContactController extends Controller
             'email' => 'required|email|max:255',
             'phone' => 'nullable|string|max:50',
             'subject' => 'nullable|string|max:255',
-            'message' => 'required|string|min:5',
+            'message' => 'required|string',
         ]);
 
         $inquiry = ContactInquiry::create($validated);

@@ -155,4 +155,18 @@ class FormSubmissionMailTest extends TestCase
         $response->assertSee('admissions.advaita@gmail.com');
         $response->assertSee('principal.advaita2019@gmail.com');
     }
+
+    public function test_contact_form_accepts_short_message_without_min_length_error(): void
+    {
+        Mail::fake();
+
+        $response = $this->post(route('contact.store'), [
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+            'message' => 'test',
+        ]);
+
+        $response->assertSessionHasNoErrors();
+        $response->assertSessionHas('success');
+    }
 }
