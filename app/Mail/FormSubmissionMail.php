@@ -62,6 +62,8 @@ class FormSubmissionMail extends Mailable
                 'formTitle' => $this->formTitle,
                 'fields' => $this->fields,
                 'submittedAt' => $this->submittedAt,
+                'replyToEmail' => $this->replyToEmail,
+                'attachmentCount' => count(array_filter($this->attachmentPaths, fn ($path): bool => filled($path))),
             ],
         );
     }
