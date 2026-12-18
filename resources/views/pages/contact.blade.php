@@ -240,7 +240,7 @@
                                 @endphp
                                 <span class="channel-title">Email Us</span>
                                 <a href="mailto:{{ $primaryEmail }}" class="channel-highlight-email">{{ $primaryEmail }}</a>
-                                @if ($admissionsEmail !== $primaryEmail)
+                                @if (filled($admissionsEmail) && $admissionsEmail !== $primaryEmail)
                                     <a href="mailto:{{ $admissionsEmail }}" class="channel-highlight-email" style="margin-top: 4px; display: block;">{{ $admissionsEmail }}</a>
                                 @endif
                                 <span class="channel-time-sub">For admissions, academics or official correspondence</span>

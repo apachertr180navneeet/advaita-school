@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Mail\FormSubmissionMail;
+use App\Models\Setting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
@@ -141,5 +142,17 @@ class FormSubmissionMailTest extends TestCase
         $mailable->assertSeeInHtml('Kabir');
         $mailable->assertSeeInHtml('9876543210');
         $mailable->assertDontSeeInHtml('Empty Field');
+    }
+
+    public function test_contact_page_and_footer_display_both_admin_emails(): void
+    {
+        Setting::set('site_email_primary', 'admissions.advaita@gmail.com');
+        Setting::set('site_email_admissions', 'principal.advaita2019@gmail.com');
+
+        $response = $this->get(route('contact'));
+
+        $response->assertOk();
+        $response->assertSee('admissions.advaita@gmail.com');
+        $response->assertSee('principal.advaita2019@gmail.com');
     }
 }

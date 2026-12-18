@@ -100,13 +100,19 @@
                             <i class="fa-solid fa-envelope"></i>
                         </div>
                         <div class="adv-footer-touch-content">
+                            @php
+                                $footerPrimaryEmail = \App\Models\Setting::get('site_email_primary', 'principal.advaita2019@gmail.com');
+                                $footerAdmissionsEmail = \App\Models\Setting::get('site_email_admissions', 'admissions.advaita@gmail.com');
+                            @endphp
                             <span class="touch-label">Email</span>
-                            <a href="mailto:{{ \App\Models\Setting::get('site_email_primary', 'principal.advaita2019@gmail.com') }}" class="touch-link">
-                                {{ \App\Models\Setting::get('site_email_primary', 'principal.advaita2019@gmail.com') }}
+                            <a href="mailto:{{ $footerPrimaryEmail }}" class="touch-link">
+                                {{ $footerPrimaryEmail }}
                             </a>
-                            <a href="mailto:{{ \App\Models\Setting::get('site_email_principal', 'principal.advaita2019@gmail.com') }}" class="touch-link" style="margin-top: 3px; display: block;">
-                                {{ \App\Models\Setting::get('site_email_principal', 'principal.advaita2019@gmail.com') }}
-                            </a>
+                            @if (filled($footerAdmissionsEmail) && $footerAdmissionsEmail !== $footerPrimaryEmail)
+                                <a href="mailto:{{ $footerAdmissionsEmail }}" class="touch-link" style="margin-top: 3px; display: block;">
+                                    {{ $footerAdmissionsEmail }}
+                                </a>
+                            @endif
                         </div>
                     </div>
 
