@@ -104,7 +104,7 @@
                     $callPhone = $site['phone_primary'] ?? '+91 9689898973';
                     $callPhoneHref = preg_replace('/[^0-9+]/', '', $callPhone);
                     $waNumber = preg_replace('/[^0-9]/', '', $site['whatsapp_number'] ?? '919689898973');
-                    $admEmail = $site['email_admissions'] ?? 'principal.advaita2019@gmail.com';
+                    $admEmail = $site['email_admissions'] ?? 'admissions.advaita@gmail.com';
                 @endphp
                 <div class="contact-quick-card">
                     <div class="quick-card-top">
@@ -234,9 +234,15 @@
                                 <i class="fa-solid fa-envelope"></i>
                             </div>
                             <div class="channel-content">
+                                @php
+                                    $primaryEmail = $site['email_primary'] ?? 'principal.advaita2019@gmail.com';
+                                    $admissionsEmail = $site['email_admissions'] ?? 'admissions.advaita@gmail.com';
+                                @endphp
                                 <span class="channel-title">Email Us</span>
-                                <a href="mailto:principal.advaita2019@gmail.com" class="channel-highlight-email">principal.advaita2019@gmail.com</a>
-                                <a href="mailto:principal.advaita2019@gmail.com" class="channel-highlight-email" style="margin-top: 4px; display: block;">principal.advaita2019@gmail.com</a>
+                                <a href="mailto:{{ $primaryEmail }}" class="channel-highlight-email">{{ $primaryEmail }}</a>
+                                @if ($admissionsEmail !== $primaryEmail)
+                                    <a href="mailto:{{ $admissionsEmail }}" class="channel-highlight-email" style="margin-top: 4px; display: block;">{{ $admissionsEmail }}</a>
+                                @endif
                                 <span class="channel-time-sub">For admissions, academics or official correspondence</span>
                             </div>
                         </div>
