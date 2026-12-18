@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Mail\FormSubmissionMail;
+use App\Models\OnlineRegistration;
 use App\Models\Setting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -200,5 +201,31 @@ class FormSubmissionMailTest extends TestCase
         Mail::assertSent(FormSubmissionMail::class, function (FormSubmissionMail $mail): bool {
             return count($mail->attachments()) === 4;
         });
+    }
+
+    public function test_online_registration_success_page_renders_acknowledgement_receipt(): void
+    {
+        Setting::set('site_email_admissions', 'admissions.advaita@gmail.com');
+
+        $registration = OnlineRegistration::create([
+            'application_no' => 'ADV-2026-0005',
+            'full_name' => 'Navneet Gehlot',
+            'email' => 'navneet@example.com',
+            'phone' => '9876543210',
+            'applying_class' => 'Class 1',
+            'academic_year' => '2027-2028',
+            'father_name' => 'Father Name',
+            'city' => 'Parbhani',
+            'status' => 'submitted',
+            'declaration_accepted' => true,
+        ]);
+
+        $response = $this->get(route('online-registration.success', $registration->application_no));
+
+        $response->assertOk();
+        $response->assertSee('ADV-2026-0005');
+        $response->assertSee('Navneet Gehlot');
+        $response->assertSee('Class 1');
+        $response->assertSee('admissions.advaita@gmail.com');
     }
 }
